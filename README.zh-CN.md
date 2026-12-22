@@ -7,7 +7,7 @@
 开源桌面应用，适用于 macOS、Windows 与 Linux，支持插件扩展。
 
 [![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=v3&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](./LICENSE)
 
 [English](README.md) | 简体中文 | [繁體中文](docs/i18n/README.zh-Hant.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Español](docs/i18n/README.es.md) | [Русский](docs/i18n/README.ru.md) | [Português](docs/i18n/README.pt.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Italiano](docs/i18n/README.it.md) | [Türkçe](docs/i18n/README.tr.md) | [Tiếng Việt](docs/i18n/README.vi.md) | [ไทย](docs/i18n/README.th.md) | [Polski](docs/i18n/README.pl.md) | [Nederlands](docs/i18n/README.nl.md)
@@ -20,7 +20,7 @@
 
 S Play Music（基于 [YesPlayMusic](https://github.com/qier222/YesPlayMusic)）是一款开源、跨平台的桌面音乐播放器，支持 macOS、Windows 与 Linux。它拥有克制而精心打磨的界面，告别臃肿与干扰，把注意力重新放回音乐本身。依托本地曲库管理与开放的插件系统，你可以自由扩展更多音源与能力，将所有喜爱的音乐汇聚于一处。
 
-应用从头重写，现在基于 Go 和 [MyGo](https://github.com/egoist/mygo)（旧版 Electron 代码保留在 [`main` 分支](https://github.com/Z-Savior-66/S-Play-Music/tree/main)），本身**不内置任何在线音乐服务**：开箱即可播放本地音乐，在线曲库、歌单、歌词、评论等都由插件提供。插件跑在应用内置的沙箱里，能访问哪些网站、连接哪些本机应用通道、启动哪些程序，都要在插件清单里声明。
+应用从头重写，现在基于 Go 和 [MyGo](https://github.com/egoist/mygo)，本身**不内置任何在线音乐服务**：开箱即可播放本地音乐，在线曲库、歌单、歌词、评论等都由插件提供。插件跑在应用内置的沙箱里，能访问哪些网站、连接哪些本机应用通道、启动哪些程序，都要在插件清单里声明。
 
 ## 下载
 
