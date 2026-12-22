@@ -18,3 +18,17 @@ English | [简体中文](AGENTS.zh-CN.md)
 - Format dates, numbers and durations with the helpers of `mygo/internal/ui/l10n/format.go` for the current locale; don't build them by string concatenation.
 - Release notes are bilingual (Chinese and English). Reply to issues in the language the reporter used.
 - Landing page lives in `landing/` (Astro + React, static). Use Node 24: `cd landing && npm install && npm run dev` / `npm test` / `npm run build` (output `landing/dist`). Pages live at `/zh/` and `/en/`; `/` is redirected by `landing/worker/index.js` (cookie `lang`, then `Accept-Language`, default en). Deploy with `npm run deploy` (Cloudflare Worker `yesplaymusic-landing`, static assets, custom domain yesplaymusic.0xtangerine.com; needs `wrangler login`). Copy is in `landing/src/i18n/{zh,en}.ts`; downloads follow the latest published GitHub release via `landing/src/lib/site.ts`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked as local markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.
