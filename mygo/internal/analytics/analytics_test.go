@@ -64,7 +64,7 @@ func TestEventsGoOutTogether(t *testing.T) {
 		t.Fatalf("%d posts", len(reqs))
 	}
 	q := reqs[0].URL.Query()
-	for k, want := range map[string]string{"v": "2", "tid": "G-TEST", "sct": "1", "_s": "1", "_ss": "1", "_fv": "1", "ul": "zh-cn", "sr": "1512x982", "dt": "YesPlayMusic"} {
+	for k, want := range map[string]string{"v": "2", "tid": "G-TEST", "sct": "1", "_s": "1", "_ss": "1", "_fv": "1", "ul": "zh-cn", "sr": "1512x982", "dt": "S Play Music"} {
 		if q.Get(k) != want {
 			t.Errorf("%s = %q, want %q", k, q.Get(k), want)
 		}

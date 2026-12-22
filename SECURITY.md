@@ -10,7 +10,7 @@ Only the latest release receives security fixes.
 
 ## Plugin trust model
 
-YesPlayMusic comes with no online music service. Separately installed plugins provide online music sources. **Installing a plugin runs someone else's code on your computer**, so only install plugins you trust.
+S Play Music comes with no online music service. Separately installed plugins provide online music sources. **Installing a plugin runs someone else's code on your computer**, so only install plugins you trust.
 
 The app limits what plugins can do:
 

@@ -6,11 +6,11 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/assets"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/theme"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/widget"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/assets"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/theme"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/widget"
 )
 
 const railWidth = 72
@@ -43,13 +43,13 @@ func rail(nav *navigation.Navigation, can func(op string) bool, avatar func()) {
 			button("home", l10n.NavHome(), navigation.Route{Page: navigation.Home})
 			ui.Box().Style(s.Height(8))
 		})
+		button("search", l10n.NavSearch(), navigation.Route{Page: navigation.Search})
+		ui.Box().Style(s.Height(8))
 		ui.Show(func() bool { return can("browse") }, func() {
 			button("compass", l10n.NavDiscover(), navigation.Route{Page: navigation.Discover})
 			ui.Box().Style(s.Height(8))
 		})
 		railButton("library", l10n.NavLibrary(), func() bool { return on.Is(navigation.Library) }, func() { nav.Go(nav.Library()) })
-		ui.Box().Style(s.Height(8))
-		button("search", l10n.NavSearch(), navigation.Route{Page: navigation.Search})
 		ui.Spacer()
 		button("gear", l10n.NavSettings(), navigation.Route{Page: navigation.Settings})
 		avatar()

@@ -11,16 +11,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/library"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/likes"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/online"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playback"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playlists"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/plugins"
-	"github.com/qier222/YesPlayMusic/mygo/internal/mcp"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/library"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/likes"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/online"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playback"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playlists"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/plugins"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/mcp"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
 )
 
 // Timeout is how long a tool waits for the app or a source.

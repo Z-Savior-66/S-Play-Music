@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // loudness is all that makes the sound louder or softer, apart from the gain

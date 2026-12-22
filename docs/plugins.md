@@ -2,7 +2,7 @@
 
 English | [简体中文](plugins.zh-CN.md)
 
-YesPlayMusic ships with no online music service. Apart from local music, all music sources come from plugins. A plugin is a folder with a `plugin.json` manifest and a JavaScript module. The app runs plugins in its built-in QuickJS engine and shows the features provided by their exported functions.
+S Play Music ships with no online music service. Apart from local music, all music sources come from plugins. A plugin is a folder with a `plugin.json` manifest and a JavaScript module. The app runs plugins in its built-in QuickJS engine and shows the features provided by their exported functions.
 
 The plugin protocol uses MyGo Music's field names, so existing MyGo plugins need few changes to port.
 
@@ -72,9 +72,9 @@ Put the folder in the plugin directory (see the next section; Settings → Plugi
 
 | System | Plugin directory | Plugin data |
 | --- | --- | --- |
-| macOS | `~/Library/Application Support/YesPlayMusic/plugins/<id>/` | `~/Library/Application Support/YesPlayMusic/plugin-data/<id>/` |
-| Windows | `%APPDATA%\YesPlayMusic\plugins\<id>\` | `%APPDATA%\YesPlayMusic\plugin-data\<id>\` |
-| Linux | `$XDG_DATA_HOME/YesPlayMusic/plugins/<id>/` (defaults to `~/.local/share/...`) | `$XDG_DATA_HOME/YesPlayMusic/plugin-data/<id>/` |
+| macOS | `~/Library/Application Support/SPlayMusic/plugins/<id>/` | `~/Library/Application Support/SPlayMusic/plugin-data/<id>/` |
+| Windows | `%APPDATA%\SPlayMusic\plugins\<id>\` | `%APPDATA%\SPlayMusic\plugin-data\<id>\` |
+| Linux | `$XDG_DATA_HOME/SPlayMusic/plugins/<id>/` (defaults to `~/.local/share/...`) | `$XDG_DATA_HOME/SPlayMusic/plugin-data/<id>/` |
 
 You can symlink the plugin folder into place during development. Folders whose names start with `.` are ignored.
 
@@ -535,7 +535,7 @@ async function submit(type, track, listenedAt) {
       release_name: track.album?.name || undefined,
       additional_info: {
         duration_ms: track.duration || undefined,
-        submission_client: "YesPlayMusic",
+        submission_client: "S Play Music",
       },
     },
   };
@@ -787,9 +787,9 @@ Plugins stuck in an infinite loop are stopped. The reason is shown in Settings.
 ## Debugging
 
 - The app prints `console.*` output to stdout with the plugin ID. Launch the app from a terminal to see it:
-  - macOS: `/Applications/YesPlayMusic.app/Contents/MacOS/YesPlayMusic`
-  - Windows: run `YesPlayMusic.exe` in PowerShell
-  - Linux: run `yesplaymusic` in a terminal
+  - macOS: `/Applications/S Play Music.app/Contents/MacOS/SPlayMusic`
+  - Windows: run `SPlayMusic.exe` in PowerShell
+  - Linux: run `splaymusic` in a terminal
 - Settings → Plugins → the plugin's menu → Diagnostics shows a session-only log for that plugin. It records `console.*` output, lifecycle events (load, failure, automatic restart, stop reason), and host-to-plugin operation calls with the operation name, duration and success/failure. It reads as a plain-text log: each line carries the time, kind, level or event or operation, duration, ok/failed status and repeat count (`×N`), followed by the full message and, when available, the plugin stack. The text can be selected directly, and Copy copies the whole log.
 - Diagnostics are bounded (at most 300 entries or 256 KiB per plugin, with consecutive duplicates collapsed), kept only in memory, cleared when the app exits, and never sent to analytics. Operation arguments and return values are never recorded, so sign-in data, cookies, tokens, track payloads and comments do not appear in call traces. Console output is plugin-controlled and may still contain sensitive values; keep them out of plugin logs.
 - After changing plugin code, click Reload in Settings → Plugins.

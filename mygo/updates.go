@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/about"
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/about"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
 )
 
 // updates is "sparkle" in the releases built with the updater's key

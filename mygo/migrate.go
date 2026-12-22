@@ -6,8 +6,8 @@ import (
 	"os"
 	"sync"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/cache"
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/cache"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
 )
 
 // release is set by release builds (-ldflags "-X main.release=1"): they

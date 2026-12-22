@@ -123,7 +123,7 @@ jobs:
       - name: Appcast
         if: env.SPARKLE_PUBLIC_KEY != ''
         run: |
-          ZIP="dist/YesPlayMusic-$VERSION-macos$SUFFIX.zip"
+          ZIP="dist/SPlayMusic-$VERSION-macos$SUFFIX.zip"
           printf '%s' "$SPARKLE_PRIVATE_KEY" > "$RUNNER_TEMP/sparkle.key"
           SIG=$(dist/sparkle-bin/sign_update -p --ed-key-file "$RUNNER_TEMP/sparkle.key" "$ZIP")
           rm "$RUNNER_TEMP/sparkle.key"
@@ -224,8 +224,8 @@ jobs:
           path: dist
       - name: Installer
         run: |
-          BASE="YesPlayMusic-$VERSION-windows-$ARCH"
-          test -f "dist/$BASE/YesPlayMusic.exe"
+          BASE="SPlayMusic-$VERSION-windows-$ARCH"
+          test -f "dist/$BASE/SPlayMusic.exe"
           ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
           [ -x "$ISCC" ] || choco install innosetup --no-progress -y
           "$ISCC" "//DAppVersion=$VERSION" "//DAppArch=$ARCH" "//DSourceDir=$(cygpath -w "$PWD/dist/$BASE")" \
@@ -234,7 +234,7 @@ jobs:
       - name: Appcast
         if: vars.WINDOWS_DSA_PUBLIC_KEY != '' && env.WINDOWS_DSA_PRIVATE_KEY != ''
         run: |
-          EXE="dist/YesPlayMusic-$VERSION-windows-$ARCH-setup.exe"
+          EXE="dist/SPlayMusic-$VERSION-windows-$ARCH-setup.exe"
           printf '%s\n' "$WINDOWS_DSA_PRIVATE_KEY" > "$RUNNER_TEMP/dsa_priv.pem"
           # WinSparkle's DSA signature: DSA(SHA-1) over the file's SHA-1.
           SIG=$(openssl dgst -sha1 -binary < "$EXE" | openssl dgst -sha1 -sign "$RUNNER_TEMP/dsa_priv.pem" | openssl enc -base64 -A)
@@ -332,4 +332,4 @@ jobs:
         run: |
           ls -l dist
           gh release create "$TAG" dist/* --draft --verify-tag \
-            --title "YesPlayMusic $VERSION" --notes-file notes.md
+            --title "S Play Music $VERSION" --notes-file notes.md

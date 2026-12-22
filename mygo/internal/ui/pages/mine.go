@@ -3,10 +3,10 @@ package pages
 import (
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/online"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/online"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
 )
 
 // waiting is the source of the library while the plugin chosen still starts:
@@ -89,6 +89,11 @@ func (p *Pages) hasArtistTab() bool {
 // myCount is how many a tab of the library has.
 func (p *Pages) myCount(tab string) int {
 	switch tab {
+	case navigation.Local:
+		if p.Library == nil {
+			return 0
+		}
+		return len(p.Library.Tracks().Get())
 	case navigation.Folders:
 		return len(p.library.folders.Get())
 	case navigation.Songs:
@@ -104,6 +109,12 @@ func (p *Pages) myCount(tab string) int {
 // myState is whether a tab that has nothing yet is still read, and why it
 // could not be.
 func (p *Pages) myState(tab string) (loading bool, err error) {
+	if tab == navigation.Local {
+		if p.Library == nil {
+			return false, nil
+		}
+		return p.Library.Scanning().Get(), nil
+	}
 	if p.mineOf() == waiting {
 		return true, nil
 	}

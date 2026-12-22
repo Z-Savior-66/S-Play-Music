@@ -3,7 +3,7 @@ package pages
 import (
 	"testing"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // Records are as thick as in Flutter: those of a plugin by their IDs, also

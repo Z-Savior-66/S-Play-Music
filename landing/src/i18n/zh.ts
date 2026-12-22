@@ -1,7 +1,7 @@
 export default {
   htmlLang: 'zh-CN',
-  title: 'YesPlayMusic — 装下你的全部音乐，一款精心打磨的播放器',
-  description: 'YesPlayMusic 是一款开源、跨平台的桌面音乐播放器，支持 macOS、Windows 与 Linux。它拥有克制而精心打磨的界面，告别臃肿与干扰，把注意力重新放回音乐本身。依托本地曲库管理与开放的插件系统，你可以自由扩展更多音源与能力，将所有喜爱的音乐汇聚于一处。',
+  title: 'S Play Music — 装下你的全部音乐，一款精心打磨的播放器',
+  description: 'S Play Music 是一款开源、跨平台的桌面音乐播放器，支持 macOS、Windows 与 Linux。它拥有克制而精心打磨的界面，告别臃肿与干扰，把注意力重新放回音乐本身。依托本地曲库管理与开放的插件系统，你可以自由扩展更多音源与能力，将所有喜爱的音乐汇聚于一处。',
   nav: { download: '下载' },
   hero: {
     title: ['装下你的全部音乐', '一款精心打磨的播放器'],
@@ -69,9 +69,9 @@ export default {
     title: '选择你的平台',
     installVia: '或通过 {tool} 安装',
     platforms: [
-      { os: 'macOS', detail: 'macOS 13 及以上', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask yesplaymusic' },
-      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: '安装包没有代码签名，SmartScreen 提示时点「更多信息 → 仍要运行」。', installCmd: 'winget install qier222.YesPlayMusic' },
-      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: '需要系统装有 libmpv。用发行版的包管理器安装，例如：', noteCmd: 'sudo apt install libmpv2', noteAfter: '较旧的发行版包名为 libmpv1。', installCmd: 'flatpak install flathub io.github.qier222.YesPlayMusic' },
+      { os: 'macOS', detail: 'macOS 13 及以上', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask splaymusic' },
+      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: '安装包没有代码签名，SmartScreen 提示时点「更多信息 → 仍要运行」。', installCmd: 'winget install Savior.SPlayMusic' },
+      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: '需要系统装有 libmpv。用发行版的包管理器安装，例如：', noteCmd: 'sudo apt install libmpv2', noteAfter: '较旧的发行版包名为 libmpv1。', installCmd: 'flatpak install flathub io.github.z_savior_66.SPlayMusic' },
     ],
   },
   footer: { license: '以 GPL-3.0 协议开源', links: ['GitHub', '插件开发指南', '更新日志', '反馈问题'] },

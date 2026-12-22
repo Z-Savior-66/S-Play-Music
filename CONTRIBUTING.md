@@ -1,4 +1,4 @@
-# Contributing to YesPlayMusic
+# Contributing to S Play Music
 
 English | [简体中文](CONTRIBUTING.zh-CN.md)
 
@@ -7,7 +7,7 @@ Thanks for helping out. Pull requests are welcome, from small fixes and translat
 ## Before you start
 
 - **Bugs and small fixes**: open a pull request directly. If there's an issue for it, link it.
-- **New features or larger changes**: open an [issue](https://github.com/qier222/YesPlayMusic/issues/new/choose) first so we can agree on the approach before you spend time on it.
+- **New features or larger changes**: open an [issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose) first so we can agree on the approach before you spend time on it.
 - **Music sources**: the app has no built-in online source. Support for a new service belongs in a plugin in its own repository, not in this one. See [docs/plugins.md](docs/plugins.md). If a plugin needs something the host doesn't provide yet, open a "Plugin API" issue.
 - **Security issues**: don't open a public issue or PR. Report them privately; see [SECURITY.md](SECURITY.md).
 
@@ -16,8 +16,8 @@ Thanks for helping out. Pull requests are welcome, from small fixes and translat
 The app is written in Go, in `mygo/`. You need Go 1.27.3 or later and libmpv; platform requirements are listed in [mygo/README.md](mygo/README.md).
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic/mygo
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music/mygo
 go run .
 ```
 
@@ -55,4 +55,4 @@ type(scope): summary
 
 ## License
 
-YesPlayMusic is licensed under [GPL-3.0](LICENSE). By submitting a pull request, you agree that your contribution is released under the same license.
+S Play Music is licensed under [GPL-3.0](LICENSE). By submitting a pull request, you agree that your contribution is released under the same license.

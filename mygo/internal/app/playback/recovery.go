@@ -3,7 +3,7 @@ package playback
 import (
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/player"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/player"
 )
 
 // recoverStream re-resolves the current track once, without starting a new

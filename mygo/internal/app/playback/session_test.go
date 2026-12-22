@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
 )
 
 func TestSessionComesBack(t *testing.T) {

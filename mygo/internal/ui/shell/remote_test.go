@@ -8,9 +8,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/shell"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/shell"
 )
 
 // shop is a source with an account, whose ops tell in the name of "asked"

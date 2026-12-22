@@ -6,10 +6,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playback"
-	"github.com/qier222/YesPlayMusic/mygo/internal/mcp"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playback"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/mcp"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
 )
 
 func obj(props map[string]any, required ...string) map[string]any {
@@ -64,7 +64,7 @@ func coreTools(a *App) []*mcp.Tool {
 		},
 		{
 			Name: "control_playback", Category: "core", Core: true, Writes: true, NotIdempotent: true,
-			Description: "Control YesPlayMusic playback: play, pause, toggle, next, prev, seek (seconds), seek_by (delta seconds), volume (0.0-1.0), mute, shuffle, or repeat.",
+			Description: "Control S Play Music playback: play, pause, toggle, next, prev, seek (seconds), seek_by (delta seconds), volume (0.0-1.0), mute, shuffle, or repeat.",
 			Schema: obj(map[string]any{
 				"action": map[string]any{"type": "string", "description": "Playback action to execute.",
 					"enum": []string{"play", "pause", "toggle", "next", "prev", "seek", "seek_by", "volume", "mute", "shuffle", "repeat"}},
@@ -116,7 +116,7 @@ func coreTools(a *App) []*mcp.Tool {
 		},
 		{
 			Name: "ypm_discover_tools", Category: "meta", Core: true, Meta: true,
-			Description: "Discover additional YesPlayMusic MCP tools on demand (lazy loading). Filter by category (lyrics, playlist, library, discovery, radio, comments, sources, navigation) or keyword query. Discovered tools are unlocked for this session and can be called directly or via ypm_call_tool.",
+			Description: "Discover additional S Play Music MCP tools on demand (lazy loading). Filter by category (lyrics, playlist, library, discovery, radio, comments, sources, navigation) or keyword query. Discovered tools are unlocked for this session and can be called directly or via ypm_call_tool.",
 			Schema: obj(map[string]any{
 				"category":      map[string]any{"type": "string", "enum": []string{"lyrics", "playlist", "library", "discovery", "radio", "comments", "sources", "navigation"}, "description": "Optional toolset category to inspect and unlock."},
 				"query":         typed("string", "Optional keyword to search tool names and descriptions."),
@@ -137,7 +137,7 @@ func coreTools(a *App) []*mcp.Tool {
 		},
 		{
 			Name: "ypm_call_tool", Category: "meta", Core: true, Meta: true, Writes: true, NotIdempotent: true,
-			Description: "Invoke any lazy-loaded YesPlayMusic tool by name after discovering it via ypm_discover_tools. Useful for clients that do not dynamically refresh tools/list.",
+			Description: "Invoke any lazy-loaded S Play Music tool by name after discovering it via ypm_discover_tools. Useful for clients that do not dynamically refresh tools/list.",
 			Schema: obj(map[string]any{
 				"name":      typed("string", "Exact name of the tool to invoke."),
 				"arguments": map[string]any{"type": "object", "description": "Arguments matching the tool inputSchema.", "additionalProperties": true},

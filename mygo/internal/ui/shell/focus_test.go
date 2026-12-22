@@ -8,9 +8,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/plugins"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/plugins"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
 )
 
 // focus is the name of what has the keyboard focus, and its bounds.

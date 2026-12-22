@@ -1,4 +1,4 @@
-// YesPlayMusic is a desktop music player.
+// S Play Music 桌面音乐播放器主入口。
 package main
 
 import (
@@ -17,30 +17,30 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/about"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/artwork"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/library"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/likes"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/lyrics"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/mcpserver"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/online"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playback"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playlists"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/plugins"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/settings"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/shortcuts"
-	"github.com/qier222/YesPlayMusic/mygo/internal/cache"
-	files "github.com/qier222/YesPlayMusic/mygo/internal/library"
-	"github.com/qier222/YesPlayMusic/mygo/internal/mcp"
-	models "github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
-	"github.com/qier222/YesPlayMusic/mygo/internal/player"
-	"github.com/qier222/YesPlayMusic/mygo/internal/plugin"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/agent"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/assets"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/shell"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/about"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/artwork"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/library"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/likes"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/lyrics"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/mcpserver"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/online"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playback"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playlists"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/plugins"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/settings"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/shortcuts"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/cache"
+	files "github.com/Z-Savior-66/S-Play-Music/mygo/internal/library"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/mcp"
+	models "github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/player"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/plugin"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/agent"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/assets"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/shell"
 )
 
 // newWindow opens the window. The e2e build opens one that stays out of the way.
@@ -102,6 +102,7 @@ func run() error {
 	platform.UseSystemProxy()
 	importFlutter(dirs)
 	prefs := settings.New(platform.NewPrefsFile(dirs.Data))
+	seedBundledPlugins(filepath.Join(dirs.Data, "plugins"), prefs)
 	chosen := prefs.Prefs()
 	l10n.SystemLanguages = mygo.App.PreferredLanguages
 	speak(prefs.Lang())
@@ -449,7 +450,9 @@ func run() error {
 		if i, ok := shellApp.Island.(io.Closer); ok {
 			mygo.App.OnWillQuit(func(*mygo.QuitEvent) { _ = i.Close() })
 		}
-		songs.Open(folders, extensions.Chosen() != models.SourceLocal)
+		// 默认扩展已合并承载本地音乐，启用该扩展时同样立即扫描本地曲库。
+		chosenSource := extensions.Chosen()
+		songs.Open(folders, chosenSource != models.SourceLocal && chosenSource != "multisource")
 		go content.Data.Trim()
 		stopAdopting = adoptSongs(dirs, audio)
 		go func() {

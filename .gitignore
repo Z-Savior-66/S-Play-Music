@@ -50,6 +50,6 @@ app.*.map.json
 # Go (mygo/) build output
 /mygo/mygo
 /mygo/mygo.exe
-/mygo/YesPlayMusic
-/mygo/YesPlayMusic.exe
+/mygo/SPlayMusic
+/mygo/SPlayMusic.exe
 /mygo/*.syso

@@ -6,11 +6,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/online"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playback"
-	"github.com/qier222/YesPlayMusic/mygo/internal/mcp"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/online"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playback"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/mcp"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 func (a *App) album(source, id string) (*model.AlbumPage, error) {
@@ -409,7 +409,7 @@ func lazyTools(a *App) []*mcp.Tool {
 		},
 		{
 			Name: "switch_source", Category: "sources", Writes: true,
-			Description: "Switch the active music source in YesPlayMusic.",
+			Description: "Switch the active music source in S Play Music.",
 			Schema:      obj(map[string]any{"source": typed("string", "Target music source ID.")}, "source"),
 			Run: func(args map[string]any, c *mcp.Call) (any, error) {
 				id := str(args, "source", "")
@@ -437,7 +437,7 @@ func lazyTools(a *App) []*mcp.Tool {
 		},
 		{
 			Name: "navigate_to", Category: "navigation", Writes: true,
-			Description: "Navigate the YesPlayMusic UI to a tab/route or open/close the Now Playing overlay.",
+			Description: "Navigate the S Play Music UI to a tab/route or open/close the Now Playing overlay.",
 			Schema: obj(map[string]any{
 				"tab":        map[string]any{"type": "string", "enum": []string{"home", "discover", "library", "search", "settings"}},
 				"route":      typed("string", "Explicit in-app route (e.g. /settings, /search)."),

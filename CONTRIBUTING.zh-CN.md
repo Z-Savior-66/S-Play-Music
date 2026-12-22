@@ -2,12 +2,12 @@
 
 [English](CONTRIBUTING.md) | 简体中文
 
-感谢你参与 YesPlayMusic！从小修复、翻译到新功能，都欢迎提交 Pull Request。
+感谢你参与 S Play Music！从小修复、翻译到新功能，都欢迎提交 Pull Request。
 
 ## 开始之前
 
 - **Bug 和小修复**：可以直接提交 Pull Request。有对应的 Issue 时请附上链接。
-- **新功能或较大的改动**：先开一个 [Issue](https://github.com/qier222/YesPlayMusic/issues/new/choose)，讨论好做法再动手。
+- **新功能或较大的改动**：先开一个 [Issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose)，讨论好做法再动手。
 - **音乐源**：应用不内置在线音乐源。接入新服务应在独立仓库里做成插件，不要加到本仓库。见[插件开发指南](docs/plugins.zh-CN.md)。如果插件需要宿主尚未提供的能力，请开一个「Plugin API」Issue。
 - **安全问题**：不要公开提交 Issue 或 PR，请私下报告。见 [SECURITY.zh-CN.md](SECURITY.zh-CN.md)。
 
@@ -16,8 +16,8 @@
 应用用 Go 编写，代码在 `mygo/`。需要 Go 1.27.3 或更新版本和 libmpv；各平台的要求见 [mygo/README.md](mygo/README.md)。
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic/mygo
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music/mygo
 go run .
 ```
 
@@ -55,4 +55,4 @@ type(scope): summary
 
 ## 协议
 
-YesPlayMusic 按 [GPL-3.0](LICENSE) 发布。提交 Pull Request 即表示你同意按相同协议发布你的贡献。
+S Play Music 按 [GPL-3.0](LICENSE) 发布。提交 Pull Request 即表示你同意按相同协议发布你的贡献。

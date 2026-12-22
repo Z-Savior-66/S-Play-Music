@@ -8,13 +8,13 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playback"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/settings"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/theme"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/widget"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playback"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/settings"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/theme"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/widget"
 )
 
 const libraryHeader = 122
@@ -65,6 +65,10 @@ func (l *Library) tab() string {
 		if l.showFolders() {
 			return t
 		}
+	case navigation.Local:
+		if l.showLocalTab() {
+			return t
+		}
 	case navigation.Songs, navigation.Playlists:
 		return t
 	}
@@ -94,6 +98,10 @@ func (l *Library) body() {
 			s.Position(s.Absolute), s.Left(0), s.Right(0), s.Top(libraryHeader), s.Bottom(0),
 			come, s.Enter(s.Opacity(0), s.Y(10)), s.Exit(s.Opacity(0)),
 		).Children(func() {
+			if at.tab == navigation.Local {
+				l.localTabBody()
+				return
+			}
 			ui.Show(func() bool { return l.myCount(at.tab) == 0 }, func() { l.nothing(at.tab) }, func() {
 				switch at.tab {
 				case navigation.Songs:
@@ -150,7 +158,7 @@ func (l *Library) header() {
 		ui.Box().Style(s.Position(s.Absolute), s.Right(104), s.Top(77)).Children(func() {
 			ui.DynamicOn(l.tab, func(tab string) {
 				switch tab {
-				case navigation.Songs:
+				case navigation.Songs, navigation.Local:
 					widget.TextTabs(l.songSorts, func() int { return int(l.songOrder.Get().by) }, l.sortSongs)
 				case navigation.Albums:
 					widget.TextTabs(func() []widget.TextTab {
@@ -165,7 +173,7 @@ func (l *Library) header() {
 			})
 		})
 		ui.Box().Style(s.Position(s.Absolute), s.Right(40), s.Top(66)).Children(func() {
-			ui.Show(func() bool { return l.tab() != navigation.Folders }, func() {
+			ui.Show(func() bool { return l.tab() != navigation.Folders && l.tab() != navigation.Local }, func() {
 				widget.IconButton("coverflow", l10n.Coverflow, 40, func() {
 					l.open(navigation.Route{Page: navigation.Coverflow, Tab: ui.Untrack(l.tab)})
 				})
@@ -230,12 +238,50 @@ func (l *Library) tabs() {
 		tab(navigation.Albums, l10n.TabAlbums())
 		tab(navigation.Playlists, l10n.TabPlaylists())
 		ui.Show(l.hasArtistTab, func() { tab(navigation.Artists, l10n.TabArtists()) })
+		ui.Show(l.showLocalTab, func() { tab(navigation.Local, l10n.SourceLocal()) })
 		ui.Show(l.showFolders, func() { tab(navigation.Folders, l10n.TabFolders()) })
 	})
 }
 
+func (l *Library) showLocalTab() bool {
+	return l.Library != nil && l.mineOf() == defaultBundledSourceID && l.localMerged()
+}
+
 func (l *Library) showFolders() bool {
-	return l.Settings != nil && l.Settings.On(settings.ShowLibraryFolders) && l.mineOf() == model.SourceLocal
+	if l.Settings == nil || !l.Settings.On(settings.ShowLibraryFolders) {
+		return false
+	}
+	return l.mineOf() == model.SourceLocal || l.showLocalTab()
+}
+
+// localTabBody 在合并模式下展示本机扫描的本地音乐列表与文件夹管理入口。
+func (l *Library) localTabBody() {
+	l.Library.Enter()
+	ui.Show(func() bool { return len(l.Library.Tracks().Get()) == 0 }, func() {
+		title := s.Of(theme.Text(30, 900, theme.Wide), s.TextColor(theme.Ink))
+		emptyAt(libraryHeader, func() {
+			ui.Show(l.Library.Scanning().Get, func() {
+				ui.Row().Label(l10n.LibraryScanning()).Children(func() {
+					ui.Text(strings.TrimRight(l10n.LibraryScanning(), "…")).Style(title)
+					cycle := ui.Loop(1200*time.Millisecond, ui.Linear)
+					for i := range 3 {
+						ui.Text(".").Style(title, ui.LiveOpacity(func() float32 { return dotOpacity(cycle.Get(), i) }))
+					}
+				})
+				ui.Text(func() string { return l10n.TrackCount(l.Library.Scanned().Get()) }).Style(
+					theme.Text(14, 500, theme.Body), s.TextColor(theme.Muted), s.MarginTop(12),
+					s.When(func() bool { return l.Library.Scanned().Get() == 0 }, s.Opacity(0)),
+				)
+			}, func() {
+				ui.Text(l10n.LibraryEmptyTitle()).Style(title)
+				ui.Row().Style(s.MarginTop(24), s.Gap(8)).Children(func() {
+					widget.Btn(l10n.SourceAddMusicFolder(), "", widget.BtnM, widget.Primary, nil, false, l.addFolder)
+				})
+			})
+		})
+	}, func() {
+		l.songsOf(model.SourceLocal, func() []*model.Track { return l.Library.Tracks().Get() })
+	})
 }
 
 // empty shows how the scan goes, or, with nothing found, how to add music.
@@ -295,8 +341,12 @@ func dotOpacity(cycle float32, dot int) float32 {
 
 // songs shows all songs, by the month they were added in or by letter.
 func (l *Library) songs(source string) {
+	l.songsOf(source, l.myTracks)
+}
+
+func (l *Library) songsOf(source string, tracks func() []*model.Track) {
 	timeline := ui.NewMemoFunc(func() *songTimeline {
-		return newSongTimeline(l.myTracks(), l.songOrder.Get())
+		return newSongTimeline(tracks(), l.songOrder.Get())
 	}, nil)
 	ui.Row().Style(s.Height(48), s.NoShrink(true), s.Padding(8, 40, 0), s.Align(s.Center), s.Justify(s.SpaceBetween)).
 		Children(func() {

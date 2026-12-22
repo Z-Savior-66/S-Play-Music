@@ -1,6 +1,6 @@
-# YesPlayMusic (Go)
+# S Play Music (Go)
 
-From version 3.2, YesPlayMusic is written in Go with
+From version 3.2, S Play Music is written in Go with
 [MyGo](https://github.com/egoist/mygo), a native UI toolkit that needs no cgo.
 This folder is the whole app: the window and its pages, the player (libmpv,
 loaded at run time), the local library, the JavaScript plugin host, the MCP
@@ -48,7 +48,7 @@ done; done
 
 | Target | Output |
 |---|---|
-| `macos-arm64`, `macos-x64` (`macos`: this Mac's) | `YesPlayMusic.app`, the .zip Sparkle installs and the .dmg (macOS 13+) |
+| `macos-arm64`, `macos-x64` (`macos`: this Mac's) | `S Play Music.app`, the .zip Sparkle installs and the .dmg (macOS 13+) |
 | `windows-x64`, `windows-arm64` | a folder and the portable .zip with the exe and `libmpv-2.dll`; with `ISCC` set, the installer |
 | `linux-x64`, `linux-arm64` | a .tar.gz with the binary, the .desktop entry, the icon and a README |
 

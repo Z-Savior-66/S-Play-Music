@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "yesplaymusic-landing",
+  "name": "splaymusic-landing",
   "compatibility_date": "2026-11-01",
   // Static site plus a tiny Worker that only redirects / to /zh/ or /en/ by language
   "main": "./worker/index.js",
@@ -8,6 +8,5 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/", "/download/*"]
-  },
-  "routes": [{ "pattern": "yesplaymusic.0xtangerine.com", "custom_domain": true }]
+  }
 }

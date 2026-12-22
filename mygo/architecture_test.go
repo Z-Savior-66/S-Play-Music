@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	module = "github.com/qier222/YesPlayMusic/mygo"
+	module = "github.com/Z-Savior-66/S-Play-Music/mygo"
 	uikit  = "github.com/egoist/mygo"
 )
 

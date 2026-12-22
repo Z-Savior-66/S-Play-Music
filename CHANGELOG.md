@@ -60,7 +60,7 @@
 - 新增 Linux ARM64 安装包。 / New Linux ARM64 package.
 - Windows：系统媒体控制（SMTC）和媒体键、任务栏缩略图播放按钮、托盘图标菜单、自定义标题栏；「关闭窗口后继续在后台运行」修复并覆盖三个平台（macOS 从 Dock 唤回，Windows 收进托盘，Linux 最小化）。 / Windows: system media controls (SMTC) and media keys, taskbar thumbnail buttons, tray icon menu, custom title bar; "keep running after closing window" fixed on all three platforms.
 - Linux：MPRIS 媒体会话（元数据、封面、进度、控制）。 / Linux: MPRIS media session with metadata, artwork, position and controls.
-- 听歌上报：插件可以导出 `nowPlaying` 和 `scrobble`，接入 ListenBrainz、Last.fm 这类听歌记录服务。不管歌来自本地还是哪个插件都会上报，规则沿用 Last.fm（听够一半或 4 分钟）。见 [插件开发指南](https://github.com/qier222/YesPlayMusic/blob/main/docs/plugins.md#听歌上报)。 / Scrobbling: plugins can export `nowPlaying` and `scrobble` for any track, following Last.fm's rule (half the track or 4 minutes).
+- 听歌上报：插件可以导出 `nowPlaying` 和 `scrobble`，接入 ListenBrainz、Last.fm 这类听歌记录服务。不管歌来自本地还是哪个插件都会上报，规则沿用 Last.fm（听够一半或 4 分钟）。见 [插件开发指南](https://github.com/Z-Savior-66/S-Play-Music/blob/main/docs/plugins.zh-CN.md#听歌上报)。 / Scrobbling: plugins can export `nowPlaying` and `scrobble` for any track, following Last.fm's rule (half the track or 4 minutes).
 - 官方插件新增 Last.fm（API key 需要 Last.fm Pro 订阅）、ListenBrainz（免费，支持 Koito、Maloja 等自建服务）、Discord（在个人资料上显示正在听的歌）和 WebDAV（播放 NAS、Nextcloud、OpenList / AList 上的音乐）。 / New official plugins: Last.fm (API key requires Last.fm Pro), ListenBrainz (free, supports self-hosted Koito/Maloja), Discord (Rich Presence) and WebDAV (NAS, Nextcloud, OpenList / AList).
 - 插件：网页登录支持 Windows（WebView2）和 Linux（WebKitGTK）；每个插件可单独开关自动更新、手动检查更新；支持从本地 .zip 安装和从源目录重新同步；设置弹窗新增「测试连接」（插件导出 `testConnection` 时显示）。 / Plugins: web sign-in on Windows (WebView2) and Linux (WebKitGTK); per-plugin auto-update toggle and manual update check; install from local .zip and re-sync from source folder; Test Connection button in plugin settings.
 - 插件 API：导出 `playback` 接收播放状态；新增 `host.ipc`、`host.pid`、`host.files`（存文件并用 `file://` 地址作封面或播放地址）、`host.ui.toast` / `host.ui.dialog`、`host.cache.invalidate()`、只读的播放和歌词桥接 API，以及每个插件的诊断日志。 / Plugin APIs: `playback` events, `host.ipc`, `host.pid`, `host.files`, `host.ui.toast` / `host.ui.dialog`, `host.cache.invalidate()`, read-only player/lyrics bridge APIs, and per-plugin diagnostics logs.
@@ -79,7 +79,7 @@ YesPlayMusic 用 Flutter 重写的第一个版本。
 
 - 支持 macOS（Apple Silicon）、Windows 和 Linux。
 - 本地音乐：扫描音乐文件夹，读取标签、封面和歌词。
-- 插件：在线音乐源由插件提供，插件在沙箱里运行，能访问哪些网站、能不能启动本机程序都要事先声明。见 [插件开发指南](https://github.com/qier222/YesPlayMusic/blob/main/docs/plugins.md)。
+- 插件：在线音乐源由插件提供，插件在沙箱里运行，能访问哪些网站、能不能启动本机程序都要事先声明。见 [插件开发指南](https://github.com/Z-Savior-66/S-Play-Music/blob/main/docs/plugins.zh-CN.md)。
 - 插件安装：设置 → 插件 里一键安装官方插件（Jellyfin、Emby、Plex、Subsonic），也可以粘贴 GitHub 仓库、Release 或 .zip 链接安装，或者从本地文件夹安装。
 - 插件出错停掉时自动重启一次，还不行就在设置页显示原因。
 - 首页、发现页、搜索、专辑、歌手、歌单、评论，由当前音乐源提供。
@@ -96,7 +96,7 @@ YesPlayMusic 用 Flutter 重写的第一个版本。
 - 日志写进本地文件，设置 → 关于 里可以打开。
 - 匿名使用统计，可以在 设置 → 关于 里关闭。
 
-[Unreleased]: https://github.com/qier222/YesPlayMusic/compare/v3.2.0...HEAD
+[Unreleased]: https://github.com/Z-Savior-66/S-Play-Music/compare/v3.2.0...HEAD
 [3.2.0]: https://github.com/qier222/YesPlayMusic/compare/v3.1.1...v3.2.0
 [3.1.1]: https://github.com/qier222/YesPlayMusic/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/qier222/YesPlayMusic/compare/v3.0.0...v3.1.0

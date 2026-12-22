@@ -11,7 +11,7 @@ import (
 
 	"go.senan.xyz/taglib"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // Lyrics reads the lyrics of a song: those in the .lrc file beside it, with a

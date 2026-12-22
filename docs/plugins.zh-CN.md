@@ -2,7 +2,7 @@
 
 [English](plugins.md) | 简体中文
 
-YesPlayMusic 本身不带任何在线音乐服务。除了本地音乐，所有音乐源都由插件提供：一个插件就是一个文件夹，里面有一份 `plugin.json` 和一个 JavaScript 模块。应用在内置的 QuickJS 引擎里运行插件，插件导出哪些函数，应用就显示哪些功能。
+S Play Music 本身不带任何在线音乐服务。除了本地音乐，所有音乐源都由插件提供：一个插件就是一个文件夹，里面有一份 `plugin.json` 和一个 JavaScript 模块。应用在内置的 QuickJS 引擎里运行插件，插件导出哪些函数，应用就显示哪些功能。
 
 插件协议沿用 MyGo Music 的字段名，已有的 MyGo 插件改动很少就能移植。
 
@@ -72,9 +72,9 @@ export async function stream({ id }) {
 
 | 系统 | 插件目录 | 插件数据 |
 | --- | --- | --- |
-| macOS | `~/Library/Application Support/YesPlayMusic/plugins/<id>/` | `~/Library/Application Support/YesPlayMusic/plugin-data/<id>/` |
-| Windows | `%APPDATA%\YesPlayMusic\plugins\<id>\` | `%APPDATA%\YesPlayMusic\plugin-data\<id>\` |
-| Linux | `$XDG_DATA_HOME/YesPlayMusic/plugins/<id>/`（默认 `~/.local/share/...`） | `$XDG_DATA_HOME/YesPlayMusic/plugin-data/<id>/` |
+| macOS | `~/Library/Application Support/SPlayMusic/plugins/<id>/` | `~/Library/Application Support/SPlayMusic/plugin-data/<id>/` |
+| Windows | `%APPDATA%\SPlayMusic\plugins\<id>\` | `%APPDATA%\SPlayMusic\plugin-data\<id>\` |
+| Linux | `$XDG_DATA_HOME/SPlayMusic/plugins/<id>/`（默认 `~/.local/share/...`） | `$XDG_DATA_HOME/SPlayMusic/plugin-data/<id>/` |
 
 开发时可以把插件目录软链接过去。插件目录里以 `.` 开头的文件夹会被忽略。
 
@@ -533,7 +533,7 @@ async function submit(type, track, listenedAt) {
       release_name: track.album?.name || undefined,
       additional_info: {
         duration_ms: track.duration || undefined,
-        submission_client: "YesPlayMusic",
+        submission_client: "S Play Music",
       },
     },
   };
@@ -784,9 +784,9 @@ host.cache.invalidate(["home", "browse"]); // 一次失效多条路径
 ## 调试
 
 - `console.*` 的输出带着插件 id 打印在应用的标准输出里。从终端启动应用就能看到：
-  - macOS：`/Applications/YesPlayMusic.app/Contents/MacOS/YesPlayMusic`
-  - Windows：在 PowerShell 里运行 `YesPlayMusic.exe`
-  - Linux：在终端运行 `yesplaymusic`
+  - macOS：`/Applications/S Play Music.app/Contents/MacOS/SPlayMusic`
+  - Windows：在 PowerShell 里运行 `SPlayMusic.exe`
+  - Linux：在终端运行 `splaymusic`
 - 在 设置 → 插件 → 插件菜单 →「诊断日志」里可以查看这个插件本次运行期间的日志。里面包括 `console.*` 输出、生命周期事件（加载、加载失败、自动重启、停止原因），以及应用调用插件操作的记录：操作名、耗时、成功或失败。日志以纯文本显示：每条开头一行写明时间、类型、级别/事件/操作名、耗时、ok/failed 状态和重复次数（`×N`），下面是完整消息，以及插件调用栈（如果有）。文本可以直接选中，「复制」会复制整份日志。
 - 诊断日志有上限（每个插件最多 300 条或 256 KiB，连续重复会合并计数），只保存在内存里，应用退出后清空，也不会发送到统计。调用追踪永远不会记录参数和返回值，所以登录数据、Cookie、令牌、歌曲数据和评论内容不会出现在里面。不过 `console.*` 的内容由插件自己控制，仍然可能包含敏感信息，请不要把它们写进日志。
 - 改了插件代码后，在 设置 → 插件 里点「重新加载」。

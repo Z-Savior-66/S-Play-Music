@@ -385,8 +385,8 @@ func (c *Client) collectURL(hit int, first bool) string {
 			q.Set("sr", sr)
 		}
 	}
-	q.Set("dl", "https://app.yesplaymusic/")
-	q.Set("dt", "YesPlayMusic")
+	q.Set("dl", "https://app.splaymusic/")
+	q.Set("dt", "S Play Music")
 	return c.o.Endpoint + "?" + q.Encode()
 }
 

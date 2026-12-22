@@ -6,10 +6,10 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/links"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/theme"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/widget"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/links"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/theme"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/widget"
 )
 
 func (n *Page) links() links.Links { return links.Links{Navigation: n.Navigation, Content: n.Content} }

@@ -10,11 +10,11 @@ export const GET: APIRoute = ({ site }) => {
   const zh = t('zh');
   const page = (p: string) => new URL(p, site).href;
   const langLinks = (Object.keys(languages) as Lang[]).map((l) => `- [Website (${languages[l]})](${page(pathOf(l))})`).join('\n');
-  const body = `# YesPlayMusic
+  const body = `# S Play Music
 
 > ${en.description}
 
-YesPlayMusic is a free, open-source (GPL-3.0) desktop music player built with MyGo. It has no built-in streaming service: it plays local files out of the box, and every online source (catalog, playlists, lyrics, comments) comes from separately installed, sandboxed plugins. A built-in MCP server lets AI agents search, play, and manage the queue and playlists.
+S Play Music is a free, open-source (GPL-3.0) desktop music player built with MyGo. It has no built-in streaming service: it plays local files out of the box, and every online source (catalog, playlists, lyrics, comments) comes from separately installed, sandboxed plugins. A built-in MCP server lets AI agents search, play, and manage the queue and playlists.
 
 中文简介：${zh.description} 应用使用 MyGo 构建，不内置在线音乐服务，在线曲库、歌单、歌词等都由插件提供；内置 MCP 服务，AI 助手可以搜索、播放、管理播放队列和歌单。
 

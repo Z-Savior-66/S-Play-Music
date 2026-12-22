@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/lyrics"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/lyrics"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // made lays out lyrics whose lines are as high as they are long: one large

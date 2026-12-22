@@ -37,7 +37,7 @@ func TestOnlyWhatChangedIsTold(t *testing.T) {
 
 func TestNotificationsAreNamedAsInFlutter(t *testing.T) {
 	a := NotifyArgs(7, "", "Song", "Artist")
-	if a[0] != "S Play Music" || a[1] != uint32(7) || a[2] != "yesplaymusic" || a[3] != "Song" || a[7] != int32(-1) {
+	if a[0] != "S Play Music" || a[1] != uint32(7) || a[2] != "splaymusic" || a[3] != "Song" || a[7] != int32(-1) {
 		t.Errorf("args %v", a)
 	}
 }

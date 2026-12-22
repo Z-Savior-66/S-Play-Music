@@ -15,8 +15,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/cache"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/cache"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // Policy is how long a kind of data is fresh, and how long it is shown at

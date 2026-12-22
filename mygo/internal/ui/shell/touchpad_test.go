@@ -8,11 +8,11 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/library"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	files "github.com/qier222/YesPlayMusic/mygo/internal/library"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/shell"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/library"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	files "github.com/Z-Savior-66/S-Play-Music/mygo/internal/library"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/shell"
 )
 
 // shelves is a source whose home, Discover and artist have rows that scroll

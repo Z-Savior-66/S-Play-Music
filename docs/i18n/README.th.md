@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **ทุกเพลงของคุณ ในเครื่องเล่นที่ประณีตหนึ่งเดียว**
 
 เครื่องเล่นเพลงเดสก์ท็อปแบบโอเพนซอร์สสำหรับ macOS, Windows และ Linux พร้อมรองรับปลั๊กอิน
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Bahasa Indonesia](README.id.md) | [Italiano](README.it.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | ไทย | [Polski](README.pl.md) | [Nederlands](README.nl.md)
@@ -18,18 +18,18 @@
 
 ## นี่คืออะไร
 
-YesPlayMusic คือเครื่องเล่นเพลงเดสก์ท็อปแบบโอเพนซอร์สและข้ามแพลตฟอร์มสำหรับ macOS, Windows และ Linux ออกแบบด้วยอินเทอร์เฟซที่สะอาดตาและพิถีพิถัน รวบรวมคลังเพลงในเครื่องและแหล่งเพลงจากปลั๊กอินไว้ในที่เดียวอย่างไม่รกตา ไม่ว่าคุณจะฟังคอลเลกชันส่วนตัวหรือต่อยอดความสามารถด้วยปลั๊กอิน YesPlayMusic จะช่วยให้คุณโฟกัสอยู่กับเสียงเพลงได้อย่างเต็มที่
+S Play Music คือเครื่องเล่นเพลงเดสก์ท็อปแบบโอเพนซอร์สและข้ามแพลตฟอร์มสำหรับ macOS, Windows และ Linux ออกแบบด้วยอินเทอร์เฟซที่สะอาดตาและพิถีพิถัน รวบรวมคลังเพลงในเครื่องและแหล่งเพลงจากปลั๊กอินไว้ในที่เดียวอย่างไม่รกตา ไม่ว่าคุณจะฟังคอลเลกชันส่วนตัวหรือต่อยอดความสามารถด้วยปลั๊กอิน S Play Music จะช่วยให้คุณโฟกัสอยู่กับเสียงเพลงได้อย่างเต็มที่
 
 แอปนี้เขียนขึ้นใหม่ทั้งหมดด้วย Flutter (เวอร์ชัน Electron เก่าอยู่ที่[สาขา `1.x`](https://github.com/qier222/YesPlayMusic/tree/1.x)) และ**ไม่ได้มาพร้อมบริการเพลงออนไลน์ใด ๆ** เลย: เพลงในเครื่องเล่นได้ทันทีหลังติดตั้ง ส่วนแค็ตตาล็อกออนไลน์ เพลย์ลิสต์ เนื้อเพลง ความคิดเห็น และอื่น ๆ ล้วนมาจากปลั๊กอิน ปลั๊กอินทำงานในแซนด์บ็อกซ์ที่ฝังอยู่ในแอป และต้องประกาศในรายการ (manifest) ว่าสามารถเข้าถึงเว็บไซต์ ช่องทางแอปภายในเครื่อง และโปรแกรมใดได้บ้าง
 
 ## ดาวน์โหลด
 
-ดาวน์โหลดแพ็กเกจสำหรับระบบของคุณจาก [Releases](https://github.com/qier222/YesPlayMusic/releases/latest):
+ดาวน์โหลดแพ็กเกจสำหรับระบบของคุณจาก [Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest):
 
 | ระบบ | ไฟล์ | หมายเหตุ |
 | --- | --- | --- |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | สำหรับชิปซีรีส์ M |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | เวอร์ชัน Intel แยกต่างหาก |
+| macOS 12+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | สำหรับชิปซีรีส์ M |
+| macOS 12+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | เวอร์ชัน Intel แยกต่างหาก |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` หรือ `-portable.zip` | ตัวติดตั้งไม่มีลายเซ็นโค้ด หาก SmartScreen เตือน ให้คลิก «More info → Run anyway» |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` หรือ `-linux-arm64.tar.gz` | ต้องมี libmpv: `sudo apt install libmpv2` (`libmpv1` สำหรับดิสทริบิวชันเก่ากว่า) ส่วน `host.webSignIn` ของปลั๊กอินต้องใช้ `libwebkit2gtk-4.1-0` ด้วย หากไม่มี แอปยังทำงานได้แต่จะเข้าสู่ระบบผ่านเว็บไม่ได้ |
 
@@ -75,16 +75,6 @@ YesPlayMusic คือเครื่องเล่นเพลงเดสก�
   </tr>
 </table>
 
-### ผลงานอื่น ๆ ของผู้สร้าง YesPlayMusic
-
-<p>
-  <a href="https://apps.apple.com/app/id6826772133">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../images/profile-rewind-dark.png">
-      <img src="../images/profile-rewind-light.png" width="100%" alt="Rewind — สะสม ปรับแต่ง และเล่นเพลงโปรดของคุณบน iPhone และ iPad">
-    </picture>
-  </a>
-</p>
 
 ## การติดตั้งปลั๊กอิน
 
@@ -116,7 +106,7 @@ YesPlayMusic คือเครื่องเล่นเพลงเดสก�
 
 ปลั๊กอินหนึ่งตัวคือไฟล์ `plugin.json` บวกกับโมดูล JavaScript แอปจะแสดงคุณสมบัติตามฟังก์ชันที่ส่งออกมา
 
-ปลั๊กอินจัดวางหน้าหลักและหน้าสำรวจของตนเอง: แอปมีคอมโพเนนต์ในตัวหลายแบบ (การ์ดโหมดพิเศษ ชั้นการ์ดแนวนอน ตารางเพลงแบบแบ่งหน้า ชาร์ต ตารางการ์ด) ให้ปลั๊กอินผสมผสานได้อย่างอิสระ หากต้องการคอมโพเนนต์ประเภทอื่น โปรด[เปิดประเด็น (issue)](https://github.com/qier222/YesPlayMusic/issues/new/choose)
+ปลั๊กอินจัดวางหน้าหลักและหน้าสำรวจของตนเอง: แอปมีคอมโพเนนต์ในตัวหลายแบบ (การ์ดโหมดพิเศษ ชั้นการ์ดแนวนอน ตารางเพลงแบบแบ่งหน้า ชาร์ต ตารางการ์ด) ให้ปลั๊กอินผสมผสานได้อย่างอิสระ หากต้องการคอมโพเนนต์ประเภทอื่น โปรด[เปิดประเด็น (issue)](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose)
 
 ดู[คู่มือการพัฒนาปลั๊กอิน](../plugins.md)สำหรับ API ฉบับสมบูรณ์
 
@@ -127,7 +117,7 @@ YesPlayMusic คือเครื่องเล่นเพลงเดสก�
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -139,8 +129,8 @@ YesPlayMusic คือเครื่องเล่นเพลงเดสก�
 ต้องใช้ Flutter 3.50.1 ขึ้นไป (Dart 3.14 ซึ่งใช้ Build Hooks ในการคอมไพล์ QuickJS ที่รวมมาด้วย)
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music
 flutter pub get
 flutter run -d macos      # หรือ windows / linux
 flutter test
@@ -156,7 +146,7 @@ flutter test
 
 ## ข้อเสนอแนะ
 
-- รายงานปัญหาและข้อเสนอแนะได้ที่ [Issues](https://github.com/qier222/YesPlayMusic/issues/new/choose)
+- รายงานปัญหาและข้อเสนอแนะได้ที่ [Issues](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose)
 - รายงานปัญหาด้านความปลอดภัยแบบส่วนตัว ดู [SECURITY.md](../../SECURITY.md)
 
 ## สัญญาอนุญาต

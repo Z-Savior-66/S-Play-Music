@@ -18,7 +18,7 @@ type Notifications struct {
 // NotifyArgs are the arguments of Notify, as the Flutter runner sends them.
 func NotifyArgs(replaces uint32, icon, title, body string) []any {
 	if icon == "" {
-		icon = "yesplaymusic"
+		icon = "splaymusic"
 	}
 	hints := map[string]dbus.Variant{
 		"suppress-sound": dbus.MakeVariant(true),

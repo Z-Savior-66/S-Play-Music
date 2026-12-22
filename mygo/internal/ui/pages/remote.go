@@ -7,10 +7,10 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/library"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/online"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/widget"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/library"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/online"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/widget"
 )
 
 // remoteSource reports whether a route's source is an online one.

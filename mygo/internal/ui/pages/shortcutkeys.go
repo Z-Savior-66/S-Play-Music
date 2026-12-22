@@ -5,7 +5,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/shortcuts"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/shortcuts"
 )
 
 // ShortcutKeys are the window's keys of the shortcuts' main keys.

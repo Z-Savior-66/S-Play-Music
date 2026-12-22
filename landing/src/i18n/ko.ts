@@ -2,8 +2,8 @@ import type zh from './zh';
 
 const ko: typeof zh = {
   htmlLang: 'ko',
-  title: 'YesPlayMusic — 모든 음악을, 정제된 하나의 플레이어에.',
-  description: 'YesPlayMusic은 macOS, Windows, Linux를 지원하는 오픈소스 크로스 플랫폼 데스크톱 음악 플레이어입니다. 군더더기 없이 정제된 인터페이스 안에 로컬 라이브러리와 플러그인 기반 음악 소스를 하나로 모았습니다. 개인 음악 컬렉션을 감상할 때도, 플러그인으로 기능을 확장할 때도 온전히 음악에만 집중할 수 있습니다.',
+  title: 'S Play Music — 모든 음악을, 정제된 하나의 플레이어에.',
+  description: 'S Play Music은 macOS, Windows, Linux를 지원하는 오픈소스 크로스 플랫폼 데스크톱 음악 플레이어입니다. 군더더기 없이 정제된 인터페이스 안에 로컬 라이브러리와 플러그인 기반 음악 소스를 하나로 모았습니다. 개인 음악 컬렉션을 감상할 때도, 플러그인으로 기능을 확장할 때도 온전히 음악에만 집중할 수 있습니다.',
   nav: { download: '다운로드' },
   hero: {
     title: ['모든 음악을,', '정제된 하나의 플레이어에.'],
@@ -71,9 +71,9 @@ const ko: typeof zh = {
     title: '플랫폼을 선택하세요',
     installVia: '또는 {tool}(으)로 설치',
     platforms: [
-      { os: 'macOS', detail: 'macOS 13 이상', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask yesplaymusic' },
-      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: '설치 프로그램에 코드 서명이 없습니다. SmartScreen 경고가 뜨면 "추가 정보 → 실행"을 차례로 클릭하세요.', installCmd: 'winget install qier222.YesPlayMusic' },
-      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'libmpv가 필요합니다. 배포판의 패키지 관리자로 설치하세요. 예:', noteCmd: 'sudo apt install libmpv2', noteAfter: '오래된 배포판에서는 패키지 이름이 libmpv1입니다.', installCmd: 'flatpak install flathub io.github.qier222.YesPlayMusic' },
+      { os: 'macOS', detail: 'macOS 13 이상', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask splaymusic' },
+      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: '설치 프로그램에 코드 서명이 없습니다. SmartScreen 경고가 뜨면 "추가 정보 → 실행"을 차례로 클릭하세요.', installCmd: 'winget install Savior.SPlayMusic' },
+      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'libmpv가 필요합니다. 배포판의 패키지 관리자로 설치하세요. 예:', noteCmd: 'sudo apt install libmpv2', noteAfter: '오래된 배포판에서는 패키지 이름이 libmpv1입니다.', installCmd: 'flatpak install flathub io.github.z_savior_66.SPlayMusic' },
     ],
   },
   footer: { license: 'GPL-3.0 라이선스 오픈 소스', links: ['GitHub', '플러그인 개발 가이드', '변경 내역', '피드백'] },

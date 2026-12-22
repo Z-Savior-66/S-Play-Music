@@ -6,7 +6,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/settings"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/settings"
 )
 
 // Notifier shows a system notification.
@@ -22,8 +22,8 @@ type TrackNotice struct {
 	Art         []byte
 }
 
-// TrackNoticeID names the track-change notification, as in Flutter.
-const TrackNoticeID = "yesplaymusic.track_change"
+// TrackNoticeID 标识切歌通知，使新通知替换上一条通知。
+const TrackNoticeID = "splaymusic.track_change"
 
 // noticeDelay lets quick skips notify only of the song they end on.
 const noticeDelay = 350 * time.Millisecond

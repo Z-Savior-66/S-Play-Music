@@ -3,7 +3,7 @@ package shell
 import (
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
 )
 
 // Taskbar is the row of buttons under the window's preview on the Windows

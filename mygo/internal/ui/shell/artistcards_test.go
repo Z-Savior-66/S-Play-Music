@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/artwork"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/shell"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/artwork"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/shell"
 )
 
 // The artists of the library, those the source follows, are cards in rows,

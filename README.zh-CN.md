@@ -117,7 +117,7 @@ macOS 和 Windows 正式版分别用 Sparkle 和 WinSparkle 更新，3.0 和 3.1
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```

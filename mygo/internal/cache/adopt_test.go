@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // foundSongs makes n songs as another cache holds them, the last played first.

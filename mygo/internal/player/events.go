@@ -9,7 +9,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // positionStep is the least the position moves between two EventPositions.

@@ -8,11 +8,11 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/plugins"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/theme"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/widget"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/plugins"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/theme"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/widget"
 )
 
 // signIn signs in to the plugin id and says how it went.

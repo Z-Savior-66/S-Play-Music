@@ -2,8 +2,8 @@ import type zh from './zh';
 
 const ja: typeof zh = {
   htmlLang: 'ja',
-  title: 'YesPlayMusic — すべての音楽を、洗練されたひとつのプレイヤーに。',
-  description: 'YesPlayMusic は、macOS、Windows、Linux に対応したオープンソースのクロスプラットフォーム音楽プレイヤーです。余計な装飾を排した洗練されたインターフェースに、ローカルライブラリとプラグインで拡張できる音楽ソースをひとつにまとめました。個人のコレクションを楽しむときも、プラグインで環境を広げるときも、常に音楽そのものに集中できます。',
+  title: 'S Play Music — すべての音楽を、洗練されたひとつのプレイヤーに。',
+  description: 'S Play Music は、macOS、Windows、Linux に対応したオープンソースのクロスプラットフォーム音楽プレイヤーです。余計な装飾を排した洗練されたインターフェースに、ローカルライブラリとプラグインで拡張できる音楽ソースをひとつにまとめました。個人のコレクションを楽しむときも、プラグインで環境を広げるときも、常に音楽そのものに集中できます。',
   nav: { download: 'ダウンロード' },
   hero: {
     title: ['すべての音楽を、', '洗練されたひとつのプレイヤーに。'],
@@ -71,9 +71,9 @@ const ja: typeof zh = {
     title: 'プラットフォームを選択',
     installVia: 'または {tool} でインストール',
     platforms: [
-      { os: 'macOS', detail: 'macOS 13 以降', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask yesplaymusic' },
-      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'インストーラーはコード署名されていません。SmartScreen の警告が出たら「詳細情報」→「実行」の順にクリックしてください。', installCmd: 'winget install qier222.YesPlayMusic' },
-      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'libmpv が必要です。ディストリビューションのパッケージマネージャーでインストールしてください。例:', noteCmd: 'sudo apt install libmpv2', noteAfter: '古いディストリビューションではパッケージ名は libmpv1 です。', installCmd: 'flatpak install flathub io.github.qier222.YesPlayMusic' },
+      { os: 'macOS', detail: 'macOS 13 以降', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask splaymusic' },
+      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'インストーラーはコード署名されていません。SmartScreen の警告が出たら「詳細情報」→「実行」の順にクリックしてください。', installCmd: 'winget install Savior.SPlayMusic' },
+      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'libmpv が必要です。ディストリビューションのパッケージマネージャーでインストールしてください。例:', noteCmd: 'sudo apt install libmpv2', noteAfter: '古いディストリビューションではパッケージ名は libmpv1 です。', installCmd: 'flatpak install flathub io.github.z_savior_66.SPlayMusic' },
     ],
   },
   footer: { license: 'GPL-3.0 ライセンスのオープンソース', links: ['GitHub', 'プラグイン開発ガイド', '変更履歴', 'フィードバック'] },

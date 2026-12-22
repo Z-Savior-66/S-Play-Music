@@ -14,7 +14,7 @@ import (
 
 	"go.senan.xyz/taglib"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // writeWAV makes a second of silence with the tags given.

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
 )
 
 // artistPlugin writes a source with an artist page that has albums, a

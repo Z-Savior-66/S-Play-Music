@@ -93,7 +93,7 @@ func (c Config) HTTPClientConfig() string {
 	if c.RequireAuth && c.Token != "" {
 		server["headers"] = map[string]string{"Authorization": "Bearer " + c.Token}
 	}
-	return indent(map[string]any{"mcpServers": map[string]any{"yesplaymusic": server}})
+	return indent(map[string]any{"mcpServers": map[string]any{"splaymusic": server}})
 }
 
 func indent(v any) string {

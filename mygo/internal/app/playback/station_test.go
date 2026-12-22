@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // tuner answers a station's requests for songs when the test says.

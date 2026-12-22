@@ -47,14 +47,14 @@ for (const [lang, html] of Object.entries(pages)) {
     assert.equal(ld['@context'], 'https://schema.org');
     assert.equal(ld['@type'], 'SoftwareApplication');
     assert.equal(ld['@graph'], undefined, 'no other types in the JSON-LD');
-    assert.equal(ld.name, 'YesPlayMusic');
+    assert.equal(ld.name, 'S Play Music');
     assert.equal(ld.applicationCategory, 'MultimediaApplication');
     assert.equal(ld.operatingSystem, 'macOS 13+, Windows, Linux');
     assert.deepEqual(ld.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' });
-    assert.equal(ld.downloadUrl, 'https://github.com/qier222/YesPlayMusic/releases/latest');
+    assert.equal(ld.downloadUrl, 'https://github.com/Z-Savior-66/S-Play-Music/releases/latest');
     assert.equal(ld.description, d.description);
-    assert.equal(ld.url, `https://yesplaymusic.0xtangerine.com/${lang}/`);
-    assert.deepEqual(ld.author, { '@type': 'Person', name: 'qier222', url: 'https://github.com/qier222' });
+    assert.equal(ld.url, `https://splaymusic-landing.workers.dev/${lang}/`);
+    assert.deepEqual(ld.author, { '@type': 'Person', name: 'Savior', url: 'https://github.com/Z-Savior-66' });
     assert.equal(ld.inLanguage, d.htmlLang);
     assert.equal(ld.aggregateRating, undefined);
     assert.equal(ld.review, undefined);
@@ -98,8 +98,8 @@ test('sitemap.xml has <lastmod> on every URL and keeps hreflang alternates', () 
 
 test('_headers carries immutable caching for hashed assets', () => {
   const headers = dist('_headers');
-  assert.match(headers, /\/_astro\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/);
-  assert.match(headers, /\/llms\.txt\n {2}Content-Type: text\/plain; charset=utf-8/);
+  assert.match(headers, /\/_astro\/\*\r?\n {2}Cache-Control: public, max-age=31536000, immutable/);
+  assert.match(headers, /\/llms\.txt\r?\n {2}Content-Type: text\/plain; charset=utf-8/);
 });
 
 test('Search Console verification file is deployed unchanged', () => {

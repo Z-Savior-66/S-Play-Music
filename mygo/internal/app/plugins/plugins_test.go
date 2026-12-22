@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
-	"github.com/qier222/YesPlayMusic/mygo/internal/plugin"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/plugin"
 )
 
 type fakePrefs struct {

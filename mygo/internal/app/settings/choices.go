@@ -5,7 +5,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
 )
 
 // Swatches are the accent colors to choose from, by name, as Flutter's.

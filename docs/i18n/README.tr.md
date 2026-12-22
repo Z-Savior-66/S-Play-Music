@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **Tüm müziğiniz, özenle işlenmiş tek bir oynatıcıda.**
 
 macOS, Windows ve Linux için eklenti destekli, açık kaynaklı bir masaüstü müzik oynatıcısı.
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Bahasa Indonesia](README.id.md) | [Italiano](README.it.md) | Türkçe | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md)
@@ -18,18 +18,18 @@ macOS, Windows ve Linux için eklenti destekli, açık kaynaklı bir masaüstü 
 
 ## Bu nedir
 
-YesPlayMusic; macOS, Windows ve Linux için geliştirilmiş, açık kaynaklı ve platformlar arası bir masaüstü müzik oynatıcısıdır. Sade ve özenle tasarlanmış arayüzüyle yerel arşivinizi ve eklenti destekli kaynakları karmaşadan uzak, tek bir yerde buluşturur. İster kişisel koleksiyonunuzu dinleyin ister kurulumunuzu eklentilerle genişletin, YesPlayMusic odağı her zaman müziğinizde tutar.
+S Play Music; macOS, Windows ve Linux için geliştirilmiş, açık kaynaklı ve platformlar arası bir masaüstü müzik oynatıcısıdır. Sade ve özenle tasarlanmış arayüzüyle yerel arşivinizi ve eklenti destekli kaynakları karmaşadan uzak, tek bir yerde buluşturur. İster kişisel koleksiyonunuzu dinleyin ister kurulumunuzu eklentilerle genişletin, S Play Music odağı her zaman müziğinizde tutar.
 
 Flutter ile sıfırdan yeniden yazılmış olup (eski Electron sürümü [`1.x` dalında](https://github.com/qier222/YesPlayMusic/tree/1.x) bulunur) **hiçbir çevrimiçi müzik hizmetiyle birlikte gelmez**: yerel müziği kutusundan çıktığı gibi çalar; çevrimiçi kataloglar, çalma listeleri, şarkı sözleri, yorumlar ve benzeri her şey eklentilerden gelir. Eklentiler uygulamanın yerleşik kum havuzunda çalışır; hangi web sitelerine, yerel uygulama kanallarına ve programlara erişebilecekleri bildirim dosyalarında belirtilir.
 
 ## İndir
 
-[Releases](https://github.com/qier222/YesPlayMusic/releases/latest) sayfasından sisteminize uygun paketi indirin:
+[Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest) sayfasından sisteminize uygun paketi indirin:
 
 | Sistem | Dosya | Notlar |
 | --- | --- | --- |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | M serisi çipli cihazlar için |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Ayrı Intel sürümü |
+| macOS 12+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | M serisi çipli cihazlar için |
+| macOS 12+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | Ayrı Intel sürümü |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` veya `-portable.zip` | Kurulum programı kod imzalı değildir; SmartScreen uyarı verirse «Ek bilgi → Yine de çalıştır» seçeneğine tıklayın |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` veya `-linux-arm64.tar.gz` | libmpv gerektirir: `sudo apt install libmpv2` (daha eski dağıtımlarda `libmpv1`). Eklentilerin `host.webSignIn` özelliği ayrıca `libwebkit2gtk-4.1-0` gerektirir; o olmadan da uygulama çalışır ancak web oturum açma kullanılamaz. |
 
@@ -75,16 +75,6 @@ Resmî macOS ve Windows sürümleri güncellemeler için Sparkle ve WinSparkle k
   </tr>
 </table>
 
-### YesPlayMusic’in yaratıcısının diğer projeleri
-
-<p>
-  <a href="https://apps.apple.com/app/id6826772133">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../images/profile-rewind-dark.png">
-      <img src="../images/profile-rewind-light.png" width="100%" alt="Rewind — Sevdiğiniz müzikleri iPhone ve iPad’de biriktirin, kişiselleştirin ve çalın">
-    </picture>
-  </a>
-</p>
 
 ## Eklenti kurma
 
@@ -116,7 +106,7 @@ Resmî macOS ve Windows sürümleri güncellemeler için Sparkle ve WinSparkle k
 
 Bir eklenti, bir `plugin.json` artı bir JavaScript modülüdür; dışa aktarılan işlevler hangi özellikleri sağlıyorsa uygulama onları gösterir.
 
-Eklentiler kendi Ana Sayfa ve Keşfet sayfalarını düzenler: uygulama, eklentilerin serbestçe birleştirebileceği çeşitli yerleşik bileşenlere (özel mod kartları, yatay kart rafları, sayfalı parça ızgaraları, listeler, kart ızgaraları) sahiptir. Farklı türde bir bileşene ihtiyacınız varsa lütfen [bir sorun açın](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+Eklentiler kendi Ana Sayfa ve Keşfet sayfalarını düzenler: uygulama, eklentilerin serbestçe birleştirebileceği çeşitli yerleşik bileşenlere (özel mod kartları, yatay kart rafları, sayfalı parça ızgaraları, listeler, kart ızgaraları) sahiptir. Farklı türde bir bileşene ihtiyacınız varsa lütfen [bir sorun açın](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 
 Tam API için [eklenti geliştirme kılavuzuna](../plugins.md) bakın.
 
@@ -127,7 +117,7 @@ Uygulama, Claude ve Cursor gibi yapay zekâ aracılarının sizin için şarkı 
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -139,8 +129,8 @@ Yalnızca stdio destekleyen istemciler bu depodaki `bin/ypm_mcp_bridge.dart` kö
 Flutter 3.50.1 veya üzeri gereklidir (Dart 3.14; paketlenmiş QuickJS'i derlemek için Build Hooks kullanır).
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music
 flutter pub get
 flutter run -d macos      # veya windows / linux
 flutter test
@@ -156,7 +146,7 @@ Linux arm64'te Flutter'ı [CI'ın yaptığı gibi](../../.github/workflows/ci.ym
 
 ## Geri bildirim
 
-- Sorunları ve önerileri [Issues](https://github.com/qier222/YesPlayMusic/issues/new/choose) bölümünde bildirin.
+- Sorunları ve önerileri [Issues](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose) bölümünde bildirin.
 - Güvenlik sorunlarını gizli olarak bildirin; bkz. [SECURITY.md](../../SECURITY.md).
 
 ## Lisans

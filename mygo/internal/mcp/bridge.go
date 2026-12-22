@@ -21,7 +21,7 @@ func (c Config) StdioBridgeConfig(command string) string {
 	if c.RequireAuth && c.Token != "" {
 		args = append(args, "--token", c.Token)
 	}
-	return indent(map[string]any{"mcpServers": map[string]any{"yesplaymusic": struct {
+	return indent(map[string]any{"mcpServers": map[string]any{"splaymusic": struct {
 		Command string   `json:"command"`
 		Args    []string `json:"args"`
 	}{command, args}}})
@@ -197,7 +197,7 @@ func (b *Bridge) forward(ctx context.Context, line string) string {
 	}
 	switch {
 	case err != nil:
-		return answer(-32001, fmt.Sprintf("Cannot connect to YesPlayMusic MCP Server on 127.0.0.1:%d (%v). Make sure YesPlayMusic is running and MCP Server is enabled in Settings.", b.Port, err))
+		return answer(-32001, fmt.Sprintf("Cannot connect to S Play Music MCP Server on 127.0.0.1:%d (%v). Make sure S Play Music is running and MCP Server is enabled in Settings.", b.Port, err))
 	case status == http.StatusAccepted || strings.TrimSpace(body) == "":
 		return ""
 	case status >= 400:

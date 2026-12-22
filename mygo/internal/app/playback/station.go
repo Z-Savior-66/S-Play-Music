@@ -1,6 +1,6 @@
 package playback
 
-import "github.com/qier222/YesPlayMusic/mygo/internal/model"
+import "github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 
 // Station finds more songs of the station a queue plays, to go on from the
 // song with the ID seed, and gives them to done on the main thread.

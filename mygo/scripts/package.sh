@@ -6,18 +6,18 @@
 #   scripts/package.sh <target> [out-dir]
 #
 # macos-arm64, macos-x64 (macos: this Mac's)
-#               YesPlayMusic-<v>-macos[-x64].zip and .dmg, from out-dir/macos-<arch>/YesPlayMusic.app,
+#               SPlayMusic-<v>-macos[-x64].zip and .dmg, from out-dir/macos-<arch>/S Play Music.app,
 #               with libmpv 0.42.0 built from pinned sources for macOS 13+,
 #               the Dynamic Island and the audio tap. Runs on a Mac with Meson, Ninja, pkg-config and the
 #               Xcode command line tools; both architectures build on either.
 # windows-x64, windows-arm64
-#               YesPlayMusic-<v>-windows-<arch>/ and -portable.zip, with the exe,
+#               SPlayMusic-<v>-windows-<arch>/ and -portable.zip, with the exe,
 #               media_kit's libmpv-2.dll (SHA-256 pins, the 3.1 release's) and,
 #               with the updater's key, WinSparkle.dll. scripts/winres puts the
 #               icon and the version in the exe. ISCC (Inno Setup's compiler,
 #               on Windows) set makes -setup.exe from packaging/windows/installer.iss.
 # linux-x64, linux-arm64 (linux-amd64 too)
-#               YesPlayMusic-<v>-linux-<arch>.tar.gz with the binary, the
+#               SPlayMusic-<v>-linux-<arch>.tar.gz with the binary, the
 #               .desktop entry and the icon; libmpv.so.2 and GTK 4 come from
 #               the system.
 #
@@ -223,17 +223,17 @@ linux-x64 | linux-arm64)
 	base="SPlayMusic-$version-linux-$arch"
 	dir="$work/$base"
 	mkdir -p "$dir"
-	build linux "$goarch" "$dir/yesplaymusic"
-	cp "$here/packaging/linux/yesplaymusic.desktop" "$here/packaging/linux/yesplaymusic.png" "$dir/"
+	build linux "$goarch" "$dir/splaymusic"
+	cp "$here/packaging/linux/splaymusic.desktop" "$here/packaging/linux/splaymusic.png" "$dir/"
 	cat >"$dir/README" <<EOF
 S Play Music $version for Linux $arch.
 Needs libmpv.so.2 (Debian/Ubuntu: libmpv2; Fedora: mpv-libs) and GTK 4.14 or
 later; web sign-in needs WebKitGTK 6.0 (Debian/Ubuntu: libwebkitgtk-6.0-4).
 Install for this user:
-  install -Dm755 yesplaymusic ~/.local/bin/yesplaymusic
-  install -Dm644 yesplaymusic.desktop ~/.local/share/applications/yesplaymusic.desktop
-  install -Dm644 yesplaymusic.png ~/.local/share/icons/hicolor/512x512/apps/yesplaymusic.png
-  sed -i "s|^Exec=yesplaymusic|Exec=\$HOME/.local/bin/yesplaymusic|" ~/.local/share/applications/yesplaymusic.desktop
+  install -Dm755 splaymusic ~/.local/bin/splaymusic
+  install -Dm644 splaymusic.desktop ~/.local/share/applications/splaymusic.desktop
+  install -Dm644 splaymusic.png ~/.local/share/icons/hicolor/512x512/apps/splaymusic.png
+  sed -i "s|^Exec=splaymusic|Exec=\$HOME/.local/bin/splaymusic|" ~/.local/share/applications/splaymusic.desktop
 (GNOME skips an entry whose program isn't on the session's PATH, and
 ~/.local/bin is only there when it existed at login.)
 EOF

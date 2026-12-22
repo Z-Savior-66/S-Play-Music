@@ -6,15 +6,15 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/analytics"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/about"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/library"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/mcpserver"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/online"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/plugins"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/settings"
-	models "github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/analytics"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/about"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/library"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/mcpserver"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/online"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/plugins"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/settings"
+	models "github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
 )
 
 // measurementID is the GA4 stream the anonymous stats go to. Only a release

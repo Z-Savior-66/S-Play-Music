@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 
 export default defineConfig({
-  site: 'https://yesplaymusic.0xtangerine.com',
+  site: 'https://splaymusic-landing.workers.dev',
   integrations: [react()],
   i18n: {
     defaultLocale: 'zh',

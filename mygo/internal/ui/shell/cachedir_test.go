@@ -5,18 +5,18 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/shell"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/shell"
 )
 
 func TestTheCachesMoveAndComeBack(t *testing.T) {
 	w := open(t)
-	root, moves := `C:\Users\me\AppData\Local\YesPlayMusic`, []string{}
+	root, moves := `C:\Users\me\AppData\Local\SPlayMusic`, []string{}
 	w.app.Caches.Root = func() string { return root }
-	w.app.Caches.Custom = func() bool { return root != `C:\Users\me\AppData\Local\YesPlayMusic` }
+	w.app.Caches.Custom = func() bool { return root != `C:\Users\me\AppData\Local\SPlayMusic` }
 	w.app.Caches.Move = func(dir string, done func(bool)) {
 		moves = append(moves, dir)
 		if dir == "" {
-			dir = `C:\Users\me\AppData\Local\YesPlayMusic`
+			dir = `C:\Users\me\AppData\Local\SPlayMusic`
 		}
 		moved := dir != root
 		root = dir
@@ -26,7 +26,7 @@ func TestTheCachesMoveAndComeBack(t *testing.T) {
 	w.Tester = ui.NewTester(shell.View(w.app), width, height)
 	w.step(0)
 	w.click("设置")
-	w.until(func() bool { return w.HasText(`C:\Users\me\AppData\Local\YesPlayMusic`) })
+	w.until(func() bool { return w.HasText(`C:\Users\me\AppData\Local\SPlayMusic`) })
 	if w.HasExactText("重置") {
 		t.Fatal("reset shows for the default folder")
 	}

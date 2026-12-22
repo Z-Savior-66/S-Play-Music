@@ -6,7 +6,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/theme"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/theme"
 )
 
 // Toggle is a switch, on when on says so, whose knob moves with a spring and

@@ -10,15 +10,15 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/library"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/online"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playback"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/assets"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/theme"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/widget"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/library"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/online"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playback"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/assets"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/theme"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/widget"
 )
 
 // Searching waits for typing to stop, and suggestions for less: they are
@@ -64,12 +64,25 @@ type searchRun struct {
 	kinds         []model.SearchKind // that show, without those the source turned out not to have
 	asked         []model.SearchKind
 	results       map[model.SearchKind]*ui.Signal[*model.SearchResult]
+	local         *model.SearchResult // 合并模式下同步命中的本机曲库结果
 	errs          map[model.SearchKind]error
 	busy          map[model.SearchKind]*ui.Signal[bool]
 	pending       *ui.Signal[int]
 }
 
+const searchKindLocal model.SearchKind = model.SourceLocal
+
+func (r *searchRun) localTotal() int {
+	if r.local == nil {
+		return 0
+	}
+	return len(r.local.Tracks) + len(r.local.Albums) + len(r.local.Artists)
+}
+
 func (r *searchRun) count(k model.SearchKind) int {
+	if k == searchKindLocal {
+		return r.localTotal()
+	}
 	v := r.results[k].Get()
 	if v == nil {
 		return 0
@@ -328,6 +341,17 @@ func (p *Pages) startSearch(source, q string) {
 		busy:    map[model.SearchKind]*ui.Signal[bool]{},
 		pending: ui.NewSignal(0),
 	}
+	if source == defaultBundledSourceID && p.localMerged() && p.Library != nil {
+		p.Library.Enter()
+		loc := &model.SearchResult{
+			Tracks:  p.Library.Search(q, model.SearchTracks, 0).Tracks,
+			Albums:  p.Library.Search(q, model.SearchAlbums, 0).Albums,
+			Artists: p.Library.Search(q, model.SearchArtists, 0).Artists,
+		}
+		if len(loc.Tracks)+len(loc.Albums)+len(loc.Artists) > 0 {
+			r.local = tagLocalSearchResult(loc)
+		}
+	}
 	kinds := library.SearchKinds
 	if source != model.SourceLocal {
 		kinds = p.Content.SearchKinds(source)
@@ -343,7 +367,7 @@ func (p *Pages) startSearch(source, q string) {
 	}
 	r.pending.Set(len(r.kinds))
 	r.asked = r.kinds
-	if !slices.Contains(r.kinds, sp.tab.Peek()) {
+	if !slices.Contains(r.kinds, sp.tab.Peek()) && !(sp.tab.Peek() == searchKindLocal && r.localTotal() > 0) {
 		sp.tab.Set("")
 	}
 	sp.run.Set(r)
@@ -361,6 +385,31 @@ func (p *Pages) startSearch(source, q string) {
 			r.pending.Set(r.pending.Peek() - 1)
 		})
 	}
+}
+
+// tagLocalSearchResult 为合并展示的本地专辑与歌手显式标记 SourceLocal，避免点击时误路由到在线插件。
+func tagLocalSearchResult(local *model.SearchResult) *model.SearchResult {
+	out := &model.SearchResult{
+		Tracks: slices.Clone(local.Tracks),
+		Total:  local.Total,
+	}
+	if len(local.Albums) > 0 {
+		out.Albums = make([]*model.Album, len(local.Albums))
+		for i, a := range local.Albums {
+			cp := *a
+			cp.Source = model.SourceLocal
+			out.Albums[i] = &cp
+		}
+	}
+	if len(local.Artists) > 0 {
+		out.Artists = make([]*model.Artist, len(local.Artists))
+		for i, a := range local.Artists {
+			cp := *a
+			cp.Source = model.SourceLocal
+			out.Artists[i] = &cp
+		}
+	}
+	return out
 }
 
 // search1 asks the chosen source for a page of a kind; the library answers at
@@ -560,6 +609,8 @@ func kindLabel(k model.SearchKind) string {
 		return l10n.TabArtistSearch()
 	case model.SearchPlaylists:
 		return l10n.TabPlaylists()
+	case searchKindLocal:
+		return l10n.SourceLocal()
 	}
 	return string(k)
 }
@@ -581,7 +632,7 @@ func (p *Pages) searchResults(r *searchRun, opened func(model.SearchHit)) {
 			atQuarter(0.375, func() { widget.Spinner(28) })
 			return
 		}
-		total, read := 0, len(r.asked) == 0
+		total, read := r.localTotal(), len(r.asked) == 0 || r.localTotal() > 0
 		var firstErr error
 		for _, k := range r.asked {
 			total += r.count(k)
@@ -603,11 +654,15 @@ func (p *Pages) searchResults(r *searchRun, opened func(model.SearchHit)) {
 			})
 			return
 		}
+		kinds := slices.Clone(r.kinds)
+		if r.localTotal() > 0 {
+			kinds = append(kinds, searchKindLocal)
+		}
 		tabs := []model.SearchKind{""}
-		if len(r.kinds) <= 1 {
+		if len(kinds) <= 1 {
 			tabs = nil
 		}
-		tabs = append(tabs, r.kinds...)
+		tabs = append(tabs, kinds...)
 		active := func() model.SearchKind {
 			if t := sp.tab.Get(); slices.Contains(tabs, t) {
 				return t
@@ -735,6 +790,25 @@ func (p *Pages) searchAll(r *searchRun, opened func(model.SearchHit)) {
 						seeAll(l10n.SearchViewAllAlbums(n), false, func() { sp.tab.Set(model.SearchAlbums) })
 					})
 				}
+				if r.localTotal() > 0 {
+					ui.Box().Style(s.Height(28))
+				}
+			}
+			if r.localTotal() > 0 {
+				resultHeader(l10n.SourceLocal(), func() {
+					seeAll(l10n.SearchAllCount(r.localTotal()), true, func() { sp.tab.Set(searchKindLocal) })
+				})
+				ui.Box().Style(s.Height(8))
+				for i, t := range r.local.Tracks[:min(5, len(r.local.Tracks))] {
+					p.resultSong(r, r.local.Tracks, t, i, opened)
+				}
+				if len(r.local.Albums) > 0 {
+					ui.Row().Style(s.Margin(10, 8, 0), s.Gap(16), s.Wrap(true), s.Align(s.Start)).Children(func() {
+						for _, a := range r.local.Albums[:min(4, len(r.local.Albums))] {
+							p.resultAlbum(r, a, opened)
+						}
+					})
+				}
 			}
 		})
 		if len(artists) == 0 && len(lists) == 0 {
@@ -778,6 +852,39 @@ func noneOf(k model.SearchKind) string {
 }
 
 func (p *Pages) searchKind(r *searchRun, k model.SearchKind, opened func(model.SearchHit)) {
+	if k == searchKindLocal {
+		if r.local == nil {
+			return
+		}
+		ui.Column().Style(s.Padding(24, 32, 200)).Children(func() {
+			if len(r.local.Tracks) > 0 {
+				resultHeader(l10n.TabSongs(), nil)
+				ui.Box().Style(s.Height(8))
+				for i, t := range r.local.Tracks {
+					p.resultSong(r, r.local.Tracks, t, i, opened)
+				}
+				ui.Box().Style(s.Height(28))
+			}
+			if len(r.local.Albums) > 0 {
+				resultHeader(l10n.TabAlbums(), nil)
+				ui.Row().Style(s.Margin(10, 8, 0), s.Gap(16), s.Wrap(true), s.Align(s.Start)).Children(func() {
+					for _, a := range r.local.Albums {
+						p.resultAlbum(r, a, opened)
+					}
+				})
+				ui.Box().Style(s.Height(28))
+			}
+			if len(r.local.Artists) > 0 {
+				resultHeader(l10n.TabArtistSearch(), nil)
+				ui.Column().Style(s.Margin(10, 8, 0), s.Width(680)).Children(func() {
+					for _, a := range r.local.Artists {
+						p.resultArtist(r, a, opened)
+					}
+				})
+			}
+		})
+		return
+	}
 	v := r.results[k].Get()
 	if v == nil {
 		return // it failed, while others did not
@@ -886,9 +993,10 @@ func (p *Pages) resultSong(r *searchRun, list []*model.Track, t *model.Track, i 
 }
 
 func (p *Pages) resultAlbum(r *searchRun, a *model.Album, opened func(model.SearchHit)) {
+	routeSrc, hitSrc := r.itemSources(a.Source)
 	b := ui.ButtonBase().Label(widget.RatingLabel(a.Name, a.ContentRating)).OnClick(func() {
-		opened(model.SearchHit{Kind: hitAlbum, Source: r.source, ID: a.ID, Title: a.Name, Sub: a.Artist, Cover: a.Cover, ContentRating: a.ContentRating})
-		p.open(navigation.Route{Page: navigation.Album, ID: a.ID, Source: r.routeSource()})
+		opened(model.SearchHit{Kind: hitAlbum, Source: hitSrc, ID: a.ID, Title: a.Name, Sub: a.Artist, Cover: a.Cover, ContentRating: a.ContentRating})
+		p.open(navigation.Route{Page: navigation.Album, ID: a.ID, Source: routeSrc})
 	})
 	held := p.contextMenu(b, func() menu { return p.albumMenu(a) })
 	b.Group().Style(s.Width(124)).Children(func() {
@@ -909,9 +1017,10 @@ func (p *Pages) resultAlbum(r *searchRun, a *model.Album, opened func(model.Sear
 }
 
 func (p *Pages) resultArtist(r *searchRun, a *model.Artist, opened func(model.SearchHit)) {
+	routeSrc, hitSrc := r.itemSources(a.Source)
 	b := ui.ButtonBase().Label(a.Name).OnClick(func() {
-		opened(model.SearchHit{Kind: hitArtist, Source: r.source, ID: a.ID, Title: a.Name, Cover: a.Cover})
-		p.open(navigation.Route{Page: navigation.Artist, ID: a.ID, Source: r.routeSource()})
+		opened(model.SearchHit{Kind: hitArtist, Source: hitSrc, ID: a.ID, Title: a.Name, Cover: a.Cover})
+		p.open(navigation.Route{Page: navigation.Artist, ID: a.ID, Source: routeSrc})
 	})
 	held := p.contextMenu(b, func() menu {
 		if !remoteSource(a.Source) {
@@ -982,4 +1091,15 @@ func (r *searchRun) routeSource() string {
 		return ""
 	}
 	return r.source
+}
+
+// itemSources 按条目自身的来源决定路由与搜索历史来源，兼容合并后的本地条目与在线条目。
+func (r *searchRun) itemSources(itemSource string) (routeSrc, hitSrc string) {
+	if itemSource == model.SourceLocal || (itemSource == "" && r.source == model.SourceLocal) {
+		return "", model.SourceLocal
+	}
+	if itemSource != "" {
+		return itemSource, itemSource
+	}
+	return r.routeSource(), r.source
 }

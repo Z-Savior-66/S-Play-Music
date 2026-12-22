@@ -6,12 +6,11 @@ import (
 	"path/filepath"
 )
 
-// dirName is the app's folder in the system's data and cache folders. Neither
-// is the Flutter version's, whose data this version reads at most.
-var dirName = "YesPlayMusic-go-dev"
+// dirName 是应用在系统配置与缓存目录下的专属文件夹名。
+var dirName = "SPlayMusic-dev"
 
-// UseReleaseDirs makes UserDirs the released app's, apart from a build's.
-func UseReleaseDirs() { dirName = "YesPlayMusic-go" }
+// UseReleaseDirs 将目录切换为正式发布版路径。
+func UseReleaseDirs() { dirName = "SPlayMusic" }
 
 // Dirs are the folders of the app.
 type Dirs struct {

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/plugin"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/plugin"
 )
 
 // ErrSignInClosed is a web sign-in the user closed before it was done.

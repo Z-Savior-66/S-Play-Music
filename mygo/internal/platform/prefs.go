@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"path/filepath"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // Prefs is what the app remembers of the user's choices.
@@ -67,6 +67,8 @@ type PluginPrefs struct {
 	PluginOrigins map[string]string `json:"pluginOrigins"`
 	// PluginLocalSources are the folders plugins were copied from.
 	PluginLocalSources map[string]string `json:"pluginLocalSources"`
+	// BundledSeeded 记录已初始化释放过的内置默认扩展 ID，避免用户卸载后被重复安装。
+	BundledSeeded []string `json:"bundledSeeded,omitempty"`
 }
 
 // PrefsFile keeps Prefs on disk.

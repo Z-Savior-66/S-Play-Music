@@ -97,7 +97,7 @@ func TestTheStdioConfigRunsTheApp(t *testing.T) {
 	if err := json.Unmarshal([]byte(c.StdioBridgeConfig("/Apps/YPM")), &v); err != nil {
 		t.Fatal(err)
 	}
-	s := v.MCPServers["yesplaymusic"]
+	s := v.MCPServers["splaymusic"]
 	if s.Command != "/Apps/YPM" || strings.Join(s.Args, " ") != "--mcp-stdio --port 18931 --token tok" {
 		t.Fatalf("%+v", s)
 	}

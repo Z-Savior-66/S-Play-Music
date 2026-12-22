@@ -2,8 +2,8 @@ import type zh from './zh';
 
 const vi: typeof zh = {
   htmlLang: 'vi',
-  title: 'YesPlayMusic — Toàn bộ âm nhạc của bạn, trong một trình phát tinh tế.',
-  description: 'YesPlayMusic là trình phát nhạc máy tính mã nguồn mở, đa nền tảng dành cho macOS, Windows và Linux. Được thiết kế với giao diện gọn gàng và chăm chút tỉ mỉ, ứng dụng đưa thư viện nhạc cục bộ cùng các nguồn nhạc từ plugin về chung một nơi — không rườm rà, rối mắt. Dù đang thưởng thức bộ sưu tập cá nhân hay mở rộng trải nghiệm với plugin, YesPlayMusic luôn giữ trọn sự tập trung vào âm nhạc của bạn.',
+  title: 'S Play Music — Toàn bộ âm nhạc của bạn, trong một trình phát tinh tế.',
+  description: 'S Play Music là trình phát nhạc máy tính mã nguồn mở, đa nền tảng dành cho macOS, Windows và Linux. Được thiết kế với giao diện gọn gàng và chăm chút tỉ mỉ, ứng dụng đưa thư viện nhạc cục bộ cùng các nguồn nhạc từ plugin về chung một nơi — không rườm rà, rối mắt. Dù đang thưởng thức bộ sưu tập cá nhân hay mở rộng trải nghiệm với plugin, S Play Music luôn giữ trọn sự tập trung vào âm nhạc của bạn.',
   nav: { download: 'Tải xuống' },
   hero: {
     title: ['Toàn bộ âm nhạc của bạn,', 'trong một trình phát tinh tế.'],
@@ -71,9 +71,9 @@ const vi: typeof zh = {
     title: 'Chọn nền tảng của bạn',
     installVia: 'Hoặc cài qua {tool}',
     platforms: [
-      { os: 'macOS', detail: 'macOS 13+', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask yesplaymusic' },
-      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'Bộ cài chưa có chữ ký số; nếu SmartScreen cảnh báo, hãy bấm “More info → Run anyway”.', installCmd: 'winget install qier222.YesPlayMusic' },
-      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'Cần libmpv2. Cài bằng trình quản lý gói của bản phân phối, ví dụ:', noteCmd: 'sudo apt install libmpv2', noteAfter: 'Trên các bản phân phối cũ, gói có tên libmpv1.', installCmd: 'flatpak install flathub io.github.qier222.YesPlayMusic' },
+      { os: 'macOS', detail: 'macOS 13+', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask splaymusic' },
+      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'Bộ cài chưa có chữ ký số; nếu SmartScreen cảnh báo, hãy bấm “More info → Run anyway”.', installCmd: 'winget install Savior.SPlayMusic' },
+      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'Cần libmpv2. Cài bằng trình quản lý gói của bản phân phối, ví dụ:', noteCmd: 'sudo apt install libmpv2', noteAfter: 'Trên các bản phân phối cũ, gói có tên libmpv1.', installCmd: 'flatpak install flathub io.github.z_savior_66.SPlayMusic' },
     ],
   },
   footer: { license: 'Mã nguồn mở theo giấy phép GPL-3.0', links: ['GitHub', 'Hướng dẫn plugin', 'Nhật ký cập nhật', 'Báo lỗi'] },

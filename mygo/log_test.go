@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
 )
 
 // broken is the standard error of a Windows app without a console.

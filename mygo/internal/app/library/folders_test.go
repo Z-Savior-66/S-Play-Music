@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	files "github.com/qier222/YesPlayMusic/mygo/internal/library"
+	files "github.com/Z-Savior-66/S-Play-Music/mygo/internal/library"
 )
 
 func song(t *testing.T, dir, name string) {

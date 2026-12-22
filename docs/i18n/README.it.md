@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **Tutta la tua musica, in un player raffinato.**
 
 Un player musicale desktop open source per macOS, Windows e Linux — con supporto ai plugin.
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Bahasa Indonesia](README.id.md) | Italiano | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md)
@@ -18,18 +18,18 @@ Un player musicale desktop open source per macOS, Windows e Linux — con suppor
 
 ## Che cos'è
 
-YesPlayMusic è un player musicale desktop open source e multipiattaforma per macOS, Windows e Linux. Progettato con un'interfaccia pulita e curata nei minimi dettagli, riunisce la tua libreria locale e le sorgenti basate su plugin in un unico posto, senza distrazioni. Che tu stia ascoltando la tua collezione personale o estendendo l'app con i plugin, YesPlayMusic lascia tutta la scena alla tua musica.
+S Play Music è un player musicale desktop open source e multipiattaforma per macOS, Windows e Linux. Progettato con un'interfaccia pulita e curata nei minimi dettagli, riunisce la tua libreria locale e le sorgenti basate su plugin in un unico posto, senza distrazioni. Che tu stia ascoltando la tua collezione personale o estendendo l'app con i plugin, S Play Music lascia tutta la scena alla tua musica.
 
 Riscritto da zero in Flutter (la vecchia versione Electron si trova nel [branch `1.x`](https://github.com/qier222/YesPlayMusic/tree/1.x)), **non include alcun servizio musicale online**: riproduce la musica locale appena installato, mentre cataloghi online, playlist, testi, commenti e quant'altro provengono tutti dai plugin. I plugin vengono eseguiti in una sandbox integrata nell'app; i loro manifest dichiarano a quali siti web, canali locali delle app e programmi possono accedere.
 
 ## Download
 
-Scarica il pacchetto per il tuo sistema da [Releases](https://github.com/qier222/YesPlayMusic/releases/latest):
+Scarica il pacchetto per il tuo sistema da [Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest):
 
 | Sistema | File | Note |
 | --- | --- | --- |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | Per i chip della serie M |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Versione dedicata per Intel |
+| macOS 12+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | Per i chip della serie M |
+| macOS 12+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | Versione dedicata per Intel |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` o `-portable.zip` | Il programma di installazione non è firmato digitalmente; se SmartScreen mostra un avviso, fai clic su «Ulteriori informazioni → Esegui comunque» |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` o `-linux-arm64.tar.gz` | Richiede libmpv: `sudo apt install libmpv2` (`libmpv1` sulle distribuzioni più vecchie). Il `host.webSignIn` dei plugin richiede anche `libwebkit2gtk-4.1-0`; l'app funziona anche senza, ma l'accesso via web non è disponibile. |
 
@@ -75,16 +75,6 @@ Le versioni ufficiali per macOS e Windows si aggiornano tramite Sparkle e WinSpa
   </tr>
 </table>
 
-### Altri progetti del creatore di YesPlayMusic
-
-<p>
-  <a href="https://apps.apple.com/app/id6826772133">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../images/profile-rewind-dark.png">
-      <img src="../images/profile-rewind-light.png" width="100%" alt="Rewind — Colleziona, personalizza e riproduci la tua musica preferita su iPhone e iPad">
-    </picture>
-  </a>
-</p>
 
 ## Installare i plugin
 
@@ -116,7 +106,7 @@ Le versioni ufficiali per macOS e Windows si aggiornano tramite Sparkle e WinSpa
 
 Un plugin è un `plugin.json` più un modulo JavaScript; l'app mostra le funzionalità fornite dalle funzioni esportate.
 
-I plugin organizzano da sé le proprie pagine Home ed Esplora: l'app dispone di diversi componenti integrati (schede in modalità speciale, scaffali orizzontali di schede, griglie di brani paginate, classifiche, griglie di schede) che i plugin possono combinare liberamente. Se ti serve un tipo diverso di componente, [apri una issue](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+I plugin organizzano da sé le proprie pagine Home ed Esplora: l'app dispone di diversi componenti integrati (schede in modalità speciale, scaffali orizzontali di schede, griglie di brani paginate, classifiche, griglie di schede) che i plugin possono combinare liberamente. Se ti serve un tipo diverso di componente, [apri una issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 
 Consulta la [guida allo sviluppo dei plugin](../plugins.md) per l'API completa.
 
@@ -127,7 +117,7 @@ L'app include un server MCP integrato che consente ad agenti IA come Claude e Cu
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -139,8 +129,8 @@ I client che supportano solo stdio possono usare il bridge `bin/ypm_mcp_bridge.d
 Richiede Flutter 3.50.1 o successivo (Dart 3.14, che usa Build Hooks per compilare il QuickJS integrato).
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music
 flutter pub get
 flutter run -d macos      # oppure windows / linux
 flutter test
@@ -156,7 +146,7 @@ Su Linux arm64, installa Flutter dal suo tag Git [come fa la CI](../../.github/w
 
 ## Feedback
 
-- Segnala problemi e suggerimenti nelle [issue](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+- Segnala problemi e suggerimenti nelle [issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 - Segnala i problemi di sicurezza in privato; vedi [SECURITY.md](../../SECURITY.md).
 
 ## Licenza

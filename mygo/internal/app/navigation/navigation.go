@@ -29,6 +29,7 @@ const (
 	Playlists = "playlists"
 	Artists   = "artists"
 	Folders   = "folders"
+	Local     = "local"
 )
 
 // Route is a place in the app: a page, and what it shows.

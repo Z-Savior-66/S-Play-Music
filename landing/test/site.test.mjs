@@ -28,19 +28,19 @@ test('plugin guide links match the landing page language', () => {
 
 test('the /download/ endpoint redirects to the real asset of the latest release', async () => {
   const assets = ['macos.dmg', 'macos-x64.dmg', 'windows-x64-setup.exe', 'windows-x64-portable.zip', 'linux-x64.tar.gz', 'linux-arm64.tar.gz']
-    .map((suffix) => ({ name: `YesPlayMusic-3.2.1-${suffix}` }));
+    .map((suffix) => ({ name: `SPlayMusic-3.2.1-${suffix}` }));
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => Response.json({ tag_name: 'v3.2.1', assets });
   try {
     for (const suffix of ['macos.dmg', 'macos-x64.dmg', 'windows-x64-setup.exe', 'windows-x64-portable.zip', 'linux-x64.tar.gz', 'linux-arm64.tar.gz']) {
       const res = await worker.fetch(
-        new Request(`https://yesplaymusic.0xtangerine.com/download/${suffix}`),
+        new Request(`https://splaymusic-landing.workers.dev/download/${suffix}`),
         { ASSETS: { fetch: () => new Response('asset') } },
       );
       assert.equal(res.status, 302, suffix);
       assert.equal(
         res.headers.get('Location'),
-        `https://github.com/qier222/YesPlayMusic/releases/download/v3.2.1/YesPlayMusic-3.2.1-${suffix}`,
+        `https://github.com/Z-Savior-66/S-Play-Music/releases/download/v3.2.1/SPlayMusic-3.2.1-${suffix}`,
         suffix,
       );
     }
@@ -54,11 +54,11 @@ test('the /download/ endpoint falls back to the releases page when the API fails
   globalThis.fetch = async () => new Response(null, { status: 403 });
   try {
     const res = await worker.fetch(
-      new Request('https://yesplaymusic.0xtangerine.com/download/macos.dmg'),
+      new Request('https://splaymusic-landing.workers.dev/download/macos.dmg'),
       { ASSETS: { fetch: () => new Response('asset') } },
     );
     assert.equal(res.status, 302);
-    assert.equal(res.headers.get('Location'), 'https://github.com/qier222/YesPlayMusic/releases/latest');
+    assert.equal(res.headers.get('Location'), 'https://github.com/Z-Savior-66/S-Play-Music/releases/latest');
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -66,7 +66,7 @@ test('the /download/ endpoint falls back to the releases page when the API fails
 
 test('unknown /download/ paths are served as static assets, not redirected', async () => {
   const res = await worker.fetch(
-    new Request('https://yesplaymusic.0xtangerine.com/download/evil.exe'),
+    new Request('https://splaymusic-landing.workers.dev/download/evil.exe'),
     { ASSETS: { fetch: () => new Response('static-asset') } },
   );
   assert.equal(await res.text(), 'static-asset');
@@ -136,7 +136,7 @@ test('no dictionary mentions the discontinued online service', () => {
 
 async function fetchRoot(headers) {
   return worker.fetch(
-    new Request('https://yesplaymusic.0xtangerine.com/', { headers }),
+    new Request('https://splaymusic-landing.workers.dev/', { headers }),
     { ASSETS: { fetch: () => new Response('asset') } },
   );
 }
@@ -265,14 +265,14 @@ test('the build emits a page for every language with the right html lang and hre
       assert.ok(html.includes(`hreflang="${htmlLangOf[other]}"`), `${lang} must link hreflang ${htmlLangOf[other]}`);
     }
     assert.ok(html.includes('hreflang="x-default"'), `${lang} must link x-default`);
-    assert.ok(html.includes(`rel="canonical" href="https://yesplaymusic.0xtangerine.com/${lang}/"`), `${lang} canonical must point at its own page`);
+    assert.ok(html.includes(`rel="canonical" href="https://splaymusic-landing.workers.dev/${lang}/"`), `${lang} canonical must point at its own page`);
   }
 });
 
 test('the build emits sitemap.xml and llms.txt covering every language', { skip: !distExists }, () => {
   const sitemap = readFileSync(new URL('sitemap.xml', dist), 'utf8');
   for (const lang of langCodes) {
-    assert.ok(sitemap.includes(`<loc>https://yesplaymusic.0xtangerine.com/${lang}/</loc>`), `sitemap must list /${lang}/`);
+    assert.ok(sitemap.includes(`<loc>https://splaymusic-landing.workers.dev/${lang}/</loc>`), `sitemap must list /${lang}/`);
     assert.ok(sitemap.includes(`hreflang="${htmlLangOf[lang]}"`), `sitemap must declare hreflang ${htmlLangOf[lang]}`);
   }
   assert.ok(sitemap.includes('hreflang="x-default"'));

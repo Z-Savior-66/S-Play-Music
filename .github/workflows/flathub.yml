@@ -2,7 +2,7 @@
 # from mygo/packaging/flathub: the tag and its commit filled in, and the Go
 # modules listed for the offline build (go.mod.yml, modules.txt, made by
 # flatpak-go-mod). They are kept as the workflow's artifact "flathub-<tag>",
-# to copy into flathub/io.github.qier222.YesPlayMusic.
+# to copy into flathub/io.github.z_savior_66.SPlayMusic.
 #
 # That repository's update.yml still regenerates the Flutter manifest. Until
 # it is changed to take these files, the repository variable
@@ -66,9 +66,9 @@ jobs:
           commit=$(git rev-parse HEAD)
           sed -e "s|tag: v0.0.0 # set by flathub.yml|tag: $TAG|" \
               -e "s|commit: '0000000000000000000000000000000000000000' # set by flathub.yml|commit: $commit|" \
-              mygo/packaging/flathub/io.github.qier222.YesPlayMusic.yaml > flathub/io.github.qier222.YesPlayMusic.yaml
-          grep -q "tag: $TAG" flathub/io.github.qier222.YesPlayMusic.yaml
-          grep -q "commit: $commit" flathub/io.github.qier222.YesPlayMusic.yaml
+              mygo/packaging/flathub/io.github.z_savior_66.SPlayMusic.yaml > flathub/io.github.z_savior_66.SPlayMusic.yaml
+          grep -q "tag: $TAG" flathub/io.github.z_savior_66.SPlayMusic.yaml
+          grep -q "commit: $commit" flathub/io.github.z_savior_66.SPlayMusic.yaml
           ls -l flathub
       - uses: actions/upload-artifact@v7
         if: steps.check.outputs.skip != 'true'
@@ -79,10 +79,10 @@ jobs:
         if: steps.check.outputs.skip != 'true' && vars.FLATHUB_UPDATE_GO == 'true'
         env:
           # WINGET_TOKEN: a classic PAT (public_repo) with write access to
-          # flathub/io.github.qier222.YesPlayMusic.
+          # flathub/io.github.z_savior_66.SPlayMusic.
           GH_TOKEN: ${{ secrets.WINGET_TOKEN }}
         run: |
           gh workflow run update.yml \
-            -R flathub/io.github.qier222.YesPlayMusic \
+            -R flathub/io.github.z_savior_66.SPlayMusic \
             -f target_version="$TAG"
-          echo "https://github.com/flathub/io.github.qier222.YesPlayMusic/actions/workflows/update.yml"
+          echo "https://github.com/flathub/io.github.z_savior_66.SPlayMusic/actions/workflows/update.yml"

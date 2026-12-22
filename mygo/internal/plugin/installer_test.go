@@ -512,3 +512,154 @@ func TestOverlapAndLinkedPlugins(t *testing.T) {
 		}
 	}
 }
+
+func TestGitHubRateLimitFallsBackToWeb(t *testing.T) {
+	rateLimitedAPI := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.Contains(r.URL.Path, "secondary") {
+			w.WriteHeader(http.StatusTooManyRequests)
+			return
+		}
+		w.WriteHeader(http.StatusForbidden)
+	}))
+	t.Cleanup(rateLimitedAPI.Close)
+
+	assetZip := makeZip(t, map[string]string{
+		"plugin.json": `{"id":"gh.asset","name":"Asset Plugin","version":"1.2.3"}`,
+		"index.js":    "export async function search(){}",
+	})
+	tagZip := makeZip(t, map[string]string{
+		"repo-v2.0.0/plugin.json": `{"id":"gh.tag","name":"Tag Plugin","version":"2.0.0"}`,
+		"repo-v2.0.0/index.js":    "export async function lyrics(){}",
+	})
+	headZip := makeZip(t, map[string]string{
+		"repo-main/plugin.json": `{"id":"gh.head","name":"Head Plugin","version":"0.1.0"}`,
+		"repo-main/index.js":    "export async function playlists(){}",
+	})
+	branchZip := makeZip(t, map[string]string{
+		"repo-dev/sub/plugin.json": `{"id":"gh.branch","name":"Branch Plugin","version":"0.2.0"}`,
+		"repo-dev/sub/index.js":    "export async function album(){}",
+	})
+
+	var web *httptest.Server
+	web = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/alice/with-asset/releases/latest":
+			http.Redirect(w, r, web.URL+"/alice/with-asset/releases/tag/v1.2.3", http.StatusFound)
+		case "/alice/with-asset/releases/expanded_assets/v1.2.3":
+			_, _ = w.Write([]byte(`<a href="/Alice/with-asset/releases/download/v1.2.3/plugin.zip">plugin.zip</a><a href="/alice/with-asset/archive/refs/tags/v1.2.3.zip">src</a>`))
+		case "/Alice/with-asset/releases/download/v1.2.3/plugin.zip":
+			_, _ = w.Write(assetZip)
+
+		case "/alice/secondary/releases/latest":
+			http.Redirect(w, r, web.URL+"/alice/secondary/releases/tag/v2.0.0", http.StatusFound)
+		case "/alice/secondary/releases/expanded_assets/v2.0.0":
+			_, _ = w.Write([]byte(`<a href="/alice/secondary/archive/refs/tags/v2.0.0.zip">src</a>`))
+		case "/alice/secondary/archive/refs/tags/v2.0.0.zip":
+			_, _ = w.Write(tagZip)
+
+		case "/alice/no-release/releases/latest":
+			http.Redirect(w, r, web.URL+"/alice/no-release/releases", http.StatusFound)
+		case "/alice/no-release/archive/HEAD.zip":
+			_, _ = w.Write(headZip)
+
+		case "/alice/branch-repo/archive/dev.zip":
+			_, _ = w.Write(branchZip)
+
+		case "/alice/tag-repo/releases/tag/v2.0.0":
+			w.WriteHeader(http.StatusOK)
+		case "/alice/tag-repo/releases/expanded_assets/v2.0.0":
+			_, _ = w.Write([]byte(`<a href="/alice/tag-repo/archive/refs/tags/v2.0.0.zip">src</a>`))
+		case "/alice/tag-repo/archive/refs/tags/v2.0.0.zip":
+			_, _ = w.Write(tagZip)
+
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	t.Cleanup(web.Close)
+
+	e := newInstallEnv(t)
+	e.in.GitHubAPI = rateLimitedAPI.URL
+	e.in.GitHubWeb = web.URL
+
+	// 1. 有 Release 且带 .zip 附件（API 403）
+	pkg, err := e.in.Fetch("github.com/alice/with-asset")
+	if err != nil {
+		t.Fatalf("with-asset: %v", err)
+	}
+	if pkg.Manifest.ID() != "gh.asset" || pkg.Release != "v1.2.3" {
+		t.Fatalf("with-asset got %+v", pkg)
+	}
+	pkg.Discard()
+
+	// 2. 有 Release 但无 .zip 附件（API 429），回退 tag 源码包
+	pkg, err = e.in.Fetch("github.com/alice/secondary")
+	if err != nil {
+		t.Fatalf("secondary: %v", err)
+	}
+	if pkg.Manifest.ID() != "gh.tag" || pkg.Release != "v2.0.0" {
+		t.Fatalf("secondary got %+v", pkg)
+	}
+	pkg.Discard()
+
+	// 3. 无 Release 仓库，回退默认分支 HEAD.zip
+	pkg, err = e.in.Fetch("github.com/alice/no-release")
+	if err != nil {
+		t.Fatalf("no-release: %v", err)
+	}
+	if pkg.Manifest.ID() != "gh.head" || pkg.Release != "" {
+		t.Fatalf("no-release got %+v", pkg)
+	}
+	pkg.Discard()
+
+	// 4. 指定分支与子目录
+	pkg, err = e.in.Fetch("https://github.com/alice/branch-repo/tree/dev/sub")
+	if err != nil {
+		t.Fatalf("branch-repo: %v", err)
+	}
+	if pkg.Manifest.ID() != "gh.branch" {
+		t.Fatalf("branch-repo got %+v", pkg)
+	}
+	pkg.Discard()
+
+	// 5. 指定存在的 Tag
+	pkg, err = e.in.Fetch("https://github.com/alice/tag-repo/releases/tag/v2.0.0")
+	if err != nil {
+		t.Fatalf("tag-repo: %v", err)
+	}
+	if pkg.Manifest.ID() != "gh.tag" || pkg.Release != "v2.0.0" {
+		t.Fatalf("tag-repo got %+v", pkg)
+	}
+	pkg.Discard()
+
+	// 6. 仓库不存在应返回 InstallRepoNotFound 而非限流错误
+	_, err = e.in.Fetch("github.com/alice/missing-repo")
+	var ie *InstallError
+	if !errors.As(err, &ie) || ie.Kind != InstallRepoNotFound {
+		t.Fatalf("missing-repo want InstallRepoNotFound, got %v", err)
+	}
+
+	// 7. 指定不存在的 Tag 应返回 InstallNotFound
+	_, err = e.in.Fetch("github.com/alice/tag-repo/releases/tag/v9.9.9")
+	if !errors.As(err, &ie) || ie.Kind != InstallNotFound {
+		t.Fatalf("missing-tag want InstallNotFound, got %v", err)
+	}
+
+	// 8. LatestGitHubVersion 限流降级
+	v, err := e.in.LatestGitHubVersion(ParseGitHub("alice/with-asset"))
+	if err != nil || v != "1.2.3" {
+		t.Fatalf("latest version = %q, %v", v, err)
+	}
+	v, err = e.in.LatestGitHubVersion(ParseGitHub("alice/no-release"))
+	if err != nil || v != "" {
+		t.Fatalf("no-release latest version = %q, %v", v, err)
+	}
+
+	// 9. 仅设置自定义 GitHubAPI 且未设置 GitHubWeb 时，不访问公网，仍返回 InstallRateLimited
+	isolated := newInstallEnv(t)
+	isolated.in.GitHubAPI = rateLimitedAPI.URL
+	_, err = isolated.in.Fetch("github.com/alice/with-asset")
+	if !errors.As(err, &ie) || ie.Kind != InstallRateLimited {
+		t.Fatalf("isolated rate limit want InstallRateLimited, got %v", err)
+	}
+}

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
 )
 
 // An artist of the library with no picture of their own shows the one of

@@ -5,9 +5,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/shortcuts"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/pages"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/shortcuts"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/pages"
 )
 
 // RunShortcut does what a shortcut's action does.

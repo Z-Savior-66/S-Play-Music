@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **Вся ваша музыка в одном выверенном плеере.**
 
 Настольный музыкальный плеер с открытым исходным кодом для macOS, Windows и Linux — с поддержкой плагинов.
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | Русский | [Português](README.pt.md) | [Bahasa Indonesia](README.id.md) | [Italiano](README.it.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md)
@@ -18,18 +18,18 @@
 
 ## Что это такое
 
-YesPlayMusic — кроссплатформенный настольный музыкальный плеер с открытым исходным кодом для macOS, Windows и Linux. Благодаря лаконичному и тщательно проработанному интерфейсу он объединяет вашу локальную медиатеку и источники на базе плагинов в одном месте — без лишнего шума. Слушаете ли вы личную коллекцию или расширяете возможности плеера плагинами, в центре внимания остаётся только музыка.
+S Play Music — кроссплатформенный настольный музыкальный плеер с открытым исходным кодом для macOS, Windows и Linux. Благодаря лаконичному и тщательно проработанному интерфейсу он объединяет вашу локальную медиатеку и источники на базе плагинов в одном месте — без лишнего шума. Слушаете ли вы личную коллекцию или расширяете возможности плеера плагинами, в центре внимания остаётся только музыка.
 
 Приложение полностью переписано на Flutter (старая версия на Electron находится в [ветке `1.x`](https://github.com/qier222/YesPlayMusic/tree/1.x)), и в нём **нет встроенных онлайн-музыкальных сервисов**: локальная музыка играет сразу после установки, а онлайн-каталоги, плейлисты, тексты песен, комментарии и прочее поступают от плагинов. Плагины работают в изолированной песочнице, встроенной в приложение; в их манифестах объявлено, к каким сайтам, локальным каналам приложений и программам у них есть доступ.
 
 ## Скачать
 
-Скачайте пакет для вашей системы со страницы [Releases](https://github.com/qier222/YesPlayMusic/releases/latest):
+Скачайте пакет для вашей системы со страницы [Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest):
 
 | Система | Файл | Примечания |
 | --- | --- | --- |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | Для компьютеров с чипами серии M |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Отдельная сборка для Intel |
+| macOS 12+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | Для компьютеров с чипами серии M |
+| macOS 12+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | Отдельная сборка для Intel |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` или `-portable.zip` | Установщик не имеет цифровой подписи; при предупреждении SmartScreen нажмите «Подробнее → Выполнить в любом случае» |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` или `-linux-arm64.tar.gz` | Требуется libmpv: `sudo apt install libmpv2` (`libmpv1` в более старых дистрибутивах). Для `host.webSignIn` в плагинах также нужен `libwebkit2gtk-4.1-0`; без него приложение работает, но веб-вход недоступен. |
 
@@ -75,16 +75,6 @@ YesPlayMusic — кроссплатформенный настольный му�
   </tr>
 </table>
 
-### Другие проекты автора YesPlayMusic
-
-<p>
-  <a href="https://apps.apple.com/app/id6826772133">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../images/profile-rewind-dark.png">
-      <img src="../images/profile-rewind-light.png" width="100%" alt="Rewind — Собирайте, оформляйте по своему вкусу и слушайте любимую музыку на iPhone и iPad">
-    </picture>
-  </a>
-</p>
 
 ## Установка плагинов
 
@@ -116,7 +106,7 @@ YesPlayMusic — кроссплатформенный настольный му�
 
 Плагин — это `plugin.json` плюс модуль JavaScript; приложение показывает те возможности, которые предоставляют экспортируемые функции.
 
-Страницы «Главная» и «Обзор» плагины компонуют сами: в приложение встроено несколько компонентов (карточки специальных режимов, горизонтальные полки карточек, постраничные сетки треков, чарты, сетки карточек), которые можно свободно сочетать. Если вам нужен компонент другого вида, [создайте задачу](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+Страницы «Главная» и «Обзор» плагины компонуют сами: в приложение встроено несколько компонентов (карточки специальных режимов, горизонтальные полки карточек, постраничные сетки треков, чарты, сетки карточек), которые можно свободно сочетать. Если вам нужен компонент другого вида, [создайте задачу](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 
 Полный API описан в [руководстве по разработке плагинов](../plugins.md).
 
@@ -127,7 +117,7 @@ YesPlayMusic — кроссплатформенный настольный му�
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -139,8 +129,8 @@ YesPlayMusic — кроссплатформенный настольный му�
 Требуется Flutter 3.50.1 или новее (Dart 3.14, который использует Build Hooks для компиляции встроенного QuickJS).
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music
 flutter pub get
 flutter run -d macos      # или windows / linux
 flutter test
@@ -156,7 +146,7 @@ flutter test
 
 ## Обратная связь
 
-- О проблемах и предложениях сообщайте в [задачах](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+- О проблемах и предложениях сообщайте в [задачах](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 - О проблемах безопасности сообщайте конфиденциально; см. [SECURITY.md](../../SECURITY.md).
 
 ## Лицензия

@@ -35,7 +35,7 @@ public func updaterStart(_ url: UnsafePointer<CChar>, _ auto: Int32) -> Int32 {
   do {
     try c.updater.start()
   } catch {
-    NSLog("YesPlayMusic: Sparkle: %@", error.localizedDescription)
+    NSLog("S Play Music: Sparkle: %@", error.localizedDescription)
     return 0
   }
   controller = c

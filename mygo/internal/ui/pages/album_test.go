@@ -5,8 +5,8 @@ import (
 
 	s "github.com/egoist/mygo/style"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
 )
 
 func TestTheAlbumFooterHasTheDateAndCopyright(t *testing.T) {

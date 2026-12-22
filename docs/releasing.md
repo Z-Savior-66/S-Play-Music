@@ -100,18 +100,18 @@ The macOS jobs run on GitHub's `macos-latest` runners; the Go version needs no p
 
 `.github/workflows/winget.yml` runs when a release is **published** and opens a
 pull request at [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs)
-for the new version. It needs one-time setup on the `qier222` account:
+for the new version. It needs one-time setup on the `Z-Savior-66` account:
 
 1. Create a **classic** personal access token at
    <https://github.com/settings/tokens/new> with the `public_repo` **and
    `workflow`** scopes (fine-grained tokens are not supported). The `workflow`
    scope lets the action sync the fork when upstream changes workflow files;
    without it the action occasionally fails and you must sync the fork manually.
-2. Fork <https://github.com/microsoft/winget-pkgs> under the **qier222** account
+2. Fork <https://github.com/microsoft/winget-pkgs> under the **Z-Savior-66** account
    (default fork name `winget-pkgs`, keep it). If you ever fork it under a
    different account instead, set the action's `fork-user` input.
 3. Add the token as a repository secret named `WINGET_TOKEN` under
-   qier222/YesPlayMusic → Settings → Secrets and variables → Actions.
+   Z-Savior-66/S-Play-Music → Settings → Secrets and variables → Actions.
 
 Notes:
 
@@ -127,11 +127,11 @@ Notes:
 
 ### Flathub
 
-The Flathub manifest of the Go version is `mygo/packaging/flathub/io.github.qier222.YesPlayMusic.yaml`: libmpv as in 3.1, then the app, built offline with Go's archive and the Go modules flatpak-go-mod lists. When a release is published, `.github/workflows/flathub.yml` fills in the tag and commit, runs `flatpak-go-mod -dest-pref mygo/ mygo` and keeps the manifest, `go.mod.yml` and `modules.txt` as the workflow artifact `flathub-<tag>`.
+The Flathub manifest of the Go version is `mygo/packaging/flathub/io.github.z_savior_66.SPlayMusic.yaml`: libmpv as in 3.1, then the app, built offline with Go's archive and the Go modules flatpak-go-mod lists. When a release is published, `.github/workflows/flathub.yml` fills in the tag and commit, runs `flatpak-go-mod -dest-pref mygo/ mygo` and keeps the manifest, `go.mod.yml` and `modules.txt` as the workflow artifact `flathub-<tag>`.
 
-The update workflow of [flathub/io.github.qier222.YesPlayMusic](https://github.com/flathub/io.github.qier222.YesPlayMusic) still regenerates the Flutter manifest. For 3.2, copy the three files there (with a `<release>` entry in the metainfo) in a pull request, and change its `update.yml` to do the same as `flathub.yml`. Then set the repository variable `FLATHUB_UPDATE_GO` to `true`, and `flathub.yml` triggers it again on each release (with `WINGET_TOKEN`, which needs write access there).
+The update workflow of [flathub/io.github.z_savior_66.SPlayMusic](https://github.com/flathub/io.github.z_savior_66.SPlayMusic) still regenerates the Flutter manifest. For 3.2, copy the three files there (with a `<release>` entry in the metainfo) in a pull request, and change its `update.yml` to do the same as `flathub.yml`. Then set the repository variable `FLATHUB_UPDATE_GO` to `true`, and `flathub.yml` triggers it again on each release (with `WINGET_TOKEN`, which needs write access there).
 
-The MPRIS name of the Go version is `org.mpris.MediaPlayer2.YesPlayMusic` (3.1's was lower case); the manifest owns it and its `.instance<n>` names.
+The MPRIS name of the Go version is `org.mpris.MediaPlayer2.SPlayMusic` (3.1's was lower case); the manifest owns it and its `.instance<n>` names.
 
 ### Automatic website deployment (Cloudflare Workers)
 
@@ -146,7 +146,7 @@ When changes under `landing/` land on `main`, or when you run `.github/workflows
 
 ```sh
 cd mygo
-scripts/package.sh macos-arm64     # on a Mac: YesPlayMusic-<v>-macos.zip and .dmg
+scripts/package.sh macos-arm64     # on a Mac: SPlayMusic-<v>-macos.zip and .dmg
 scripts/package.sh macos-x64       # on a Mac too: -macos-x64.zip and .dmg
 scripts/package.sh windows-x64     # anywhere with bsdtar: the folder and -portable.zip
 scripts/package.sh windows-arm64

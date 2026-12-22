@@ -3,7 +3,7 @@
 package main
 
 import (
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
 	"log"
 	"os"
 	"strings"
@@ -13,7 +13,7 @@ import (
 	// It lets a test drive the app through the socket in $MYGO_AUTOMATION.
 	_ "github.com/egoist/mygo/plugins/automation"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/shell"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/shell"
 )
 
 // A test must not get in the way of who uses the computer: the app stays out

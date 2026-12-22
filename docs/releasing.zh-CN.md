@@ -100,16 +100,16 @@ macOS 任务跑在 GitHub 的 `macos-latest` 运行器上；Go 版不需要特�
 
 `.github/workflows/winget.yml` 在 Release **正式发布（published）** 时运行，
 向 [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) 提交新版本的
-清单 PR。需要在 `qier222` 账号上做一次性的配置：
+清单 PR。需要在 `Z-Savior-66` 账号上做一次性的配置：
 
 1. 在 <https://github.com/settings/tokens/new> 创建 **classic** 个人访问令牌，
    勾选 `public_repo` **和** `workflow` 两个 scope（不支持 fine-grained token）。
    `workflow` scope 让 Action 能在上游改动 workflow 文件时同步 fork；
    没有它 Action 偶尔会失败，需要手动同步 fork。
-2. 用 **qier222** 账号 fork <https://github.com/microsoft/winget-pkgs>
+2. 用 **Z-Savior-66** 账号 fork <https://github.com/microsoft/winget-pkgs>
    （保持默认 fork 名 `winget-pkgs`）。如果 fork 到其他账号，
    需要设置 Action 的 `fork-user` 输入。
-3. 在 qier222/YesPlayMusic → Settings → Secrets and variables → Actions 添加
+3. 在 Z-Savior-66/S-Play-Music → Settings → Secrets and variables → Actions 添加
    名为 `WINGET_TOKEN` 的仓库 secret，值为该令牌。
 
 注意：
@@ -125,11 +125,11 @@ macOS 任务跑在 GitHub 的 `macos-latest` 运行器上；Go 版不需要特�
 
 ### Flathub
 
-Go 版的 Flathub 清单是 `mygo/packaging/flathub/io.github.qier222.YesPlayMusic.yaml`：libmpv 部分沿用 3.1，应用部分用 Go 的官方压缩包和 flatpak-go-mod 列出的 Go 模块离线构建。Release 发布后，`.github/workflows/flathub.yml` 填好标签和提交，运行 `flatpak-go-mod -dest-pref mygo/ mygo`，把清单、`go.mod.yml` 和 `modules.txt` 存成工作流产物 `flathub-<标签>`。
+Go 版的 Flathub 清单是 `mygo/packaging/flathub/io.github.z_savior_66.SPlayMusic.yaml`：libmpv 部分沿用 3.1，应用部分用 Go 的官方压缩包和 flatpak-go-mod 列出的 Go 模块离线构建。Release 发布后，`.github/workflows/flathub.yml` 填好标签和提交，运行 `flatpak-go-mod -dest-pref mygo/ mygo`，把清单、`go.mod.yml` 和 `modules.txt` 存成工作流产物 `flathub-<标签>`。
 
-[flathub/io.github.qier222.YesPlayMusic](https://github.com/flathub/io.github.qier222.YesPlayMusic) 的 update 工作流仍然生成 Flutter 清单。3.2 需要把这三个文件（加上 metainfo 里的 `<release>`）以 PR 的形式放进那个仓库，并把它的 `update.yml` 改成和 `flathub.yml` 做同样的事。之后把仓库变量 `FLATHUB_UPDATE_GO` 设为 `true`，`flathub.yml` 每次发版就会重新触发它（用 `WINGET_TOKEN`，需要对那个仓库有写权限）。
+[flathub/io.github.z_savior_66.SPlayMusic](https://github.com/flathub/io.github.z_savior_66.SPlayMusic) 的 update 工作流仍然生成 Flutter 清单。3.2 需要把这三个文件（加上 metainfo 里的 `<release>`）以 PR 的形式放进那个仓库，并把它的 `update.yml` 改成和 `flathub.yml` 做同样的事。之后把仓库变量 `FLATHUB_UPDATE_GO` 设为 `true`，`flathub.yml` 每次发版就会重新触发它（用 `WINGET_TOKEN`，需要对那个仓库有写权限）。
 
-Go 版的 MPRIS 名字是 `org.mpris.MediaPlayer2.YesPlayMusic`（3.1 是小写）；清单允许它占用这个名字和 `.instance<n>` 的名字。
+Go 版的 MPRIS 名字是 `org.mpris.MediaPlayer2.SPlayMusic`（3.1 是小写）；清单允许它占用这个名字和 `.instance<n>` 的名字。
 
 ### 官网自动部署（Cloudflare Workers）
 
@@ -144,7 +144,7 @@ Go 版的 MPRIS 名字是 `org.mpris.MediaPlayer2.YesPlayMusic`（3.1 是小写�
 
 ```sh
 cd mygo
-scripts/package.sh macos-arm64     # 在 Mac 上：YesPlayMusic-<版本>-macos.zip 和 .dmg
+scripts/package.sh macos-arm64     # 在 Mac 上：SPlayMusic-<版本>-macos.zip 和 .dmg
 scripts/package.sh macos-x64       # 也在 Mac 上：-macos-x64.zip 和 .dmg
 scripts/package.sh windows-x64     # 有 bsdtar 的任何系统：文件夹和 -portable.zip
 scripts/package.sh windows-arm64

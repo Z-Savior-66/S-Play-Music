@@ -34,14 +34,14 @@ const ogImage = new URL(`/og/og-${zh ? 'zh' : 'en'}.jpg`, site).href;
 const ldJson = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'YesPlayMusic',
+  name: 'S Play Music',
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'macOS 13+, Windows, Linux',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  downloadUrl: 'https://github.com/qier222/YesPlayMusic/releases/latest',
+  downloadUrl: 'https://github.com/Z-Savior-66/S-Play-Music/releases/latest',
   description: d.description,
   url,
-  author: { '@type': 'Person', name: 'qier222', url: 'https://github.com/qier222' },
+  author: { '@type': 'Person', name: 'Savior', url: 'https://github.com/Z-Savior-66' },
   inLanguage: d.htmlLang,
 });
 ---
@@ -59,7 +59,7 @@ const ldJson = JSON.stringify({
     <link rel="canonical" href={url} />
     <script type="application/ld+json" set:html={ldJson} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="YesPlayMusic" />
+    <meta property="og:site_name" content="S Play Music" />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:title" content={d.title} />

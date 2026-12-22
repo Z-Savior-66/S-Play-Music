@@ -74,7 +74,7 @@ const pluginJson = `{
   <header class="nav">
     <a class="brand" href={pathOf(lang)}>
       <img src={appIcon.src} width="36" height="36" alt="" />
-      <span>YesPlayMusic</span>
+      <span>S Play Music</span>
     </a>
     <nav class="nav-right">
       <LangMenu client:idle current={lang} items={langItems} />
@@ -139,7 +139,7 @@ const pluginJson = `{
           <div class="now-widget" aria-hidden="true">
             <div class="now-top">
               <img src={coverMoonRiver.src} width="52" height="52" alt="" loading="lazy" />
-              <div><strong>Moon River</strong><span>Frank Ocean · YesPlayMusic</span></div>
+              <div><strong>Moon River</strong><span>Frank Ocean · S Play Music</span></div>
             </div>
             <div class="now-progress"><i></i></div>
             <div class="now-controls">
@@ -295,7 +295,7 @@ const pluginJson = `{
   </main>
 
   <footer class="footer">
-    <span>YesPlayMusic · {d.footer.license}</span>
+    <span>S Play Music · {d.footer.license}</span>
     <nav>
       {d.footer.links.map((l, k) => <a href={footerLinks[k]}>{l}</a>)}
       <LangMenu client:visible current={lang} items={langItems} up />

@@ -2,8 +2,8 @@ import type zh from './zh';
 
 const zhHant: typeof zh = {
   htmlLang: 'zh-Hant',
-  title: 'YesPlayMusic — 裝下你的全部音樂，一款精心打磨的播放器',
-  description: 'YesPlayMusic 是一款開源、跨平台的桌面音樂播放器，支援 macOS、Windows 與 Linux。它擁有克制而精心打磨的介面，告別臃腫與干擾，把注意力重新放回音樂本身。透過本機曲庫管理與開放的外掛系統，你可以自由擴充更多音樂來源與功能，將所有喜愛的音樂匯聚於一處。',
+  title: 'S Play Music — 裝下你的全部音樂，一款精心打磨的播放器',
+  description: 'S Play Music 是一款開源、跨平台的桌面音樂播放器，支援 macOS、Windows 與 Linux。它擁有克制而精心打磨的介面，告別臃腫與干擾，把注意力重新放回音樂本身。透過本機曲庫管理與開放的外掛系統，你可以自由擴充更多音樂來源與功能，將所有喜愛的音樂匯聚於一處。',
   nav: { download: '下載' },
   hero: {
     title: ['裝下你的全部音樂', '一款精心打磨的播放器'],
@@ -71,9 +71,9 @@ const zhHant: typeof zh = {
     title: '選擇你的平台',
     installVia: '或透過 {tool} 安裝',
     platforms: [
-      { os: 'macOS', detail: 'macOS 13 及以上', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask yesplaymusic' },
-      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: '安裝程式沒有程式碼簽章，SmartScreen 提示時點「其他資訊 → 仍要執行」。', installCmd: 'winget install qier222.YesPlayMusic' },
-      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: '需要系統裝有 libmpv。用發行版的套件管理器安裝，例如：', noteCmd: 'sudo apt install libmpv2', noteAfter: '較舊的發行版套件名為 libmpv1。', installCmd: 'flatpak install flathub io.github.qier222.YesPlayMusic' },
+      { os: 'macOS', detail: 'macOS 13 及以上', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask splaymusic' },
+      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: '安裝程式沒有程式碼簽章，SmartScreen 提示時點「其他資訊 → 仍要執行」。', installCmd: 'winget install Savior.SPlayMusic' },
+      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: '需要系統裝有 libmpv。用發行版的套件管理器安裝，例如：', noteCmd: 'sudo apt install libmpv2', noteAfter: '較舊的發行版套件名為 libmpv1。', installCmd: 'flatpak install flathub io.github.z_savior_66.SPlayMusic' },
     ],
   },
   footer: { license: '以 GPL-3.0 授權開源', links: ['GitHub', '外掛開發指南', '更新日誌', '回報問題'] },

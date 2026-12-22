@@ -5,8 +5,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/plugin"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/plugin"
 )
 
 // What plays goes to every plugin that asks for it by exporting the function,

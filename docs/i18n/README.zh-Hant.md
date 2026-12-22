@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **裝下你的全部音樂，一款精心打磨的播放器**
 
 開源桌面應用程式，適用於 macOS、Windows 與 Linux，支援外掛擴充。
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) | [简体中文](../../README.zh-CN.md) | 繁體中文 | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Bahasa Indonesia](README.id.md) | [Italiano](README.it.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md)
@@ -18,18 +18,18 @@
 
 ## 這是什麼
 
-YesPlayMusic 是一款開源、跨平台的桌面音樂播放器，支援 macOS、Windows 與 Linux。它擁有克制而精心打磨的介面，告別臃腫與干擾，把注意力重新放回音樂本身。透過本機曲庫管理與開放的外掛系統，你可以自由擴充更多音樂來源與功能，將所有喜愛的音樂匯聚於一處。
+S Play Music 是一款開源、跨平台的桌面音樂播放器，支援 macOS、Windows 與 Linux。它擁有克制而精心打磨的介面，告別臃腫與干擾，把注意力重新放回音樂本身。透過本機曲庫管理與開放的外掛系統，你可以自由擴充更多音樂來源與功能，將所有喜愛的音樂匯聚於一處。
 
 應用程式基於 Flutter 從頭重寫（舊版 Electron 的程式碼在 [`1.x` 分支](https://github.com/qier222/YesPlayMusic/tree/1.x)），本身**不內建任何線上音樂服務**：開箱即可播放本機音樂，線上曲庫、歌單、歌詞、評論等都由外掛提供。外掛跑在應用程式內建的沙箱裡，能存取哪些網站、連接哪些本機應用程式通道、啟動哪些程式，都要在外掛清單裡宣告。
 
 ## 下載
 
-在 [Releases](https://github.com/qier222/YesPlayMusic/releases/latest) 頁面下載對應系統的安裝包：
+在 [Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest) 頁面下載對應系統的安裝包：
 
 | 系統 | 檔案 | 說明 |
 | --- | --- | --- |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | M 系列晶片 |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Intel 專用安裝包 |
+| macOS 12+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | M 系列晶片 |
+| macOS 12+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | Intel 專用安裝包 |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` 或 `-portable.zip` | 安裝程式沒有程式碼簽章，SmartScreen 提示時點「其他資訊 → 仍要執行」 |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` 或 `-linux-arm64.tar.gz` | 需要系統裝有 libmpv：`sudo apt install libmpv2`（較舊的發行版是 `libmpv1`）。外掛 `host.webSignIn` 還需要 `libwebkit2gtk-4.1-0`；沒有它應用程式仍能執行，但網頁登入不可用。 |
 
@@ -75,16 +75,6 @@ macOS 和 Windows 正式版分別用 Sparkle 和 WinSparkle 更新；Linux 和�
   </tr>
 </table>
 
-### YesPlayMusic 作者的其他作品
-
-<p>
-  <a href="https://apps.apple.com/app/id6826772133">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../images/profile-rewind-zh-CN-dark.png">
-      <img src="../images/profile-rewind-zh-CN-light.png" width="100%" alt="Rewind — 在 iPhone 和 iPad 上收藏、自訂與播放你喜愛的音樂">
-    </picture>
-  </a>
-</p>
 
 ## 安裝外掛
 
@@ -116,7 +106,7 @@ macOS 和 Windows 正式版分別用 Sparkle 和 WinSparkle 更新；Linux 和�
 
 一個外掛就是一份 `plugin.json` 加一個 JavaScript 模組，匯出哪些函式，應用程式就顯示哪些功能。
 
-首頁和探索頁由外掛自己組織：應用程式內建了多種元件（特殊模式卡片、橫向卡片架、歌曲翻頁網格、排行榜、卡片網格），外掛可以自由組合。需要其他形態的元件，請[提 Issue](https://github.com/qier222/YesPlayMusic/issues/new/choose)。
+首頁和探索頁由外掛自己組織：應用程式內建了多種元件（特殊模式卡片、橫向卡片架、歌曲翻頁網格、排行榜、卡片網格），外掛可以自由組合。需要其他形態的元件，請[提 Issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose)。
 
 完整介面見[外掛開發指南](../plugins.md)。
 
@@ -127,7 +117,7 @@ macOS 和 Windows 正式版分別用 Sparkle 和 WinSparkle 更新；Linux 和�
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -139,8 +129,8 @@ macOS 和 Windows 正式版分別用 Sparkle 和 WinSparkle 更新；Linux 和�
 需要 Flutter 3.50.1 或更新的版本（Dart 3.14，用 Build Hooks 編譯內建的 QuickJS）。
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music
 flutter pub get
 flutter run -d macos      # 或 windows / linux
 flutter test
@@ -156,7 +146,7 @@ Linux arm64 上請參照 [CI](../../.github/workflows/ci.yml) 從 Git 標籤安�
 
 ## 回饋
 
-- 問題和建議請提 [Issue](https://github.com/qier222/YesPlayMusic/issues/new/choose)。
+- 問題和建議請提 [Issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose)。
 - 安全問題請私下回報，見 [SECURITY.md](../../SECURITY.md)。
 
 ## 授權條款

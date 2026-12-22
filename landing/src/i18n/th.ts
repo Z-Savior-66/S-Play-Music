@@ -2,8 +2,8 @@ import type zh from './zh';
 
 const th: typeof zh = {
   htmlLang: 'th',
-  title: 'YesPlayMusic — ทุกเพลงของคุณ ในเครื่องเล่นที่ประณีตหนึ่งเดียว',
-  description: 'YesPlayMusic คือเครื่องเล่นเพลงเดสก์ท็อปแบบโอเพนซอร์สและข้ามแพลตฟอร์มสำหรับ macOS, Windows และ Linux ออกแบบด้วยอินเทอร์เฟซที่สะอาดตาและพิถีพิถัน รวบรวมคลังเพลงในเครื่องและแหล่งเพลงจากปลั๊กอินไว้ในที่เดียวอย่างไม่รกตา ไม่ว่าคุณจะฟังคอลเลกชันส่วนตัวหรือต่อยอดความสามารถด้วยปลั๊กอิน YesPlayMusic จะช่วยให้คุณโฟกัสอยู่กับเสียงเพลงได้อย่างเต็มที่',
+  title: 'S Play Music — ทุกเพลงของคุณ ในเครื่องเล่นที่ประณีตหนึ่งเดียว',
+  description: 'S Play Music คือเครื่องเล่นเพลงเดสก์ท็อปแบบโอเพนซอร์สและข้ามแพลตฟอร์มสำหรับ macOS, Windows และ Linux ออกแบบด้วยอินเทอร์เฟซที่สะอาดตาและพิถีพิถัน รวบรวมคลังเพลงในเครื่องและแหล่งเพลงจากปลั๊กอินไว้ในที่เดียวอย่างไม่รกตา ไม่ว่าคุณจะฟังคอลเลกชันส่วนตัวหรือต่อยอดความสามารถด้วยปลั๊กอิน S Play Music จะช่วยให้คุณโฟกัสอยู่กับเสียงเพลงได้อย่างเต็มที่',
   nav: { download: 'ดาวน์โหลด' },
   hero: {
     title: ['ทุกเพลงของคุณ', 'ในเครื่องเล่นที่ประณีตหนึ่งเดียว'],
@@ -71,9 +71,9 @@ const th: typeof zh = {
     title: 'เลือกแพลตฟอร์มของคุณ',
     installVia: 'หรือติดตั้งผ่าน {tool}',
     platforms: [
-      { os: 'macOS', detail: 'macOS 13+', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask yesplaymusic' },
-      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'ตัวติดตั้งไม่มี code signing หาก SmartScreen เตือน ให้คลิก “More info → Run anyway”', installCmd: 'winget install qier222.YesPlayMusic' },
-      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'ต้องมี libmpv2 ติดตั้งด้วยตัวจัดการแพ็กเกจของดิสทริบิวชัน เช่น:', noteCmd: 'sudo apt install libmpv2', noteAfter: 'ในดิสทริบิวชันเก่า แพ็กเกจชื่อ libmpv1', installCmd: 'flatpak install flathub io.github.qier222.YesPlayMusic' },
+      { os: 'macOS', detail: 'macOS 13+', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask splaymusic' },
+      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'ตัวติดตั้งไม่มี code signing หาก SmartScreen เตือน ให้คลิก “More info → Run anyway”', installCmd: 'winget install Savior.SPlayMusic' },
+      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'ต้องมี libmpv2 ติดตั้งด้วยตัวจัดการแพ็กเกจของดิสทริบิวชัน เช่น:', noteCmd: 'sudo apt install libmpv2', noteAfter: 'ในดิสทริบิวชันเก่า แพ็กเกจชื่อ libmpv1', installCmd: 'flatpak install flathub io.github.z_savior_66.SPlayMusic' },
     ],
   },
   footer: { license: 'โอเพนซอร์สภายใต้สัญญาอนุญาต GPL-3.0', links: ['GitHub', 'คู่มือปลั๊กอิน', 'บันทึกการเปลี่ยนแปลง', 'แจ้งปัญหา'] },

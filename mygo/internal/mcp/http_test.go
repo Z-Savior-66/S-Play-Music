@@ -302,7 +302,7 @@ func TestTheProtocolsAnswers(t *testing.T) {
 // /health answers, another path is not found, PUT not allowed.
 func TestTheRoutes(t *testing.T) {
 	r := serve(t, nil)
-	if got := r.send("GET", "/health", "", nil, nil); got.status != 200 || got.body["app"] != "yesplaymusic" {
+	if got := r.send("GET", "/health", "", nil, nil); got.status != 200 || got.body["app"] != "splaymusic" {
 		t.Errorf("health %+v", got)
 	}
 	if got := r.send("GET", "/else", "", nil, nil); got.status != 404 {

@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/cache"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/cache"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // Streamer finds the stream of a song of a source.

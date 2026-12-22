@@ -2,8 +2,8 @@ import type zh from './zh';
 
 const en: typeof zh = {
   htmlLang: 'en',
-  title: 'YesPlayMusic — All your music, in one refined player.',
-  description: 'YesPlayMusic is an open-source, cross-platform desktop music player for macOS, Windows, and Linux. Designed with a clean, carefully crafted interface, it brings your local library and plugin-powered sources together in one place — without the clutter. Whether you\'re playing personal collections or extending your setup with plugins, YesPlayMusic keeps the focus on your music.',
+  title: 'S Play Music — All your music, in one refined player.',
+  description: 'S Play Music is an open-source, cross-platform desktop music player for macOS, Windows, and Linux. Designed with a clean, carefully crafted interface, it brings your local library and plugin-powered sources together in one place — without the clutter. Whether you\'re playing personal collections or extending your setup with plugins, S Play Music keeps the focus on your music.',
   nav: { download: 'Download' },
   hero: {
     title: ['All your music,', 'in one refined player.'],
@@ -36,7 +36,7 @@ const en: typeof zh = {
   plugins: {
     label: 'PLUGINS',
     title: 'Bring your own library',
-    body: 'YesPlayMusic doesn’t come with a streaming service. Each plugin adds a new source, and that source powers Home, Search, albums and playlists.',
+    body: 'S Play Music doesn’t come with a streaming service. Each plugin adds a new source, and that source powers Home, Search, albums and playlists.',
     official: 'Official plugins',
     browse: {
       label: 'FOR LISTENERS',
@@ -72,9 +72,9 @@ const en: typeof zh = {
     title: 'Pick your platform',
     installVia: 'Or install via {tool}',
     platforms: [
-      { os: 'macOS', detail: 'macOS 13+', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask yesplaymusic' },
-      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'The installer isn’t code-signed; if SmartScreen warns, click “More info → Run anyway”.', installCmd: 'winget install qier222.YesPlayMusic' },
-      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'Requires libmpv2. Install it with your package manager, e.g.:', noteCmd: 'sudo apt install libmpv2', noteAfter: 'On older distributions the package is named libmpv1.', installCmd: 'flatpak install flathub io.github.qier222.YesPlayMusic' },
+      { os: 'macOS', detail: 'macOS 13+', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask splaymusic' },
+      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'The installer isn’t code-signed; if SmartScreen warns, click “More info → Run anyway”.', installCmd: 'winget install Savior.SPlayMusic' },
+      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'Requires libmpv2. Install it with your package manager, e.g.:', noteCmd: 'sudo apt install libmpv2', noteAfter: 'On older distributions the package is named libmpv1.', installCmd: 'flatpak install flathub io.github.z_savior_66.SPlayMusic' },
     ],
   },
   footer: { license: 'Open source under GPL-3.0', links: ['GitHub', 'Plugin guide', 'Changelog', 'Feedback'] },

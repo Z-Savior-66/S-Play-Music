@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **すべての音楽を、洗練されたひとつのプレーヤーに。**
 
 プラグイン対応のオープンソース・デスクトップ音楽プレーヤー。macOS、Windows、Linux に対応。
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | 日本語 | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Bahasa Indonesia](README.id.md) | [Italiano](README.it.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md)
@@ -18,18 +18,18 @@
 
 ## これは何ですか
 
-YesPlayMusic は、macOS、Windows、Linux に対応したオープンソースのクロスプラットフォーム音楽プレーヤーです。余計な装飾を排した洗練されたインターフェースに、ローカルライブラリとプラグインで拡張できる音楽ソースをひとつにまとめました。個人のコレクションを楽しむときも、プラグインで環境を広げるときも、常に音楽そのものに集中できます。
+S Play Music は、macOS、Windows、Linux に対応したオープンソースのクロスプラットフォーム音楽プレーヤーです。余計な装飾を排した洗練されたインターフェースに、ローカルライブラリとプラグインで拡張できる音楽ソースをひとつにまとめました。個人のコレクションを楽しむときも、プラグインで環境を広げるときも、常に音楽そのものに集中できます。
 
 Flutter で一から書き直されており（旧 Electron 版のコードは [`1.x` ブランチ](https://github.com/qier222/YesPlayMusic/tree/1.x)にあります）、**オンライン音楽サービスは一切内蔵していません**：ローカルの音楽はすぐに再生でき、オンラインの楽曲カタログ、プレイリスト、歌詞、コメントなどはすべてプラグインから提供されます。プラグインはアプリ内蔵のサンドボックス内で実行され、アクセスできるウェブサイト、接続できるローカルアプリのチャンネル、起動できるプログラムはすべてマニフェストで宣言する必要があります。
 
 ## ダウンロード
 
-[Releases](https://github.com/qier222/YesPlayMusic/releases/latest) からお使いのシステム向けのパッケージをダウンロードしてください：
+[Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest) からお使いのシステム向けのパッケージをダウンロードしてください：
 
 | システム | ファイル | 備考 |
 | --- | --- | --- |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | M シリーズチップ搭載機向け |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Intel 専用ビルド |
+| macOS 12+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | M シリーズチップ搭載機向け |
+| macOS 12+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | Intel 専用ビルド |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` または `-portable.zip` | インストーラーはコード署名されていません。SmartScreen の警告が表示されたら「詳細情報 → 実行」をクリックしてください |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` または `-linux-arm64.tar.gz` | libmpv が必要です：`sudo apt install libmpv2`（古いディストリビューションでは `libmpv1`）。プラグインの `host.webSignIn` には `libwebkit2gtk-4.1-0` も必要です。なくてもアプリは動作しますが、ウェブでのサインインは利用できません。 |
 
@@ -75,16 +75,6 @@ macOS 版と Windows 版の公式ビルドは、それぞれ Sparkle と WinSpar
   </tr>
 </table>
 
-### YesPlayMusic の作者が手がけたほかの作品
-
-<p>
-  <a href="https://apps.apple.com/app/id6826772133">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../images/profile-rewind-dark.png">
-      <img src="../images/profile-rewind-light.png" width="100%" alt="Rewind — iPhone と iPad でお気に入りの音楽を集め、自分好みにカスタマイズして再生">
-    </picture>
-  </a>
-</p>
 
 ## プラグインのインストール
 
@@ -116,7 +106,7 @@ macOS 版と Windows 版の公式ビルドは、それぞれ Sparkle と WinSpar
 
 プラグインは `plugin.json` と JavaScript モジュールで構成され、エクスポートされた関数が提供する機能がそのままアプリに表示されます。
 
-ホームページと見つけるページはプラグイン自身がレイアウトします。アプリにはいくつかの内蔵コンポーネント（スペシャルモードカード、横スクロールのカード棚、ページング付き楽曲グリッド、チャート、カードグリッド）があり、プラグインは自由に組み合わせられます。別の種類のコンポーネントが必要な場合は [Issue を作成](https://github.com/qier222/YesPlayMusic/issues/new/choose)してください。
+ホームページと見つけるページはプラグイン自身がレイアウトします。アプリにはいくつかの内蔵コンポーネント（スペシャルモードカード、横スクロールのカード棚、ページング付き楽曲グリッド、チャート、カードグリッド）があり、プラグインは自由に組み合わせられます。別の種類のコンポーネントが必要な場合は [Issue を作成](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose)してください。
 
 完全な API については[プラグイン開発ガイド](../plugins.md)を参照してください。
 
@@ -127,7 +117,7 @@ macOS 版と Windows 版の公式ビルドは、それぞれ Sparkle と WinSpar
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -139,8 +129,8 @@ stdio のみに対応したクライアントは、このリポジトリの `bin
 Flutter 3.50.1 以降が必要です（Dart 3.14。バンドルされた QuickJS のコンパイルに Build Hooks を使用）。
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music
 flutter pub get
 flutter run -d macos      # windows / linux も可
 flutter test
@@ -156,7 +146,7 @@ Linux arm64 では、[CI の手順](../../.github/workflows/ci.yml)に従って 
 
 ## フィードバック
 
-- 問題や提案は [Issues](https://github.com/qier222/YesPlayMusic/issues/new/choose) で報告してください。
+- 問題や提案は [Issues](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose) で報告してください。
 - セキュリティの問題は非公開で報告してください。詳しくは [SECURITY.md](../../SECURITY.md) を参照してください。
 
 ## ライセンス

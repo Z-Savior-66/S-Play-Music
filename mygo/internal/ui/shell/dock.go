@@ -3,7 +3,7 @@ package shell
 import (
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/settings"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/settings"
 )
 
 // Dock is the app's icon in the macOS Dock.

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // ErrStalled is the error of a folder that stopped answering, as a network

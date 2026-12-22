@@ -25,7 +25,7 @@ In mpv 0.42.0, CoreAudio needs two existing helpers that its Meson recipe
 only compiles with the Cocoa GUI. The accompanying build-list patch enables
 that source file for audio-only builds; it does not change playback code.
 When distributing the macOS app, publish the matching
-`YesPlayMusic-<version>-macos-libmpv-source.tar` beside it (the release
+`SPlayMusic-<version>-macos-libmpv-source.tar` beside it (the release
 workflow does this). It contains these instructions, the exact build script,
 source lock, build-list patch and **all** input source archives, including the dependencies.
 Portions of this software are copyright © 1996–2025 The FreeType Project
@@ -38,7 +38,7 @@ replaceable dylib, create an empty work directory and a staging app with
 `Contents/Frameworks` and `Contents/Resources`. Run the source bundle's
 `build.sh <arm64|x86_64> <absolute-work-dir> <absolute-staging-app> <absolute-output-source-tar>`.
 After changing a dylib, sign the modified development app ad hoc with
-`mygo/scripts/macos-sign.sh /path/to/YesPlayMusic.app -`.
+`mygo/scripts/macos-sign.sh "/path/to/S Play Music.app" -`.
 
 For [#2541](https://github.com/qier222/YesPlayMusic/issues/2541), test on the
 reported Apollo / multi-output configuration with the left and right speakers

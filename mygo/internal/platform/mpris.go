@@ -12,7 +12,7 @@ import (
 
 // MPRISBusName is the name the Flutter version owns, which desktops and
 // scripts look the player up by.
-const MPRISBusName = "org.mpris.MediaPlayer2.YesPlayMusic"
+const MPRISBusName = "org.mpris.MediaPlayer2.SPlayMusic"
 
 const (
 	mprisPath   = dbus.ObjectPath("/org/mpris/MediaPlayer2")
@@ -266,7 +266,7 @@ func rootProps() map[string]dbus.Variant {
 		"CanRaise":            dbus.MakeVariant(true),
 		"HasTrackList":        dbus.MakeVariant(false),
 		"Identity":            dbus.MakeVariant("S Play Music"),
-		"DesktopEntry":        dbus.MakeVariant("yesplaymusic"),
+		"DesktopEntry":        dbus.MakeVariant("splaymusic"),
 		"SupportedUriSchemes": dbus.MakeVariant([]string{}),
 		"SupportedMimeTypes":  dbus.MakeVariant([]string{}),
 	}

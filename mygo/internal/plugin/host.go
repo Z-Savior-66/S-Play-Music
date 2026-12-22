@@ -21,7 +21,7 @@ import (
 
 	"modernc.org/quickjs"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // hostError is an error the plugin sees as a thrown Error with this message.

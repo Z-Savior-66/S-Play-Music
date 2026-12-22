@@ -5,10 +5,10 @@
 const LANGS = ['zh', 'zh-hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'pt', 'id', 'it', 'tr', 'vi', 'th', 'pl', 'nl'];
 const FALLBACK = 'en';
 
-const REPO = 'https://github.com/qier222/YesPlayMusic';
-const API_LATEST = 'https://api.github.com/repos/qier222/YesPlayMusic/releases/latest';
+const REPO = 'https://github.com/Z-Savior-66/S-Play-Music';
+const API_LATEST = 'https://api.github.com/repos/Z-Savior-66/S-Play-Music/releases/latest';
 // Generic download paths → asset filename suffix. Asset filenames carry the version
-// (YesPlayMusic-<version>-<suffix>), so a static href can never point at them directly:
+// (SPlayMusic-<version>-<suffix>), so a static href can never point at them directly:
 // this endpoint resolves the latest release at the edge and 302s to the real asset.
 const ASSET_SUFFIXES = new Set([
   'macos.dmg',
@@ -65,7 +65,7 @@ async function latestRelease() {
   const cached = cache && (await cache.match(API_LATEST));
   if (cached) return cached.json();
   const res = await fetch(API_LATEST, {
-    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'yesplaymusic-landing' },
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'splaymusic-landing' },
   });
   if (!res.ok) return null;
   const data = await res.json();

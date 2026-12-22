@@ -3,7 +3,7 @@ package library
 import (
 	"strings"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // searchPage is how many results a search gives at a time, as the Flutter

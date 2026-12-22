@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **Semua musik Anda, dalam satu pemutar yang apik.**
 
 Pemutar musik desktop sumber terbuka untuk macOS, Windows, dan Linux — dengan dukungan plugin.
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [Português](README.pt.md) | Bahasa Indonesia | [Italiano](README.it.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md)
@@ -18,18 +18,18 @@ Pemutar musik desktop sumber terbuka untuk macOS, Windows, dan Linux — dengan 
 
 ## Apa ini
 
-YesPlayMusic adalah pemutar musik desktop lintas platform yang bersumber terbuka untuk macOS, Windows, dan Linux. Dirancang dengan antarmuka yang bersih dan digarap dengan cermat, aplikasi ini menyatukan pustaka lokal dan sumber musik berbasis plugin di satu tempat — tanpa kerumitan yang mengganggu. Baik saat memutar koleksi pribadi maupun memperluas kemampuan dengan plugin, YesPlayMusic menjaga fokus tetap pada musik Anda.
+S Play Music adalah pemutar musik desktop lintas platform yang bersumber terbuka untuk macOS, Windows, dan Linux. Dirancang dengan antarmuka yang bersih dan digarap dengan cermat, aplikasi ini menyatukan pustaka lokal dan sumber musik berbasis plugin di satu tempat — tanpa kerumitan yang mengganggu. Baik saat memutar koleksi pribadi maupun memperluas kemampuan dengan plugin, S Play Music menjaga fokus tetap pada musik Anda.
 
 Ditulis ulang dari awal dengan Flutter (versi Electron yang lama ada di [cabang `1.x`](https://github.com/qier222/YesPlayMusic/tree/1.x)), aplikasi ini **tidak dilengkapi layanan musik online apa pun**: musik lokal langsung bisa diputar, sedangkan katalog online, playlist, lirik, komentar, dan sebagainya semuanya berasal dari plugin. Plugin berjalan di dalam sandbox bawaan aplikasi; manifesnya mendeklarasikan situs web, saluran aplikasi lokal, dan program apa saja yang boleh diaksesnya.
 
 ## Unduh
 
-Unduh paket untuk sistem Anda dari [Releases](https://github.com/qier222/YesPlayMusic/releases/latest):
+Unduh paket untuk sistem Anda dari [Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest):
 
 | Sistem | Berkas | Catatan |
 | --- | --- | --- |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | Untuk chip seri M |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Versi Intel terpisah |
+| macOS 12+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | Untuk chip seri M |
+| macOS 12+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | Versi Intel terpisah |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` atau `-portable.zip` | Pemasang tidak memiliki tanda tangan kode; jika SmartScreen memperingatkan, klik «More info → Run anyway» |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` atau `-linux-arm64.tar.gz` | Memerlukan libmpv: `sudo apt install libmpv2` (`libmpv1` pada distribusi yang lebih lama). `host.webSignIn` pada plugin juga memerlukan `libwebkit2gtk-4.1-0`; aplikasi tetap berjalan tanpanya, tetapi login web tidak tersedia. |
 
@@ -75,16 +75,6 @@ Versi resmi macOS dan Windows diperbarui menggunakan Sparkle dan WinSparkle. Di 
   </tr>
 </table>
 
-### Karya lain dari kreator YesPlayMusic
-
-<p>
-  <a href="https://apps.apple.com/app/id6826772133">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../images/profile-rewind-dark.png">
-      <img src="../images/profile-rewind-light.png" width="100%" alt="Rewind — Kumpulkan, sesuaikan, dan putar musik favorit Anda di iPhone dan iPad">
-    </picture>
-  </a>
-</p>
 
 ## Memasang plugin
 
@@ -116,7 +106,7 @@ Versi resmi macOS dan Windows diperbarui menggunakan Sparkle dan WinSparkle. Di 
 
 Sebuah plugin adalah satu berkas `plugin.json` ditambah modul JavaScript; aplikasi menampilkan fitur apa pun yang disediakan fungsi-fungsi yang diekspor.
 
-Plugin menyusun halaman Beranda dan Jelajahi mereka sendiri: aplikasi memiliki beberapa komponen bawaan (kartu mode khusus, rak kartu horizontal, kisi lagu berhalaman, tangga lagu, kisi kartu) yang dapat dikombinasikan dengan bebas. Jika Anda memerlukan jenis komponen lain, silakan [buka issue](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+Plugin menyusun halaman Beranda dan Jelajahi mereka sendiri: aplikasi memiliki beberapa komponen bawaan (kartu mode khusus, rak kartu horizontal, kisi lagu berhalaman, tangga lagu, kisi kartu) yang dapat dikombinasikan dengan bebas. Jika Anda memerlukan jenis komponen lain, silakan [buka issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 
 Lihat [panduan pengembangan plugin](../plugins.md) untuk API lengkapnya.
 
@@ -127,7 +117,7 @@ Aplikasi ini memiliki server MCP bawaan yang memungkinkan agen AI seperti Claude
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -139,8 +129,8 @@ Klien yang hanya mendukung stdio dapat menggunakan jembatan `bin/ypm_mcp_bridge.
 Memerlukan Flutter 3.50.1 atau lebih baru (Dart 3.14, yang menggunakan Build Hooks untuk mengompilasi QuickJS bawaan).
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music
 flutter pub get
 flutter run -d macos      # atau windows / linux
 flutter test
@@ -156,7 +146,7 @@ Di Linux arm64, pasang Flutter dari tag Git-nya [seperti yang dilakukan CI](../.
 
 ## Masukan
 
-- Laporkan masalah dan saran di [Issues](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+- Laporkan masalah dan saran di [Issues](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 - Laporkan masalah keamanan secara privat; lihat [SECURITY.md](../../SECURITY.md).
 
 ## Lisensi

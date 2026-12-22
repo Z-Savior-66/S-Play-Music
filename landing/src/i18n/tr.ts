@@ -2,8 +2,8 @@ import type zh from './zh';
 
 const tr: typeof zh = {
   htmlLang: 'tr',
-  title: 'YesPlayMusic — Tüm müziğiniz, özenle işlenmiş tek bir oynatıcıda.',
-  description: 'YesPlayMusic; macOS, Windows ve Linux için geliştirilmiş, açık kaynaklı ve platformlar arası bir masaüstü müzik oynatıcısıdır. Sade ve özenle tasarlanmış arayüzüyle yerel arşivinizi ve eklenti destekli kaynakları karmaşadan uzak, tek bir yerde buluşturur. İster kişisel koleksiyonunuzu dinleyin ister kurulumunuzu eklentilerle genişletin, YesPlayMusic odağı her zaman müziğinizde tutar.',
+  title: 'S Play Music — Tüm müziğiniz, özenle işlenmiş tek bir oynatıcıda.',
+  description: 'S Play Music; macOS, Windows ve Linux için geliştirilmiş, açık kaynaklı ve platformlar arası bir masaüstü müzik oynatıcısıdır. Sade ve özenle tasarlanmış arayüzüyle yerel arşivinizi ve eklenti destekli kaynakları karmaşadan uzak, tek bir yerde buluşturur. İster kişisel koleksiyonunuzu dinleyin ister kurulumunuzu eklentilerle genişletin, S Play Music odağı her zaman müziğinizde tutar.',
   nav: { download: 'İndir' },
   hero: {
     title: ['Tüm müziğiniz,', 'özenle işlenmiş tek bir oynatıcıda.'],
@@ -71,9 +71,9 @@ const tr: typeof zh = {
     title: 'Platformunu seç',
     installVia: 'Ya da {tool} ile kur',
     platforms: [
-      { os: 'macOS', detail: 'macOS 13+', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask yesplaymusic' },
-      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'Kurulum dosyasında kod imzası yok; SmartScreen uyarırsa “Ek bilgi → Yine de çalıştır”a tıklayın.', installCmd: 'winget install qier222.YesPlayMusic' },
-      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'libmpv2 gerektirir. Dağıtımınızın paket yöneticisiyle kurun, örneğin:', noteCmd: 'sudo apt install libmpv2', noteAfter: 'Eski dağıtımlarda paket adı libmpv1’dir.', installCmd: 'flatpak install flathub io.github.qier222.YesPlayMusic' },
+      { os: 'macOS', detail: 'macOS 13+', assets: [{ label: 'Apple Silicon', url: '/download/macos.dmg' }, { label: 'Intel', url: '/download/macos-x64.dmg' }], installCmd: 'brew install --cask splaymusic' },
+      { os: 'Windows', detail: 'Windows 10 / 11', assets: [{ label: 'x64', url: '/download/windows-x64-setup.exe' }, { label: 'ARM64', url: '/download/windows-arm64-setup.exe' }], note: 'Kurulum dosyasında kod imzası yok; SmartScreen uyarırsa “Ek bilgi → Yine de çalıştır”a tıklayın.', installCmd: 'winget install Savior.SPlayMusic' },
+      { os: 'Linux', detail: 'x64 / arm64', assets: [{ label: 'x64', url: '/download/linux-x64.tar.gz' }, { label: 'ARM64', url: '/download/linux-arm64.tar.gz' }], noteBefore: 'libmpv2 gerektirir. Dağıtımınızın paket yöneticisiyle kurun, örneğin:', noteCmd: 'sudo apt install libmpv2', noteAfter: 'Eski dağıtımlarda paket adı libmpv1’dir.', installCmd: 'flatpak install flathub io.github.z_savior_66.SPlayMusic' },
     ],
   },
   footer: { license: 'GPL-3.0 lisansı ile açık kaynak', links: ['GitHub', 'Eklenti rehberi', 'Değişiklik günlüğü', 'Geri bildirim'] },

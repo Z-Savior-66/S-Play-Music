@@ -117,7 +117,7 @@ The app has a built-in MCP server that lets AI agents such as Claude and Cursor 
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```

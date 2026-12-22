@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **Toàn bộ âm nhạc của bạn, trong một trình phát tinh tế.**
 
 Trình phát nhạc máy tính mã nguồn mở cho macOS, Windows và Linux — hỗ trợ plugin.
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Bahasa Indonesia](README.id.md) | [Italiano](README.it.md) | [Türkçe](README.tr.md) | Tiếng Việt | [ไทย](README.th.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md)
@@ -18,18 +18,18 @@ Trình phát nhạc máy tính mã nguồn mở cho macOS, Windows và Linux —
 
 ## Đây là gì
 
-YesPlayMusic là trình phát nhạc máy tính mã nguồn mở, đa nền tảng dành cho macOS, Windows và Linux. Được thiết kế với giao diện gọn gàng và chăm chút tỉ mỉ, ứng dụng đưa thư viện nhạc cục bộ cùng các nguồn nhạc từ plugin về chung một nơi — không rườm rà, rối mắt. Dù đang thưởng thức bộ sưu tập cá nhân hay mở rộng trải nghiệm với plugin, YesPlayMusic luôn giữ trọn sự tập trung vào âm nhạc của bạn.
+S Play Music là trình phát nhạc máy tính mã nguồn mở, đa nền tảng dành cho macOS, Windows và Linux. Được thiết kế với giao diện gọn gàng và chăm chút tỉ mỉ, ứng dụng đưa thư viện nhạc cục bộ cùng các nguồn nhạc từ plugin về chung một nơi — không rườm rà, rối mắt. Dù đang thưởng thức bộ sưu tập cá nhân hay mở rộng trải nghiệm với plugin, S Play Music luôn giữ trọn sự tập trung vào âm nhạc của bạn.
 
 Được viết lại từ đầu bằng Flutter (phiên bản Electron cũ nằm ở [nhánh `1.x`](https://github.com/qier222/YesPlayMusic/tree/1.x)), ứng dụng **không tích hợp sẵn bất kỳ dịch vụ nhạc trực tuyến nào**: nhạc nội bộ phát được ngay sau khi cài, còn danh mục trực tuyến, playlist, lời bài hát, bình luận, v.v. đều do plugin cung cấp. Plugin chạy trong sandbox tích hợp của ứng dụng; manifest của chúng khai báo những trang web, kênh ứng dụng cục bộ và chương trình nào mà chúng được phép truy cập.
 
 ## Tải xuống
 
-Tải gói phù hợp với hệ thống của bạn từ trang [Releases](https://github.com/qier222/YesPlayMusic/releases/latest):
+Tải gói phù hợp với hệ thống của bạn từ trang [Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest):
 
 | Hệ thống | Tệp | Ghi chú |
 | --- | --- | --- |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | Dành cho chip dòng M |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Bản riêng cho Intel |
+| macOS 12+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | Dành cho chip dòng M |
+| macOS 12+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | Bản riêng cho Intel |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` hoặc `-portable.zip` | Trình cài đặt không có chữ ký mã; nếu SmartScreen cảnh báo, hãy nhấn «More info → Run anyway» |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` hoặc `-linux-arm64.tar.gz` | Yêu cầu libmpv: `sudo apt install libmpv2` (`libmpv1` trên các bản phân phối cũ hơn). `host.webSignIn` của plugin còn cần `libwebkit2gtk-4.1-0`; thiếu nó ứng dụng vẫn chạy nhưng không đăng nhập qua web được. |
 
@@ -75,16 +75,6 @@ Bản chính thức cho macOS và Windows cập nhật qua Sparkle và WinSparkl
   </tr>
 </table>
 
-### Các dự án khác của tác giả YesPlayMusic
-
-<p>
-  <a href="https://apps.apple.com/app/id6826772133">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../images/profile-rewind-dark.png">
-      <img src="../images/profile-rewind-light.png" width="100%" alt="Rewind — Sưu tầm, tùy chỉnh và phát nhạc bạn yêu thích trên iPhone và iPad">
-    </picture>
-  </a>
-</p>
 
 ## Cài đặt plugin
 
@@ -116,7 +106,7 @@ Bản chính thức cho macOS và Windows cập nhật qua Sparkle và WinSparkl
 
 Một plugin gồm một tệp `plugin.json` cộng với một module JavaScript; ứng dụng hiển thị những tính năng mà các hàm xuất ra cung cấp.
 
-Plugin tự bố trí trang Trang chủ và Khám phá của mình: ứng dụng có sẵn nhiều thành phần (thẻ chế độ đặc biệt, giá thẻ ngang, lưới bài hát phân trang, bảng xếp hạng, lưới thẻ) để plugin tự do kết hợp. Nếu bạn cần loại thành phần khác, hãy [mở issue](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+Plugin tự bố trí trang Trang chủ và Khám phá của mình: ứng dụng có sẵn nhiều thành phần (thẻ chế độ đặc biệt, giá thẻ ngang, lưới bài hát phân trang, bảng xếp hạng, lưới thẻ) để plugin tự do kết hợp. Nếu bạn cần loại thành phần khác, hãy [mở issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 
 Xem [hướng dẫn phát triển plugin](../plugins.md) để biết API đầy đủ.
 
@@ -127,7 +117,7 @@ Xem [hướng dẫn phát triển plugin](../plugins.md) để biết API đầy
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "splaymusic": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -139,8 +129,8 @@ Các client chỉ hỗ trợ stdio có thể dùng cầu nối `bin/ypm_mcp_brid
 Yêu cầu Flutter 3.50.1 trở lên (Dart 3.14, sử dụng Build Hooks để biên dịch QuickJS đi kèm).
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music
 flutter pub get
 flutter run -d macos      # hoặc windows / linux
 flutter test
@@ -156,7 +146,7 @@ Trên Linux arm64, hãy cài Flutter từ tag Git của nó [như CI đang làm]
 
 ## Phản hồi
 
-- Báo cáo vấn đề và đề xuất tại [Issues](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+- Báo cáo vấn đề và đề xuất tại [Issues](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 - Báo cáo vấn đề bảo mật một cách riêng tư; xem [SECURITY.md](../../SECURITY.md).
 
 ## Giấy phép

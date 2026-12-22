@@ -9,9 +9,9 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/assets"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/shell"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/assets"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/shell"
 )
 
 // taskbar keeps the buttons under the window's preview on the Windows

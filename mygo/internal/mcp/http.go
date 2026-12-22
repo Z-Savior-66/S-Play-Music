@@ -151,7 +151,7 @@ func (m *HTTPServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.URL.Path == "/health" && r.Method == http.MethodGet {
-		answerJSON(w, http.StatusOK, map[string]any{"ok": true, "app": "yesplaymusic", "protocolVersion": ProtocolVersion})
+		answerJSON(w, http.StatusOK, map[string]any{"ok": true, "app": "splaymusic", "protocolVersion": ProtocolVersion})
 		return
 	}
 	if r.URL.Path != "/mcp" && r.URL.Path != "/" {

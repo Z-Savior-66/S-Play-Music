@@ -3,7 +3,7 @@ package playback
 import (
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/player"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/player"
 )
 
 // armBefore is how long before the end of a song the engine gets the next

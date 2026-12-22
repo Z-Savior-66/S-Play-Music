@@ -1,18 +1,18 @@
 #!/bin/sh
-# Signs YesPlayMusic.app from the inside out: Sparkle's parts as its
+# Signs S Play Music.app from the inside out: Sparkle's parts as its
 # documentation says, the other frameworks and libraries, then the app with
-# packaging/macos/YesPlayMusic.entitlements.
+# packaging/macos/SPlayMusic.entitlements.
 #
-#   scripts/macos-sign.sh <YesPlayMusic.app> [identity]
+#   scripts/macos-sign.sh <S Play Music.app> [identity]
 #
 # An identity, as "Developer ID Application: Name (TEAMID)", signs with the
 # hardened runtime and a secure timestamp, as notarization needs; "-", the
 # default, signs ad hoc (HARDENED=1 adds the hardened runtime, to try it).
 set -eu
 
-app=${1:?usage: macos-sign.sh <YesPlayMusic.app> [identity]}
+app=${1:?usage: macos-sign.sh <S Play Music.app> [identity]}
 identity=${2:--}
-entitlements="$(cd "$(dirname "$0")/.." && pwd)/packaging/macos/YesPlayMusic.entitlements"
+entitlements="$(cd "$(dirname "$0")/.." && pwd)/packaging/macos/SPlayMusic.entitlements"
 
 sign() {
 	if [ "$identity" = - ]; then

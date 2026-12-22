@@ -5,7 +5,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/shortcuts"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/shortcuts"
 )
 
 // A key the user binds runs its action at once, and none runs while a

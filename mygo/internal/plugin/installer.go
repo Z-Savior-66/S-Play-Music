@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"net"
 	"net/http"
@@ -232,6 +233,8 @@ type Installer struct {
 	Client     *http.Client
 	// GitHubAPI is GitHub's API address; tests point it elsewhere.
 	GitHubAPI string
+	// GitHubWeb 用于在 GitHub API 限流时降级直连网页与归档地址；留空且未自定义 GitHubAPI 时默认 https://github.com。
+	GitHubWeb string
 }
 
 func (in *Installer) api() string {
@@ -239,6 +242,29 @@ func (in *Installer) api() string {
 		return strings.TrimSuffix(in.GitHubAPI, "/")
 	}
 	return "https://api.github.com"
+}
+
+func (in *Installer) web() string {
+	if in.GitHubWeb != "" {
+		return strings.TrimSuffix(in.GitHubWeb, "/")
+	}
+	// 测试仅注入自定义 GitHubAPI 时不回退到公网，保持单测隔离。
+	if in.GitHubAPI != "" {
+		return ""
+	}
+	return "https://github.com"
+}
+
+func (in *Installer) noRedirectClient() *http.Client {
+	base := in.client()
+	c := *base
+	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	return &c
+}
+
+func isRateLimited(err error) bool {
+	var ie *InstallError
+	return errors.As(err, &ie) && ie.Kind == InstallRateLimited
 }
 
 func (in *Installer) client() *http.Client {
@@ -446,50 +472,38 @@ func (in *Installer) Install(p *Package, replace string) (string, error) {
 func (in *Installer) LatestGitHubVersion(g *GitHubRef) (string, error) {
 	j, err := in.json(in.api()+"/repos/"+g.Slug()+"/releases/latest", true)
 	if err != nil {
+		if isRateLimited(err) && in.web() != "" {
+			tag, _, webErr := in.webLatestReleaseTag(g)
+			if webErr != nil {
+				return "", wrapInstall(webErr)
+			}
+			return strings.TrimPrefix(tag, "v"), nil
+		}
 		return "", wrapInstall(err)
 	}
 	return strings.TrimPrefix(str(j["tag_name"]), "v"), nil
 }
 
 func (in *Installer) fromGitHub(g *GitHubRef, stage string) (*Package, error) {
-	api := in.api() + "/repos/" + g.Slug()
-	var zipURL, tag string
-	var published time.Time
-	if g.Ref != "" {
-		zipURL = api + "/zipball/" + url.PathEscape(g.Ref)
-	} else {
-		rel := api + "/releases/latest"
-		if g.Tag != "" {
-			rel = api + "/releases/tags/" + url.PathEscape(g.Tag)
+	zipURL, tag, published, err := in.resolveGitHubAPI(g)
+	if err != nil {
+		if isRateLimited(err) && in.web() != "" {
+			zipURL, tag, err = in.resolveGitHubWeb(g)
+			published = time.Time{}
 		}
-		j, err := in.json(rel, g.Tag == "")
 		if err != nil {
 			return nil, err
 		}
-		if j == nil {
-			// Never released: the default branch, once the repository is
-			// known to be there.
-			repo, err := in.json(api, true)
-			if err != nil {
-				return nil, err
-			}
-			if repo == nil {
-				return nil, &InstallError{Kind: InstallRepoNotFound, Detail: g.Slug()}
-			}
-			zipURL = api + "/zipball"
-		} else {
-			tag = str(j["tag_name"])
-			published, _ = time.Parse(time.RFC3339, str(j["published_at"]))
-			zipURL = str(j["zipball_url"])
-			for _, a := range objs(j["assets"]) {
-				if strings.HasSuffix(strings.ToLower(str(a["name"])), ".zip") {
-					zipURL = str(a["browser_download_url"])
-					break
-				}
-			}
-		}
 	}
 	b, err := in.get(zipURL)
+	if err != nil && isRateLimited(err) && in.web() != "" {
+		// API 元数据可能成功，但 zipball 下载在重定向前仍会消耗 API 配额；此时降级到网页归档地址。
+		zipURL, tag, err = in.resolveGitHubWeb(g)
+		if err != nil {
+			return nil, err
+		}
+		b, err = in.get(zipURL)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -528,6 +542,159 @@ func (in *Installer) fromGitHub(g *GitHubRef, stage string) (*Package, error) {
 	}
 	p.Release, p.Published = tag, published
 	return p, nil
+}
+
+func (in *Installer) resolveGitHubAPI(g *GitHubRef) (zipURL, tag string, published time.Time, err error) {
+	api := in.api() + "/repos/" + g.Slug()
+	if g.Ref != "" {
+		return api + "/zipball/" + url.PathEscape(g.Ref), "", time.Time{}, nil
+	}
+	rel := api + "/releases/latest"
+	if g.Tag != "" {
+		rel = api + "/releases/tags/" + url.PathEscape(g.Tag)
+	}
+	j, err := in.json(rel, g.Tag == "")
+	if err != nil {
+		return "", "", time.Time{}, err
+	}
+	if j == nil {
+		// Never released: the default branch, once the repository is
+		// known to be there.
+		repo, err := in.json(api, true)
+		if err != nil {
+			return "", "", time.Time{}, err
+		}
+		if repo == nil {
+			return "", "", time.Time{}, &InstallError{Kind: InstallRepoNotFound, Detail: g.Slug()}
+		}
+		return api + "/zipball", "", time.Time{}, nil
+	}
+	tag = str(j["tag_name"])
+	published, _ = time.Parse(time.RFC3339, str(j["published_at"]))
+	zipURL = str(j["zipball_url"])
+	for _, a := range objs(j["assets"]) {
+		if strings.HasSuffix(strings.ToLower(str(a["name"])), ".zip") {
+			zipURL = str(a["browser_download_url"])
+			break
+		}
+	}
+	return zipURL, tag, published, nil
+}
+
+// resolveGitHubWeb 通过 GitHub 网页重定向与归档接口解析下载地址，绕开匿名 REST API 60 次/小时的限流。
+func (in *Installer) resolveGitHubWeb(g *GitHubRef) (zipURL, tag string, err error) {
+	base := in.web() + "/" + g.Slug()
+	if g.Ref != "" {
+		return base + "/archive/" + escapePathSegments(g.Ref) + ".zip", "", nil
+	}
+	if g.Tag != "" {
+		ok, err := in.webTagExists(g, g.Tag)
+		if err != nil {
+			return "", "", err
+		}
+		if !ok {
+			return "", "", &InstallError{Kind: InstallNotFound, Detail: base + "/releases/tag/" + escapePathSegments(g.Tag)}
+		}
+		return in.webReleaseZipURL(g, g.Tag), g.Tag, nil
+	}
+	tag, exists, err := in.webLatestReleaseTag(g)
+	if err != nil {
+		return "", "", err
+	}
+	if !exists {
+		return "", "", &InstallError{Kind: InstallRepoNotFound, Detail: g.Slug()}
+	}
+	if tag != "" {
+		return in.webReleaseZipURL(g, tag), tag, nil
+	}
+	return base + "/archive/HEAD.zip", "", nil
+}
+
+func (in *Installer) webLatestReleaseTag(g *GitHubRef) (tag string, exists bool, err error) {
+	u := in.web() + "/" + g.Slug() + "/releases/latest"
+	req, err := http.NewRequest(http.MethodHead, u, nil)
+	if err != nil {
+		return "", false, err
+	}
+	req.Header.Set("User-Agent", "S-Play-Music/"+in.AppVersion)
+	res, err := in.noRedirectClient().Do(req)
+	if err != nil {
+		return "", false, &InstallError{Kind: InstallNetwork, Detail: err.Error()}
+	}
+	defer res.Body.Close()
+	switch {
+	case res.StatusCode == http.StatusNotFound:
+		return "", false, nil
+	case res.StatusCode >= 300 && res.StatusCode < 400:
+		loc := res.Header.Get("Location")
+		if _, after, ok := strings.Cut(loc, "/releases/tag/"); ok {
+			after = strings.SplitN(after, "?", 2)[0]
+			after = strings.SplitN(after, "#", 2)[0]
+			if decoded, err := url.PathUnescape(after); err == nil {
+				after = decoded
+			}
+			return after, true, nil
+		}
+		return "", true, nil
+	case res.StatusCode == http.StatusOK:
+		return "", true, nil
+	default:
+		return "", false, &InstallError{Kind: InstallHTTP, Status: res.StatusCode}
+	}
+}
+
+func (in *Installer) webTagExists(g *GitHubRef, tag string) (bool, error) {
+	u := in.web() + "/" + g.Slug() + "/releases/tag/" + escapePathSegments(tag)
+	req, err := http.NewRequest(http.MethodHead, u, nil)
+	if err != nil {
+		return false, err
+	}
+	req.Header.Set("User-Agent", "S-Play-Music/"+in.AppVersion)
+	res, err := in.noRedirectClient().Do(req)
+	if err != nil {
+		return false, &InstallError{Kind: InstallNetwork, Detail: err.Error()}
+	}
+	defer res.Body.Close()
+	if res.StatusCode == http.StatusNotFound {
+		return false, nil
+	}
+	if res.StatusCode >= 200 && res.StatusCode < 400 {
+		return true, nil
+	}
+	return false, &InstallError{Kind: InstallHTTP, Status: res.StatusCode}
+}
+
+var hrefPattern = regexp.MustCompile(`href="([^"]+)"`)
+
+// webReleaseZipURL 优先从 expanded_assets 页面查找上传的 .zip 附件，找不到时回退到 tag 源码归档包。
+func (in *Installer) webReleaseZipURL(g *GitHubRef, tag string) string {
+	web := in.web()
+	escapedTag := escapePathSegments(tag)
+	fallback := web + "/" + g.Slug() + "/archive/refs/tags/" + escapedTag + ".zip"
+	body, err := in.tryGet(web + "/" + g.Slug() + "/releases/expanded_assets/" + escapedTag)
+	if err != nil || body == nil {
+		return fallback
+	}
+	prefix := "/" + strings.ToLower(g.Slug()) + "/releases/download/"
+	for _, m := range hrefPattern.FindAllSubmatch(body, -1) {
+		href := html.UnescapeString(string(m[1]))
+		if !strings.HasPrefix(href, "/") {
+			continue
+		}
+		lower := strings.ToLower(strings.SplitN(href, "?", 2)[0])
+		if strings.HasPrefix(lower, prefix) && strings.HasSuffix(lower, ".zip") {
+			return web + href
+		}
+	}
+	return fallback
+}
+
+func escapePathSegments(s string) string {
+	parts := strings.Split(s, "/")
+	for i, p := range parts {
+		parts[i] = url.PathEscape(p)
+	}
+	return strings.Join(parts, "/")
 }
 
 var importPattern = regexp.MustCompile(`(?:import|export)\s*(?:[^'"]*?\sfrom\s*)?['"](\.{1,2}/[^'"]+)['"]`)
@@ -740,7 +907,7 @@ func (in *Installer) tryGet(raw string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "YesPlayMusic/"+in.AppVersion)
+	req.Header.Set("User-Agent", "S-Play-Music/"+in.AppVersion)
 	api := strings.HasPrefix(raw, in.api())
 	if api {
 		req.Header.Set("Accept", "application/vnd.github+json")
@@ -753,7 +920,7 @@ func (in *Installer) tryGet(raw string) ([]byte, error) {
 	switch {
 	case res.StatusCode == 404:
 		return nil, nil
-	case res.StatusCode == 403 && api:
+	case (res.StatusCode == 403 || res.StatusCode == 429) && api:
 		return nil, &InstallError{Kind: InstallRateLimited}
 	case res.StatusCode != 200:
 		return nil, &InstallError{Kind: InstallHTTP, Status: res.StatusCode}

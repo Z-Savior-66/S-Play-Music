@@ -6,19 +6,24 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/navigation"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/plugins"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/assets"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/theme"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/widget"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/navigation"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/plugins"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/assets"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/theme"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/widget"
 )
 
 var switcherFade = ui.Animate(&ui.Transition{Colors: true, Animation: theme.Curve(160*time.Millisecond, ui.Linear)})
 
-// sourceChoices are the music sources to choose from: local music first.
+// sourceChoices 返回可供切换的音乐来源列表。
+// 当默认插件合并承载本地音乐时隐藏独立的「本地音乐」选项，除非当前正停留在本地音乐源。
 func (p *Pages) sourceChoices() []plugins.SourceChoice {
-	return append([]plugins.SourceChoice{{ID: "local", Name: l10n.SourceLocal()}}, p.Plugins.Sources()...)
+	sources := p.Plugins.Sources()
+	if p.localMerged() && p.Plugins.Chosen() != "local" && len(sources) > 0 {
+		return sources
+	}
+	return append([]plugins.SourceChoice{{ID: "local", Name: l10n.SourceLocal()}}, sources...)
 }
 
 // sourceLine is the small line under a source's name, and its color.

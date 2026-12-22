@@ -3,7 +3,7 @@ package plugin
 import (
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // PlayerState is what host.player.current() answers: the song playing, nil

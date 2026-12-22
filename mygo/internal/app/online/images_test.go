@@ -3,7 +3,7 @@ package online
 import (
 	"testing"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 // The sizes of covers are known again from what is kept on disk, which is

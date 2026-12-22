@@ -10,18 +10,25 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/plugins"
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/assets"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/l10n"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/theme"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/widget"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/plugins"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/assets"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/l10n"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/theme"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/widget"
 )
 
 const (
-	docsURL        = "https://github.com/qier222/YesPlayMusic/blob/main/docs/plugins.md"
-	findPluginsURL = "https://github.com/search?q=topic%3Ayesplaymusic-plugin&type=repositories"
+	docsURL                = "https://github.com/Z-Savior-66/S-Play-Music/blob/main/docs/plugins.md"
+	findPluginsURL         = "https://github.com/search?q=topic%3Ayesplaymusic-plugin&type=repositories"
+	defaultBundledSourceID = "multisource"
 )
+
+// localMerged 判断默认插件当前是否已启用并合并承载本地音乐（纯读取，不触发信号订阅）。
+// 响应式页面应在外层 ui.Dynamic / mineOf 顶层调用 Plugins.Watch()。
+func (p *Pages) localMerged() bool {
+	return p.Plugins != nil && p.Plugins.Plugin(defaultBundledSourceID) != nil
+}
 
 var warnColor = s.Hex("#F5B14C")
 
@@ -127,7 +134,11 @@ func (p *Pages) pluginsTab() {
 			cards := m.Cards()
 			ui.Row().Style(s.Align(s.Center)).Children(func() {
 				official := func() bool { return p.officialTab.Get() }
-				p.textTab(l10n.PluginTabInstalled(), 1+len(cards), func() bool { return !official() }, func() { p.officialTab.Set(false) })
+				installedCount := len(cards)
+				if !p.localMerged() {
+					installedCount++
+				}
+				p.textTab(l10n.PluginTabInstalled(), installedCount, func() bool { return !official() }, func() { p.officialTab.Set(false) })
 				ui.Box().Style(s.Width(32))
 				p.textTab(l10n.PluginTabOfficial(), len(officialPlugins()), official, func() { p.officialTab.Set(true) })
 				ui.Spacer()
@@ -187,7 +198,10 @@ func grid(n int, cards []func()) {
 }
 
 func (p *Pages) installedGrid(cards []plugins.Card) {
-	views := []func(){func() { ui.Dynamic(p.localCard) }}
+	var views []func()
+	if !p.localMerged() {
+		views = append(views, func() { ui.Dynamic(p.localCard) })
+	}
 	for _, c := range cards {
 		views = append(views, func() { p.pluginCard(c) })
 	}
@@ -258,8 +272,8 @@ func (p *Pages) sourcePicker() {
 		})
 		ui.Row().Style(s.Wrap(true), s.Gap(8), s.Grow(1)).Children(func() {
 			ui.Dynamic(func() {
-				choices := append([]plugins.SourceChoice{{ID: "local", Name: l10n.SourceLocal()}}, p.Plugins.Sources()...)
 				chosen := p.inUse()
+				choices := p.sourceChoices()
 				for _, c := range choices {
 					p.sourcePill(c, chosen == c.ID)
 				}
@@ -504,11 +518,23 @@ func (p *Pages) pluginCard(c plugins.Card) {
 			actions:  p.updateAction(c),
 			settings: func() { p.openPluginSettings(c) },
 			menu: func() menu {
-				return menu{groups: [][]menuEntry{
+				groups := [][]menuEntry{
 					append(p.accountEntry(c),
 						menuEntry{icon: "gear", label: l10n.PluginSettingsEllipsis(), do: func() { p.openPluginSettings(c) }},
 						menuEntry{icon: "terminal", label: l10n.PluginDiagnostics(), do: func() { p.openDiagnostics(c.Dir, c.Name) }},
 					),
+				}
+				if c.ID == defaultBundledSourceID && p.Library != nil {
+					scan := menuEntry{icon: "repeat", label: l10n.SourceRescan(), do: p.Library.Rescan}
+					if p.Library.Scanning().Peek() {
+						scan = menuEntry{icon: "close", label: l10n.SourceCancelScan(), do: p.Library.Cancel}
+					}
+					groups = append(groups, []menuEntry{
+						{icon: "plus", label: l10n.SourceAddFolderEllipsis(), do: p.addFolder},
+						scan,
+					})
+				}
+				groups = append(groups,
 					append(append([]menuEntry{
 						{icon: "pause", label: l10n.PluginDisable(), do: func() {
 							m.Background(func() { m.SetEnabled(c.ID, false) }, func() { p.Notify(l10n.PluginDisabledToast(c.Name)) })
@@ -518,8 +544,9 @@ func (p *Pages) pluginCard(c plugins.Card) {
 						menuEntry{icon: "folder", label: l10n.SourceShowInFileManager(), do: func() { p.OpenPath(c.Dir) }},
 						menuEntry{icon: "refresh", label: l10n.PluginReload(), do: p.reloadPlugins},
 					),
-					{{icon: "trash", label: l10n.PluginUninstallEllipsis(), danger: true, do: func() { p.confirmUninstall(c.ID, c.Name, c.Dir) }}},
-				}}
+					[]menuEntry{{icon: "trash", label: l10n.PluginUninstallEllipsis(), danger: true, do: func() { p.confirmUninstall(c.ID, c.Name, c.Dir) }}},
+				)
+				return menu{groups: groups}
 			},
 		})
 	case plugins.Disabled:

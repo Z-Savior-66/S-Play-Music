@@ -1,15 +1,15 @@
 # The Flathub manifest of the Go version (3.2 and later), kept here and copied
-# to flathub/io.github.qier222.YesPlayMusic by hand or by its update workflow;
+# to flathub/io.github.z_savior_66.SPlayMusic by hand or by its update workflow;
 # .github/workflows/flathub.yml fills in the tag and makes go.mod.yml and
 # modules.txt, the Go modules vendored for the offline build, with
 # flatpak-go-mod. The libmpv modules are the 3.1 manifest's, unchanged.
-id: io.github.qier222.YesPlayMusic
+id: io.github.z_savior_66.SPlayMusic
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
-command: yesplaymusic
-rename-desktop-file: yesplaymusic.desktop
-rename-icon: yesplaymusic
+command: splaymusic
+rename-desktop-file: splaymusic.desktop
+rename-icon: splaymusic
 finish-args:
   - --share=ipc
   - --socket=fallback-x11
@@ -21,8 +21,8 @@ finish-args:
   - --talk-name=org.kde.StatusNotifierWatcher
   # The Go version's MPRIS name (the Flutter one's was lower case), and the
   # one of each further instance (.instance<n>).
-  - --own-name=org.mpris.MediaPlayer2.YesPlayMusic
-  - --own-name=org.mpris.MediaPlayer2.YesPlayMusic.*
+  - --own-name=org.mpris.MediaPlayer2.SPlayMusic
+  - --own-name=org.mpris.MediaPlayer2.SPlayMusic.*
 modules:
   - name: libmpv
     buildsystem: meson
@@ -397,24 +397,24 @@ modules:
                 x-checker-data:
                   type: git
                   tag-pattern: ^vulkan-sdk-([\d.]+)$
-  - name: YesPlayMusic
+  - name: SPlayMusic
     buildsystem: simple
     build-options:
-      append-path: /run/build/YesPlayMusic/go/bin
+      append-path: /run/build/SPlayMusic/go/bin
       env:
         CGO_ENABLED: '0'
         GOTOOLCHAIN: local
         GOFLAGS: -mod=vendor
-        GOPATH: /run/build/YesPlayMusic/gopath
-        GOCACHE: /run/build/YesPlayMusic/gocache
+        GOPATH: /run/build/SPlayMusic/gopath
+        GOCACHE: /run/build/SPlayMusic/gocache
     build-commands:
-      - cd mygo && go build -trimpath -ldflags "-s -w -X main.release=1" -o /app/bin/yesplaymusic .
-      - install -Dm644 mygo/packaging/linux/yesplaymusic.desktop -t /app/share/applications/
-      - install -Dm644 mygo/packaging/linux/yesplaymusic.png -t /app/share/icons/hicolor/512x512/apps/
-      - install -Dm644 io.github.qier222.YesPlayMusic.metainfo.xml -t /app/share/metainfo
+      - cd mygo && go build -trimpath -ldflags "-s -w -X main.release=1" -o /app/bin/splaymusic .
+      - install -Dm644 mygo/packaging/linux/splaymusic.desktop -t /app/share/applications/
+      - install -Dm644 mygo/packaging/linux/splaymusic.png -t /app/share/icons/hicolor/512x512/apps/
+      - install -Dm644 io.github.z_savior_66.SPlayMusic.metainfo.xml -t /app/share/metainfo
     sources:
       - type: git
-        url: https://github.com/qier222/YesPlayMusic.git
+        url: https://github.com/Z-Savior-66/S-Play-Music.git
         tag: v0.0.0 # set by flathub.yml
         commit: '0000000000000000000000000000000000000000' # set by flathub.yml
         x-checker-data:
@@ -435,4 +435,4 @@ modules:
       # and modules.txt.
       - go.mod.yml
       - type: file
-        path: io.github.qier222.YesPlayMusic.metainfo.xml
+        path: io.github.z_savior_66.SPlayMusic.metainfo.xml

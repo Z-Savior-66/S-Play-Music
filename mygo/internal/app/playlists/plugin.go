@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
-	"github.com/qier222/YesPlayMusic/mygo/internal/plugin"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/plugin"
 )
 
 // FromPlugins are the playlists of the plugins: at is one that runs by its

@@ -8,8 +8,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/mcpserver"
-	"github.com/qier222/YesPlayMusic/mygo/internal/mcp"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/mcpserver"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/mcp"
 )
 
 // fakeMCP runs no server: it keeps what it was told.
@@ -32,7 +32,7 @@ func (f *fakeMCP) service() *mcpserver.Service {
 	f.counts = [2]int{7, 15}
 	f.svc = mcpserver.New(mcp.Defaults(), f, func(c mcp.Config) { f.saved = append(f.saved, c) },
 		func(c mcp.Config) (int, int) { return f.counts[0], f.counts[1] })
-	f.svc.Bridge = "/Apps/YesPlayMusic"
+	f.svc.Bridge = "/Apps/SPlayMusic"
 	return f.svc
 }
 
@@ -150,7 +150,7 @@ func TestClientsAreToldWhenTheToolsChange(t *testing.T) {
 
 func TestTheStdioBridgeConfigIsShownAndCopied(t *testing.T) {
 	w := openMCP(t)
-	if !w.HasText("Stdio 桥接配置（支持自动唤醒）") || !w.HasText(`"command": "/Apps/YesPlayMusic"`) {
+	if !w.HasText("Stdio 桥接配置（支持自动唤醒）") || !w.HasText(`"command": "/Apps/SPlayMusic"`) {
 		t.Fatalf("no stdio card in %q", w.Texts())
 	}
 	w.click("要求 Bearer Token")

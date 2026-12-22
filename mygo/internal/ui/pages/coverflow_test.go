@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/model"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/model"
 )
 
 func near(a, b float32) bool { return math.Abs(float64(a-b)) < 0.1 }

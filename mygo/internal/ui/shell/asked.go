@@ -3,9 +3,9 @@ package shell
 import (
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/lyrics"
-	"github.com/qier222/YesPlayMusic/mygo/internal/app/playback"
-	"github.com/qier222/YesPlayMusic/mygo/internal/plugin"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/lyrics"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/app/playback"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/plugin"
 )
 
 // PlayerAnswer is what a plugin is told of the song playing, for the op of

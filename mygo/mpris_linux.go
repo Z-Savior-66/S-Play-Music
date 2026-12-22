@@ -13,13 +13,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qier222/YesPlayMusic/mygo/internal/platform"
-	"github.com/qier222/YesPlayMusic/mygo/internal/ui/shell"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/platform"
+	"github.com/Z-Savior-66/S-Play-Music/mygo/internal/ui/shell"
 )
 
 // Linux serves MPRIS itself, as the Flutter version's runner does: mygo
 // owns a name of each instance (org.mpris.MediaPlayer2.<app>.instance<pid>),
-// where desktops and scripts look for org.mpris.MediaPlayer2.YesPlayMusic.
+// where desktops and scripts look for org.mpris.MediaPlayer2.SPlayMusic.
 func init() {
 	m := &mprisMedia{}
 	nowPlaying = m
@@ -129,7 +129,7 @@ func (m *mprisMedia) artURL(key string, art []byte) string {
 	if m.artFor == key && m.art != "" {
 		return (&url.URL{Scheme: "file", Path: m.art}).String()
 	}
-	dir := filepath.Join(os.TempDir(), "yesplaymusic-mpris-"+strconv.Itoa(os.Getuid()))
+	dir := filepath.Join(os.TempDir(), "splaymusic-mpris-"+strconv.Itoa(os.Getuid()))
 	if os.MkdirAll(dir, 0o700) != nil {
 		return ""
 	}

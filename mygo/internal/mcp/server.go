@@ -261,14 +261,14 @@ func (s *Server) initialize(params map[string]any, ss *Session, c Config) map[st
 	if !slices.Contains(SupportedVersions, version) {
 		version = ProtocolVersion
 	}
-	instructions := "YesPlayMusic MCP Server (full-exposure mode). All tools supported by currently loaded music sources are available directly."
+	instructions := "S Play Music MCP Server (full-exposure mode). All tools supported by currently loaded music sources are available directly."
 	if c.Lazy {
-		instructions = "YesPlayMusic MCP Server (lazy-loading mode). Core playback/search/queue tools are directly available. Call ypm_discover_tools(category or query) to inspect and unlock additional toolsets (lyrics, playlist, library, discovery, radio, comments, sources, navigation), then call them directly or via ypm_call_tool."
+		instructions = "S Play Music MCP Server (lazy-loading mode). Core playback/search/queue tools are directly available. Call ypm_discover_tools(category or query) to inspect and unlock additional toolsets (lyrics, playlist, library, discovery, radio, comments, sources, navigation), then call them directly or via ypm_call_tool."
 	}
 	return map[string]any{
 		"protocolVersion": version,
 		"capabilities":    map[string]any{"tools": map[string]any{"listChanged": true}, "resources": map[string]any{}},
-		"serverInfo":      map[string]any{"name": "yesplaymusic", "version": s.Version},
+		"serverInfo":      map[string]any{"name": "splaymusic", "version": s.Version},
 		"instructions":    instructions,
 	}
 }
