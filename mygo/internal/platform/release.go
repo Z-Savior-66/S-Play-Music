@@ -10,7 +10,7 @@ import (
 )
 
 // Repo is where the app is made and released.
-const Repo = "qier222/YesPlayMusic"
+const Repo = "Z-Savior-66/S-Play-Music"
 
 // LatestRelease asks GitHub for the latest release: its version without the
 // v, and its page; found is false where there is none yet.
@@ -22,7 +22,7 @@ func LatestRelease(ctx context.Context, appVersion string) (version, page string
 		return "", "", false, err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "YesPlayMusic/"+appVersion)
+	req.Header.Set("User-Agent", "S-Play-Music/"+appVersion)
 	res, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return "", "", false, err

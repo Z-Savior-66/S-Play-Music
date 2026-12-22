@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	AppName   = "YesPlayMusic"
+	AppName   = "S Play Music"
 	Coverflow = "Coverflow"
 )
 

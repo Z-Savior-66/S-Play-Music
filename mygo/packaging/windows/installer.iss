@@ -14,33 +14,34 @@
   #define AppArch "x64"
 #endif
 #ifndef SourceDir
-  #error SourceDir is required: the folder package.sh made, with YesPlayMusic.exe
+  #error SourceDir is required: the folder package.sh made, with SPlayMusic.exe
 #endif
 #ifndef OutputDir
   #define OutputDir "..\..\..\dist"
 #endif
-#define AppUserModelId "0xTangerine.YesPlayMusic"
+#define AppUserModelId "Savior.SPlayMusic"
 
 [Setup]
-AppId={{6F2C3E2A-6E1B-4C55-9C2A-3D2B0E9A7B10}
-AppName=YesPlayMusic
+AppId={{A7C9E41B-5D82-4F6A-9E31-2B4C8D0F6E12}
+AppName=S Play Music
 AppVersion={#AppVersion}
-AppPublisher=0xTangerine
-AppPublisherURL=https://github.com/qier222/YesPlayMusic
-AppSupportURL=https://github.com/qier222/YesPlayMusic/issues
-AppUpdatesURL=https://github.com/qier222/YesPlayMusic/releases
-DefaultDirName={autopf}\YesPlayMusic-3
-DefaultGroupName=YesPlayMusic
+AppPublisher=Savior
+AppPublisherURL=https://github.com/Z-Savior-66/S-Play-Music
+AppSupportURL=https://github.com/Z-Savior-66/S-Play-Music/issues
+AppUpdatesURL=https://github.com/Z-Savior-66/S-Play-Music/releases
+DefaultDirName={autopf}\S Play Music
+DisableDirPage=no
+DefaultGroupName=S Play Music
 DisableProgramGroupPage=yes
 LicenseFile=..\..\..\LICENSE
 OutputDir={#OutputDir}
 #ifdef OutputBaseFilename
 OutputBaseFilename={#OutputBaseFilename}
 #else
-OutputBaseFilename=YesPlayMusic-{#AppVersion}-windows-{#AppArch}-setup
+OutputBaseFilename=SPlayMusic-{#AppVersion}-windows-{#AppArch}-setup
 #endif
 SetupIconFile=app_icon.ico
-UninstallDisplayIcon={app}\YesPlayMusic.exe
+UninstallDisplayIcon={app}\SPlayMusic.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -73,16 +74,16 @@ Type: files; Name: "{app}\*.dll"
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\YesPlayMusic"; Filename: "{app}\YesPlayMusic.exe"; AppUserModelID: "{#AppUserModelId}"
-Name: "{autodesktop}\YesPlayMusic"; Filename: "{app}\YesPlayMusic.exe"; AppUserModelID: "{#AppUserModelId}"; Tasks: desktopicon
+Name: "{autoprograms}\S Play Music"; Filename: "{app}\SPlayMusic.exe"; AppUserModelID: "{#AppUserModelId}"
+Name: "{autodesktop}\S Play Music"; Filename: "{app}\SPlayMusic.exe"; AppUserModelID: "{#AppUserModelId}"; Tasks: desktopicon
 
 [Registry]
 ; The app registers its icon (IconUri) itself, in its data folder, at start.
-Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#AppUserModelId}"; ValueType: string; ValueName: "DisplayName"; ValueData: "YesPlayMusic"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#AppUserModelId}"; ValueType: string; ValueName: "DisplayName"; ValueData: "S Play Music"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#AppUserModelId}"; ValueType: none; ValueName: "IconUri"; Flags: deletevalue
 
 [Run]
-Filename: "{app}\YesPlayMusic.exe"; Description: "{cm:LaunchProgram,YesPlayMusic}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\SPlayMusic.exe"; Description: "{cm:LaunchProgram,S Play Music}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 // The app keeps running in the tray when its window is closed (the default),
@@ -99,11 +100,11 @@ var
 begin
   Dir := AddBackslash(Dir);
   StringChangeEx(Dir, '''', '''''', True);
-  Exe := Dir + 'YesPlayMusic.exe';
+  Exe := Dir + 'SPlayMusic.exe';
   // Exits 0 when none ran, 1 once they ended and the exe is free, 2 when it
   // stayed locked for 10 seconds.
   Script :=
-    '$p = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq ''YesPlayMusic.exe'' -and ' +
+    '$p = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq ''SPlayMusic.exe'' -and ' +
     '$_.ExecutablePath -and $_.ExecutablePath.StartsWith(''' + Dir + ''', ''OrdinalIgnoreCase'') }); ' +
     'if ($p.Count -eq 0) { exit 0 }; ' +
     '$p | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; ' +
@@ -111,13 +112,13 @@ begin
     'for ($i = 0; $i -lt 50; $i++) { if (-not (Test-Path -LiteralPath ''' + Exe + ''')) { exit 1 }; ' +
     'try { [IO.File]::Open(''' + Exe + ''', ''Open'', ''ReadWrite'', ''None'').Close(); exit 1 } ' +
     'catch { Start-Sleep -Milliseconds 200 } }; exit 2';
-  Log('Stopping YesPlayMusic.exe running from ' + ExpandConstant('{app}'));
+  Log('Stopping SPlayMusic.exe running from ' + ExpandConstant('{app}'));
   if Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
     '-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "' + Script + '"',
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
-    Log(Format('Stopping YesPlayMusic.exe: exit code %d', [ResultCode]))
+    Log(Format('Stopping SPlayMusic.exe: exit code %d', [ResultCode]))
   else
-    Log('Stopping YesPlayMusic.exe: ' + SysErrorMessage(ResultCode));
+    Log('Stopping SPlayMusic.exe: ' + SysErrorMessage(ResultCode));
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;

@@ -53,7 +53,7 @@ func TestLinkedResources(t *testing.T) {
 				}
 			}
 			version := got[[2]uint32{typeVersion, 1}]
-			for _, s := range []string{"ProductName", "YesPlayMusic", "0xTangerine", "3.1.1"} {
+			for _, s := range []string{"ProductName", "S Play Music", "Savior", "3.1.1"} {
 				if !bytes.Contains(version, wide(s)) {
 					t.Errorf("the version information lacks %q", s)
 				}

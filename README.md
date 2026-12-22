@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **All your music, in one refined player.**
 
 An open-source desktop music player for macOS, Windows, and Linux — with plugin support.
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=v3&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](./LICENSE)
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](docs/i18n/README.zh-Hant.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Español](docs/i18n/README.es.md) | [Русский](docs/i18n/README.ru.md) | [Português](docs/i18n/README.pt.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Italiano](docs/i18n/README.it.md) | [Türkçe](docs/i18n/README.tr.md) | [Tiếng Việt](docs/i18n/README.vi.md) | [ไทย](docs/i18n/README.th.md) | [Polski](docs/i18n/README.pl.md) | [Nederlands](docs/i18n/README.nl.md)
@@ -18,18 +18,18 @@ English | [简体中文](README.zh-CN.md) | [繁體中文](docs/i18n/README.zh-H
 
 ## What is this
 
-YesPlayMusic is an open-source, cross-platform desktop music player for macOS, Windows, and Linux. Designed with a clean, carefully crafted interface, it brings your local library and plugin-powered sources together in one place — without the clutter. Whether you're playing personal collections or extending your setup with plugins, YesPlayMusic keeps the focus on your music.
+S Play Music (based on [YesPlayMusic](https://github.com/qier222/YesPlayMusic)) is an open-source, cross-platform desktop music player for macOS, Windows, and Linux. Designed with a clean, carefully crafted interface, it brings your local library and plugin-powered sources together in one place — without the clutter. Whether you're playing personal collections or extending your setup with plugins, S Play Music keeps the focus on your music.
 
-Rewritten from scratch, now in Go with [MyGo](https://github.com/egoist/mygo) (3.0 and 3.1 were Flutter; the old Electron version is on the [`1.x` branch](https://github.com/qier222/YesPlayMusic/tree/1.x)), it **ships with no online music service**: it plays local music out of the box, and online catalogs, playlists, lyrics, comments and so on all come from plugins. Plugins run in a sandbox built into the app; their manifests declare which websites, local app channels and programs they can access.
+Rewritten from scratch, now in Go with [MyGo](https://github.com/egoist/mygo) (the legacy Electron version is on the [`main` branch](https://github.com/Z-Savior-66/S-Play-Music/tree/main)), it **ships with no online music service**: it plays local music out of the box, and online catalogs, playlists, lyrics, comments and so on all come from plugins. Plugins run in a sandbox built into the app; their manifests declare which websites, local app channels and programs they can access.
 
 ## Download
 
-Download the package for your system from [Releases](https://github.com/qier222/YesPlayMusic/releases/latest):
+Download the package for your system from [Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest):
 
 | System            | File                                          | Notes                                                                                      |
 | ----------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| macOS 13+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | M-series chips |
-| macOS 13+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Separate Intel build |
+| macOS 13+ (Apple Silicon) | `SPlayMusic-<version>-macos.dmg` | M-series chips |
+| macOS 13+ (Intel) | `SPlayMusic-<version>-macos-x64.dmg` | Separate Intel build |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` or `-portable.zip`   | The installer is not code-signed; if SmartScreen warns, click "More info → Run anyway"     |
 | Windows 10/11 arm64 | `-windows-arm64-setup.exe` or `-portable.zip` | Windows on ARM; the installer is also not code-signed |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` or `-linux-arm64.tar.gz`  | Requires libmpv (`sudo apt install libmpv2`) and GTK 4.14 or later (Ubuntu 24.04 or later). Plugin `host.webSignIn` also needs WebKitGTK 6.0 (`libwebkitgtk-6.0-4`); the app runs without it, but web sign-in is unavailable. The README in the archive says how to install it. |
@@ -76,17 +76,6 @@ The official macOS and Windows builds use Sparkle and WinSparkle for updates; 3.
   </tr>
 </table>
 
-### Also by the creator of YesPlayMusic
-
-<p>
-  <a href="https://go.qier222.com/rw-ypm-readme">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./docs/images/profile-rewind-dark.png">
-      <img src="./docs/images/profile-rewind-light.png" width="100%" alt="Rewind — Collect, style and play the music you love on iPhone and iPad">
-    </picture>
-  </a>
-</p>
-
 ## Installing plugins
 
 **Official plugins**
@@ -117,7 +106,7 @@ The official macOS and Windows builds use Sparkle and WinSparkle for updates; 3.
 
 A plugin is a `plugin.json` plus a JavaScript module; the app shows whatever features the exported functions provide.
 
-Plugins lay out their own Home and Explore pages: the app has several built-in components (special-mode cards, horizontal card shelves, paged song grids, charts, card grids) that plugins can combine freely. If you need a different kind of component, please [open an issue](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+Plugins lay out their own Home and Explore pages: the app has several built-in components (special-mode cards, horizontal card shelves, paged song grids, charts, card grids) that plugins can combine freely. If you need a different kind of component, please [open an issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 
 See the [plugin development guide](docs/plugins.md) for the full API.
 
@@ -133,15 +122,15 @@ The app has a built-in MCP server that lets AI agents such as Claude and Cursor 
 }
 ```
 
-Clients that only support stdio can run the app itself as a bridge (`YesPlayMusic --mcp-stdio`); the settings page can copy the configuration for you.
+Clients that only support stdio can run the app itself as a bridge (`SPlayMusic --mcp-stdio`); the settings page can copy the configuration for you.
 
 ## Building from source
 
 From 3.2 the app is written in Go with [MyGo](https://github.com/egoist/mygo), in [`mygo/`](mygo/). It needs Go 1.27.3 or later and, at run time, libmpv (`brew install mpv` on macOS, `libmpv2` on Linux, `libmpv-2.dll` beside the exe on Windows).
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic/mygo
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music/mygo
 go run .
 go test -race ./...
 ```
@@ -150,7 +139,7 @@ Packaging, cross-compiling and the layout of the code are described in [mygo/REA
 
 ## Feedback
 
-- Report problems and suggestions in [Issues](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+- Report problems and suggestions in [Issues](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose).
 - Report security issues privately; see [SECURITY.md](SECURITY.md).
 
 ## License

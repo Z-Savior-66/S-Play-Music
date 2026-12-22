@@ -135,13 +135,13 @@ func versionResource(version string) (resource, error) {
 
 	var table []node
 	for _, s := range [][2]string{
-		{"CompanyName", "0xTangerine"},
-		{"FileDescription", "YesPlayMusic"},
+		{"CompanyName", "Savior"},
+		{"FileDescription", "S Play Music"},
 		{"FileVersion", version},
-		{"InternalName", "YesPlayMusic"},
-		{"LegalCopyright", "Copyright (C) 2026 0xTangerine"},
-		{"OriginalFilename", "YesPlayMusic.exe"},
-		{"ProductName", "YesPlayMusic"},
+		{"InternalName", "S Play Music"},
+		{"LegalCopyright", "Copyright (C) 2026 Savior"},
+		{"OriginalFilename", "SPlayMusic.exe"},
+		{"ProductName", "S Play Music"},
 		{"ProductVersion", version},
 	} {
 		value := wide(s[1])

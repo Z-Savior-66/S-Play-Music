@@ -25,7 +25,7 @@ func NotifyArgs(replaces uint32, icon, title, body string) []any {
 		"transient":      dbus.MakeVariant(true),
 		"category":       dbus.MakeVariant("x-gnome.music"),
 	}
-	return []any{"YesPlayMusic", replaces, icon, title, body, []string{}, hints, int32(-1)}
+	return []any{"S Play Music", replaces, icon, title, body, []string{}, hints, int32(-1)}
 }
 
 // Show shows a notification with icon, a file path or an icon name ("" for

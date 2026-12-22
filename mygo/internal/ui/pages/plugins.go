@@ -402,7 +402,7 @@ func (p *Pages) localCard() {
 				}
 			},
 		},
-		author: "YesPlayMusic", desc: l10n.SourceLocalDesc(),
+		author: l10n.AppName, desc: l10n.SourceLocalDesc(),
 		status:   status{icon: "folder", text: text},
 		settings: func() { p.pd.localOpen.Set(true) },
 		menu: func() menu {

@@ -265,7 +265,7 @@ func rootProps() map[string]dbus.Variant {
 		"CanQuit":             dbus.MakeVariant(true),
 		"CanRaise":            dbus.MakeVariant(true),
 		"HasTrackList":        dbus.MakeVariant(false),
-		"Identity":            dbus.MakeVariant("YesPlayMusic"),
+		"Identity":            dbus.MakeVariant("S Play Music"),
 		"DesktopEntry":        dbus.MakeVariant("yesplaymusic"),
 		"SupportedUriSchemes": dbus.MakeVariant([]string{}),
 		"SupportedMimeTypes":  dbus.MakeVariant([]string{}),

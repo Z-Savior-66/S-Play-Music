@@ -7,9 +7,9 @@ import (
 	"golang.org/x/sys/windows/registry"
 )
 
-// WindowsAppID is Flutter's AppUserModelID: toasts and the media overlay
+// WindowsAppID is the AppUserModelID: toasts and the media overlay
 // name the app after what is registered under it.
-const WindowsAppID = "0xTangerine.YesPlayMusic"
+const WindowsAppID = "Savior.SPlayMusic"
 
 var setAppID = windows.NewLazySystemDLL("shell32.dll").NewProc("SetCurrentProcessExplicitAppUserModelID")
 

@@ -304,7 +304,7 @@ func (p *Player) run() {
 		{"load-context-menu", "no"},
 		{"input-media-keys", "no"},
 		{"media-controls", "no"},
-		{"audio-client-name", "YesPlayMusic"},
+		{"audio-client-name", "S Play Music"},
 	})
 	if err == nil {
 		err = m.check(m.hookAdd(m.handle, 0, "on_load", 0))

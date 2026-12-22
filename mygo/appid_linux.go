@@ -8,9 +8,9 @@ import (
 	"github.com/ebitengine/purego"
 )
 
-// appID is Flutter's application ID: GNOME names the windows and the
+// appID is the Linux application ID: GNOME names the windows and the
 // notifications after it until the desktop entry (StartupWMClass) is found.
-const appID = "com._0xtangerine.yesplaymusic"
+const appID = "com.savior.splaymusic"
 
 // mygo names the program after the executable unless it was named before
 // Run, so this has to happen before main starts the app.

@@ -1,13 +1,13 @@
 <div align="center">
 
-# YesPlayMusic
+# S Play Music
 
 **装下你的全部音乐，一款精心打磨的播放器**
 
 开源桌面应用，适用于 macOS、Windows 与 Linux，支持插件扩展。
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Z-Savior-66/S-Play-Music?style=flat-square&color=D6B0FA)](https://github.com/Z-Savior-66/S-Play-Music/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Z-Savior-66/S-Play-Music/ci.yml?branch=v3&style=flat-square&label=CI)](https://github.com/Z-Savior-66/S-Play-Music/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](./LICENSE)
 
 [English](README.md) | 简体中文 | [繁體中文](docs/i18n/README.zh-Hant.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Español](docs/i18n/README.es.md) | [Русский](docs/i18n/README.ru.md) | [Português](docs/i18n/README.pt.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Italiano](docs/i18n/README.it.md) | [Türkçe](docs/i18n/README.tr.md) | [Tiếng Việt](docs/i18n/README.vi.md) | [ไทย](docs/i18n/README.th.md) | [Polski](docs/i18n/README.pl.md) | [Nederlands](docs/i18n/README.nl.md)
@@ -18,18 +18,18 @@
 
 ## 这是什么
 
-YesPlayMusic 是一款开源、跨平台的桌面音乐播放器，支持 macOS、Windows 与 Linux。它拥有克制而精心打磨的界面，告别臃肿与干扰，把注意力重新放回音乐本身。依托本地曲库管理与开放的插件系统，你可以自由扩展更多音源与能力，将所有喜爱的音乐汇聚于一处。
+S Play Music（基于 [YesPlayMusic](https://github.com/qier222/YesPlayMusic)）是一款开源、跨平台的桌面音乐播放器，支持 macOS、Windows 与 Linux。它拥有克制而精心打磨的界面，告别臃肿与干扰，把注意力重新放回音乐本身。依托本地曲库管理与开放的插件系统，你可以自由扩展更多音源与能力，将所有喜爱的音乐汇聚于一处。
 
-应用从头重写，现在基于 Go 和 [MyGo](https://github.com/egoist/mygo)（3.0 和 3.1 是 Flutter 版；旧版 Electron 的代码在 [`1.x` 分支](https://github.com/qier222/YesPlayMusic/tree/1.x)），本身**不内置任何在线音乐服务**：开箱即可播放本地音乐，在线曲库、歌单、歌词、评论等都由插件提供。插件跑在应用内置的沙箱里，能访问哪些网站、连接哪些本机应用通道、启动哪些程序，都要在插件清单里声明。
+应用从头重写，现在基于 Go 和 [MyGo](https://github.com/egoist/mygo)（旧版 Electron 代码保留在 [`main` 分支](https://github.com/Z-Savior-66/S-Play-Music/tree/main)），本身**不内置任何在线音乐服务**：开箱即可播放本地音乐，在线曲库、歌单、歌词、评论等都由插件提供。插件跑在应用内置的沙箱里，能访问哪些网站、连接哪些本机应用通道、启动哪些程序，都要在插件清单里声明。
 
 ## 下载
 
-在 [Releases](https://github.com/qier222/YesPlayMusic/releases/latest) 页面下载对应系统的安装包：
+在 [Releases](https://github.com/Z-Savior-66/S-Play-Music/releases/latest) 页面下载对应系统的安装包：
 
 | 系统              | 文件                                        | 说明                                                                        |
 | ----------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
-| macOS 13+（Apple Silicon） | `YesPlayMusic-<版本>-macos.dmg` | M 系列芯片 |
-| macOS 13+（Intel） | `YesPlayMusic-<版本>-macos-x64.dmg` | Intel 专用安装包 |
+| macOS 13+（Apple Silicon） | `SPlayMusic-<版本>-macos.dmg` | M 系列芯片 |
+| macOS 13+（Intel） | `SPlayMusic-<版本>-macos-x64.dmg` | Intel 专用安装包 |
 | Windows 10/11 x64 | `-windows-x64-setup.exe` 或 `-portable.zip` | 安装包没有代码签名，SmartScreen 提示时点「更多信息 → 仍要运行」             |
 | Windows 10/11 arm64 | `-windows-arm64-setup.exe` 或 `-portable.zip` | Windows on ARM；安装包同样没有代码签名 |
 | Linux x64 / arm64 | `-linux-x64.tar.gz` 或 `-linux-arm64.tar.gz` | 需要 libmpv（`sudo apt install libmpv2`）和 GTK 4.14 或更新（Ubuntu 24.04 起）。插件 `host.webSignIn` 还需要 WebKitGTK 6.0（`libwebkitgtk-6.0-4`）；没有它应用仍能运行，但网页登录不可用。安装方法见压缩包里的 README。 |
@@ -76,17 +76,6 @@ macOS 和 Windows 正式版分别用 Sparkle 和 WinSparkle 更新，3.0 和 3.1
   </tr>
 </table>
 
-### YesPlayMusic 作者的其他作品
-
-<p>
-  <a href="https://go.qier222.com/rw-ypm-readme">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./docs/images/profile-rewind-zh-CN-dark.png">
-      <img src="./docs/images/profile-rewind-zh-CN-light.png" width="100%" alt="Rewind — 在 iPhone 和 iPad 上收藏、定制和播放你喜爱的音乐">
-    </picture>
-  </a>
-</p>
-
 ## 安装插件
 
 **官方插件**
@@ -117,7 +106,7 @@ macOS 和 Windows 正式版分别用 Sparkle 和 WinSparkle 更新，3.0 和 3.1
 
 一个插件就是一份 `plugin.json` 加一个 JavaScript 模块，导出哪些函数，应用就显示哪些功能。
 
-首页和发现页由插件自己组织：应用内置了多种组件（特殊模式卡片、横向卡片架、歌曲翻页网格、排行榜、卡片网格），插件可以自由组合。需要其他形态的组件，请[提 Issue](https://github.com/qier222/YesPlayMusic/issues/new/choose)。
+首页和发现页由插件自己组织：应用内置了多种组件（特殊模式卡片、横向卡片架、歌曲翻页网格、排行榜、卡片网格），插件可以自由组合。需要其他形态的组件，请[提 Issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose)。
 
 完整接口见 [插件开发指南](docs/plugins.zh-CN.md)。
 
@@ -133,15 +122,15 @@ macOS 和 Windows 正式版分别用 Sparkle 和 WinSparkle 更新，3.0 和 3.1
 }
 ```
 
-只支持 stdio 的客户端可以把应用本身当作桥接运行（`YesPlayMusic --mcp-stdio`），设置页里能一键复制配置。
+只支持 stdio 的客户端可以把应用本身当作桥接运行（`SPlayMusic --mcp-stdio`），设置页里能一键复制配置。
 
 ## 从源码构建
 
 从 3.2 起，应用改用 Go 和 [MyGo](https://github.com/egoist/mygo) 编写，代码在 [`mygo/`](mygo/)。需要 Go 1.27.3 或更新版本，运行时需要 libmpv（macOS 上 `brew install mpv`，Linux 上 `libmpv2`，Windows 上把 `libmpv-2.dll` 放在 exe 旁边）。
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic/mygo
+git clone https://github.com/Z-Savior-66/S-Play-Music.git
+cd S-Play-Music/mygo
 go run .
 go test -race ./...
 ```
@@ -150,7 +139,7 @@ go test -race ./...
 
 ## 反馈
 
-- 问题和建议请提 [Issue](https://github.com/qier222/YesPlayMusic/issues/new/choose)。
+- 问题和建议请提 [Issue](https://github.com/Z-Savior-66/S-Play-Music/issues/new/choose)。
 - 安全问题请私下报告，见 [SECURITY.zh-CN.md](SECURITY.zh-CN.md)。
 
 ## 协议

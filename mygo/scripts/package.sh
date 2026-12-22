@@ -78,15 +78,15 @@ macos-arm64 | macos-x64)
 	esac
 	min_os=13.0 # Go's own: its linker writes minos 13.0
 	dir="$out/macos-$arch"
-	app="$dir/YesPlayMusic.app"
+	app="$dir/S Play Music.app"
 	rm -rf "$dir"
 	mkdir -p "$app/Contents/MacOS" "$app/Contents/Frameworks" "$app/Contents/Resources"
 	ldflags=
 	[ -n "${SPARKLE_PUBLIC_KEY:-}" ] && ldflags="-X main.updates=sparkle"
-	build darwin "$goarch" "$app/Contents/MacOS/YesPlayMusic" "$ldflags"
+	build darwin "$goarch" "$app/Contents/MacOS/SPlayMusic" "$ldflags"
 
 	"$here/packaging/macos/mpv/build.sh" "$march" "$work/mpv" "$app" \
-		"$out/YesPlayMusic-$version-macos-libmpv-source.tar"
+		"$out/SPlayMusic-$version-macos-libmpv-source.tar"
 
 	ARCHS=$march "$here/scripts/island.sh" "$app/Contents/Frameworks/libypmisland.dylib" >/dev/null
 	ARCHS=$march "$here/scripts/tap.sh" "$app/Contents/Frameworks/libypmtap.dylib" >/dev/null
@@ -115,17 +115,17 @@ macos-arm64 | macos-x64)
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key><string>YesPlayMusic</string>
-	<key>CFBundleDisplayName</key><string>YesPlayMusic</string>
-	<key>CFBundleIdentifier</key><string>com.0xtangerine.yesplaymusic</string>
-	<key>CFBundleExecutable</key><string>YesPlayMusic</string>
+	<key>CFBundleName</key><string>S Play Music</string>
+	<key>CFBundleDisplayName</key><string>S Play Music</string>
+	<key>CFBundleIdentifier</key><string>com.savior.splaymusic</string>
+	<key>CFBundleExecutable</key><string>SPlayMusic</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>$version</string>
 	<key>CFBundleVersion</key><string>$build_number</string>
 	<key>LSMinimumSystemVersion</key><string>$min_os</string>
-	<key>NSHumanReadableCopyright</key><string>Copyright © 2026 0xTangerine</string>
+	<key>NSHumanReadableCopyright</key><string>Copyright © 2026 Savior</string>
 	<key>NSHighResolutionCapable</key><true/>
 	<key>NSPrincipalClass</key><string>NSApplication</string>
 	$sparkle_key
@@ -157,15 +157,15 @@ EOF
 		xcrun stapler staple "$app"
 	fi
 
-	base="YesPlayMusic-$version-macos$suffix"
+	base="SPlayMusic-$version-macos$suffix"
 	rm -f "$out/$base.zip" "$out/$base.dmg"
 	# The archive Sparkle installs.
 	ditto -c -k --sequesterRsrc --keepParent "$app" "$out/$base.zip"
 	# The disk image people download, with a link to Applications.
 	mkdir -p "$work/dmg"
-	ditto "$app" "$work/dmg/YesPlayMusic.app"
+	ditto "$app" "$work/dmg/S Play Music.app"
 	ln -s /Applications "$work/dmg/Applications"
-	hdiutil create -quiet -volname YesPlayMusic -srcfolder "$work/dmg" -ov -format UDZO "$out/$base.dmg"
+	hdiutil create -quiet -volname "S Play Music" -srcfolder "$work/dmg" -ov -format UDZO "$out/$base.dmg"
 	if [ -n "${MACOS_SIGNING_IDENTITY:-}" ]; then
 		codesign --force --timestamp --sign "$MACOS_SIGNING_IDENTITY" "$out/$base.dmg"
 		if [ -n "${APPLE_API_KEY_PATH:-}" ]; then
@@ -183,7 +183,7 @@ windows-x64 | windows-arm64)
 	arm64) goarch=arm64 name=mpv-dev-aarch64-20251213-git-140ec21.7z sum=904062ce25811025af5c96b02fc90612eff9567659378caf30cc13a1953eb654 sparkle=ARM64/Release ;;
 	esac
 	archive=$(fetch MPV_7Z "https://github.com/media-kit/libmpv-win32-audio-cmake/releases/download/20251213/$name" "$sum")
-	base="YesPlayMusic-$version-windows-$arch"
+	base="SPlayMusic-$version-windows-$arch"
 	dir="$out/$base"
 	rm -rf "$dir"
 	mkdir -p "$dir" "$work/mpv"
@@ -203,7 +203,7 @@ windows-x64 | windows-arm64)
 	trap 'rm -rf "$work" "$syso"' EXIT
 	(cd "$here" && go run ./scripts/winres -ico "$here/packaging/windows/app_icon.ico" \
 		-version "$version+$build_number" -arch "$goarch" -o "$syso")
-	build windows "$goarch" "$dir/YesPlayMusic.exe" "-H=windowsgui $ldflags"
+	build windows "$goarch" "$dir/SPlayMusic.exe" "-H=windowsgui $ldflags"
 	rm -f "$syso"
 	(cd "$dir" && rm -f "$out/$base-portable.zip" && bsdtar -a -cf "$out/$base-portable.zip" *)
 	echo "$out/$base-portable.zip"
@@ -220,13 +220,13 @@ linux-x64 | linux-arm64)
 	x64) goarch=amd64 ;;
 	arm64) goarch=arm64 ;;
 	esac
-	base="YesPlayMusic-$version-linux-$arch"
+	base="SPlayMusic-$version-linux-$arch"
 	dir="$work/$base"
 	mkdir -p "$dir"
 	build linux "$goarch" "$dir/yesplaymusic"
 	cp "$here/packaging/linux/yesplaymusic.desktop" "$here/packaging/linux/yesplaymusic.png" "$dir/"
 	cat >"$dir/README" <<EOF
-YesPlayMusic $version for Linux $arch.
+S Play Music $version for Linux $arch.
 Needs libmpv.so.2 (Debian/Ubuntu: libmpv2; Fedora: mpv-libs) and GTK 4.14 or
 later; web sign-in needs WebKitGTK 6.0 (Debian/Ubuntu: libwebkitgtk-6.0-4).
 Install for this user:
