@@ -1,7 +1,6 @@
 # Builds the packages of the Go version (mygo/) when a v* tag is pushed,
 # signs and notarizes them, writes the Sparkle and WinSparkle appcasts and
-# creates a draft Release. Apps get the update only once the draft is
-# published on GitHub.
+# creates and publishes a Release on GitHub.
 #
 # The asset names, the appcast names and the keys are the 3.1 (Flutter)
 # releases', so that 3.1 installs update themselves to this version.
@@ -18,7 +17,7 @@ on:
         description: "The tag to release, e.g. v3.2.0"
         required: true
       draft:
-        description: "Create the draft Release (off: only build, and keep the packages as workflow artifacts)"
+        description: "Create and publish the Release (off: only build, and keep the packages as workflow artifacts)"
         type: boolean
         default: true
 
@@ -326,10 +325,10 @@ jobs:
           releaseDate: '$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'
           EOF
           done
-      - name: Create the draft release
+      - name: Create and publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           ls -l dist
-          gh release create "$TAG" dist/* --draft --verify-tag \
+          gh release create "$TAG" dist/* --verify-tag \
             --title "S Play Music $VERSION" --notes-file notes.md
